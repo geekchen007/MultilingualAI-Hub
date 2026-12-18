@@ -1,0 +1,650 @@
+{
+  "source": "Multimodal AI HOT",
+  "sourceUrl": "https://mmaihot.com",
+  "archiveThrough": "2026-12-18",
+  "generatedAt": "2026-12-18T14:07:35.722Z",
+  "note": "本地归档快照，未联网核验；分类由关键词生成，需结合原文判断。",
+  "items": [
+    {
+      "id": "arxiv:2612.14829",
+      "kind": "paper",
+      "title": "X-Live：实时语音智能体中的并发说话与执行",
+      "titleEn": "X-Live: Concurrent Speaking and Acting in Real-Time Voice Agents",
+      "summary": "X-Live提出双分支全双工语音智能体，并行生成对话与工具控制，实现边说边异步执行任务。",
+      "categories": [
+        "omni"
+      ],
+      "date": "2026-12-10",
+      "dateType": "arxiv-announced",
+      "archivedOn": "2026-12-18",
+      "sourceFile": "daily-papers/2026/2026-12-18.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://arxiv.org/abs/2612.14829",
+      "venue": "arXiv 2612.14829",
+      "authors": [
+        "Hengtao Wu",
+        "Zhanxun Liu",
+        "Ningkai Wu",
+        "Yifan Duan",
+        "Xie Chen"
+      ],
+      "repository": "HengtaoWu/xlive",
+      "codeUrl": "https://github.com/HengtaoWu/xlive"
+    },
+    {
+      "id": "arxiv:2612.20156",
+      "kind": "paper",
+      "title": "Irodori-TTS v5技术报告",
+      "titleEn": "Irodori-TTS v5 Technical Report",
+      "summary": "提出开源日语TTS模型Irodori-TTS v5，用flow matching扩散Transformer生成音频潜变量，支持零样本克隆与风格控制。",
+      "categories": [
+        "tts"
+      ],
+      "date": "2026-12-15",
+      "dateType": "arxiv-announced",
+      "archivedOn": "2026-12-16",
+      "sourceFile": "daily-papers/2026/2026-12-16.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://arxiv.org/abs/2612.20156",
+      "venue": "arXiv 2612.20156",
+      "authors": [
+        "Chihiro Arata"
+      ],
+      "repository": "Aratako/Irodori-TTS",
+      "codeUrl": "https://github.com/Aratako/Irodori-TTS"
+    },
+    {
+      "id": "arxiv:2612.18324",
+      "kind": "paper",
+      "title": "WaveRL：面向大型音频语言模型表现力语音蒸馏的强化学习",
+      "titleEn": "WaveRL: Reinforcement Learning for Expressive Speech Distillation in Large Audio Language Models",
+      "summary": "提出WaveRL，以波形为公共接口用强化学习将专用TTS模型的表现力蒸馏进LALM，避免共享词表与token对齐。",
+      "categories": [
+        "tts"
+      ],
+      "date": "2026-12-14",
+      "dateType": "arxiv-announced",
+      "archivedOn": "2026-12-15",
+      "sourceFile": "daily-papers/2026/2026-12-15.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://arxiv.org/abs/2612.18324",
+      "venue": "arXiv 2612.18324",
+      "authors": [
+        "Tianle Liang",
+        "Chong Deng",
+        "Yifu Chen",
+        "Shengpeng Ji",
+        "Yijun Chen",
+        "Jingyu Lu",
+        "Qian Chen",
+        "Xiangang Li",
+        "Xiaoda Yang",
+        "Changhao Pan",
+        "Yangzhuo Li",
+        "Fan Zhuo",
+        "Zhou Zhao"
+      ],
+      "repository": "MM-Speech/WaveRL",
+      "codeUrl": "https://github.com/MM-Speech/WaveRL"
+    },
+    {
+      "id": "arxiv:2612.17287",
+      "kind": "paper",
+      "title": "ATLAS：面向研究人力规模化的智能体ASR调优",
+      "titleEn": "ATLAS: Agentic ASR Tuning for Research Labor Scaling",
+      "summary": "ATLAS构建开源智能体工作流，自动迭代ASR调优实验，在七种低资源语言上接近强基线且大幅减少人工试错。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2026-12-11",
+      "dateType": "arxiv-announced",
+      "archivedOn": "2026-12-14",
+      "sourceFile": "daily-papers/2026/2026-12-14.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://arxiv.org/abs/2612.17287",
+      "venue": "arXiv 2612.17287",
+      "authors": [
+        "Masao Someki",
+        "Samuele Cornell",
+        "Kuang-Da Wang",
+        "Shinji Watanabe"
+      ],
+      "repository": null,
+      "codeUrl": null
+    },
+    {
+      "id": "arxiv:2612.17066",
+      "kind": "paper",
+      "title": "通过基于前缀的注册-混合注意力适配语音基础模型用于目标说话人ASR",
+      "titleEn": "Adapting Speech Foundation Models for Target-Speaker ASR via Prefix-Based Enrollment-Mixture Attention",
+      "summary": "提出FAME框架与PEMA机制，将注册语音帧前置到混合语音帧，复用预训练自注意力实现目标说话人条件化识别。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2026-12-11",
+      "dateType": "arxiv-announced",
+      "archivedOn": "2026-12-14",
+      "sourceFile": "daily-papers/2026/2026-12-14.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://arxiv.org/abs/2612.17066",
+      "venue": "arXiv 2612.17066",
+      "authors": [
+        "Yushi Wang",
+        "Xiaobin Rong",
+        "Zeyan Song",
+        "Jun Gao",
+        "Jing Lu"
+      ],
+      "repository": null,
+      "codeUrl": null
+    },
+    {
+      "id": "title:5b19431a3d48b28cefa8711e5e6c1250ae8b189d2868e65c9da9fb6fa745d838",
+      "kind": "paper",
+      "title": "Arab Voices：标准与方言阿拉伯语语音技术图谱",
+      "titleEn": "A rab Voices: Mapping Standard and Dialectal A rabic Speech Technology",
+      "summary": "论文分析方言阿拉伯语数据集的方言度与音频质量，构建覆盖31个数据集、14种方言的ASR标准化框架并评测SOTA工具与多模态LLM。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2026-04-04",
+      "dateType": "accepted",
+      "archivedOn": "2026-12-13",
+      "sourceFile": "daily-papers/2026/2026-12-13.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://aclanthology.org/2026.findings-acl.575.pdf",
+      "venue": "ACL 2026",
+      "authors": [
+        "Peter Sullivan",
+        "AbdelRahim A. Elmadany",
+        "Alcides Alcoba Inciarte",
+        "Muhammad Abdul-Mageed"
+      ],
+      "repository": null,
+      "codeUrl": null
+    },
+    {
+      "id": "arxiv:2612.15931",
+      "kind": "paper",
+      "title": "如何训练基于前沿LLM的ASR模型",
+      "titleEn": "How to Train a Frontier LLM-based ASR Model",
+      "summary": "论文端到端构建基于LLM的语音识别系统，逐阶段消融预训练、微调与强化学习设计，在10亿参数级英语ASR上取得SoTA。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2026-12-11",
+      "dateType": "arxiv-announced",
+      "archivedOn": "2026-12-12",
+      "sourceFile": "daily-papers/2026/2026-12-12.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://arxiv.org/abs/2612.15931",
+      "venue": "arXiv 2612.15931",
+      "authors": [
+        "Shiladitya Dutta",
+        "Zakaria Aldeneh",
+        "Shaoen Qin",
+        "Loren Lugosch",
+        "Zijin Gu",
+        "Tatiana Likhomanenko"
+      ],
+      "repository": null,
+      "codeUrl": null
+    },
+    {
+      "id": "arxiv:2612.12517",
+      "kind": "paper",
+      "title": "早说晚定：全双工语音模型中边思考边说话的锚点-制片人架构",
+      "titleEn": "Speak Early, Commit Late: An Anchor-Producer Architecture for Thinking While Speaking in a Full-Duplex Voice Model",
+      "summary": "提出锚点-制片人架构的全双工语音模型，用承诺策略控制何时给出结论，使语音回答准确率从83.1%升至97.6%。",
+      "categories": [
+        "omni"
+      ],
+      "date": "2026-12-09",
+      "dateType": "arxiv-announced",
+      "archivedOn": "2026-12-10",
+      "sourceFile": "daily-papers/2026/2026-12-10.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://arxiv.org/abs/2612.12517",
+      "venue": "arXiv 2612.12517",
+      "authors": [
+        "Jie Jin",
+        "Ziyin Ma",
+        "Min Yin",
+        "Jinyu Chen",
+        "Haigang Song",
+        "Zhaoyi Zhang",
+        "Shude Yang",
+        "Yu Yao"
+      ],
+      "repository": null,
+      "codeUrl": null
+    },
+    {
+      "id": "title:3a454a29d944a731df02c9dfa832ae37023cbba6b2c3e76a63db247cf2475726",
+      "kind": "paper",
+      "title": "一家人：濒危语言ASR中反直觉的迁移效应",
+      "titleEn": "A Family Affair: Counterintuitive transfer effects in ASR for endangered languages",
+      "summary": "研究发现，用无关语言数据增强濒危语言ASR，比同语系数据更能降低词错误率，效果甚至超过近一倍目标语言数据。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2026-08-20",
+      "dateType": "accepted",
+      "archivedOn": "2026-12-10",
+      "sourceFile": "daily-papers/2026/2026-12-10.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://aclanthology.org/2026.emnlp-main.1246.pdf",
+      "venue": "EMNLP 2026",
+      "authors": [
+        "Emily Prud’hommeaux",
+        "Hunter Scheppat",
+        "Nicholas Hernandez",
+        "Eric Le Ferrand"
+      ],
+      "repository": null,
+      "codeUrl": null
+    },
+    {
+      "id": "title:8a1f34d95365ea616e0852cb0d37c4cbf289ffe32b2f6b76fde786464aad65fa",
+      "kind": "paper",
+      "title": "$\\tau$-Voice：在真实领域评测全双工语音智能体",
+      "titleEn": "$\\tau$-Voice: Benchmarking Full-Duplex Voice Agents on Real-World Domains",
+      "summary": "提出τ-Voice基准，将τ2-bench扩展为全双工语音智能体评测，发现语音智能体任务完成率仅31–51%，远低于文本能力。",
+      "categories": [
+        "omni"
+      ],
+      "date": "2026-04-30",
+      "dateType": "accepted",
+      "archivedOn": "2026-12-07",
+      "sourceFile": "daily-papers/2026/2026-12-07.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://hongsong-wang.github.io/ICML2026/",
+      "venue": "ICML 2026",
+      "authors": [
+        "Soham Ray",
+        "Keshav Dhandhania",
+        "Victor Barres",
+        "Karthik R Narasimhan"
+      ],
+      "repository": null,
+      "codeUrl": null
+    },
+    {
+      "id": "arxiv:2612.02084",
+      "kind": "paper",
+      "title": "Sage-Interaction：具备智能体任务委派能力的全模态交互模型",
+      "titleEn": "Sage-Interaction, an Omni Interaction Model with Agentic Task Delegation",
+      "summary": "提出全双工交互全模态模型，前端实时对话并将长时任务异步委派后台执行，在FD-Bench V1.5等评测取得领先。",
+      "categories": [
+        "omni"
+      ],
+      "date": "2026-12-02",
+      "dateType": "arxiv-announced",
+      "archivedOn": "2026-12-03",
+      "sourceFile": "daily-papers/2026/2026-12-03.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://arxiv.org/abs/2612.02084",
+      "venue": "arXiv 2612.02084",
+      "authors": [
+        "Luxin Xu",
+        "Zhiqiu Zhang",
+        "Song Dai",
+        "Futing Wang",
+        "Yingpeng Ma",
+        "Yun Luo",
+        "Yansong Shi",
+        "Haodi Lei",
+        "Changlian Ma",
+        "Yuhan Zhu",
+        "Xuyang Hu",
+        "Yang Yang",
+        "Qi Zhang",
+        "Yafu Li",
+        "Tong Zhu",
+        "Limin Wang",
+        "Yu Cheng"
+      ],
+      "repository": "InternLM/Sage-Interaction",
+      "codeUrl": "https://github.com/InternLM/Sage-Interaction"
+    },
+    {
+      "id": "title:537faf7ec7bcad3d57f1ebbbc6afd897ef2be547148fb195adf043e84cba3a62",
+      "kind": "paper",
+      "title": "DASH：利用多层隐藏表示的双视图自蒸馏用于鲁棒语音识别",
+      "titleEn": "DASH: Dual-View Self-Distillation with Multi-Layer Hidden Representations for Robust Speech Recognition Jaeeun Baik, Ui-Hyeop Shin, Jiwon Lee, Woocheol Jeong, Hyung-Min Park",
+      "summary": "论文提出DASH，一种利用多层隐藏表示进行双视图自蒸馏的方法，用于鲁棒语音识别。",
+      "categories": [
+        "asr"
+      ],
+      "date": null,
+      "dateType": "accepted",
+      "archivedOn": "2026-12-03",
+      "sourceFile": "daily-papers/2026/2026-12-03.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://www.isca-archive.org/interspeech_2026/baik26_interspeech.html",
+      "venue": "Interspeech 2026",
+      "authors": [],
+      "repository": null,
+      "codeUrl": null
+    },
+    {
+      "id": "title:6beb7a47de5b9c075453789d087dd095530ad09ca28da6743aeb656b46892740",
+      "kind": "paper",
+      "title": "DLRG@DravidianLangTech 2026：双用途Whisper适配用于泰米尔语方言识别与方言语音识别",
+      "titleEn": "DLRG@DravidianLangTech 2026: Dual-Purpose Whisper Adaptation for Tamil Dialect Identification and Dialectal Speech Recognition",
+      "summary": "本文用单一泰米尔语适配的Whisper Medium模型统一完成方言识别与方言ASR两项任务。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2026-04-04",
+      "dateType": "accepted",
+      "archivedOn": "2026-12-03",
+      "sourceFile": "daily-papers/2026/2026-12-03.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://aclanthology.org/2026.dravidianlangtech-1.33.pdf",
+      "venue": "ACL 2026",
+      "authors": [],
+      "repository": "abhinavgulisetty/tamil-dialect-asr",
+      "codeUrl": "https://github.com/abhinavgulisetty/tamil-dialect-asr"
+    },
+    {
+      "id": "title:08a02b78b405d36edacfc58d508716b03235272977183a9cf2b96aa0afafa41e",
+      "kind": "paper",
+      "title": "面向原住民语言的视觉语言模型文化接地图像描述：级联与单阶段方法",
+      "titleEn": "Culturally Grounded Image Captioning in Indigenous Languages with Vision-Language Models: Cascaded and Single-Stage Approaches",
+      "summary": "论文比较级联VLM加机器翻译与PaliGemma 2单阶段微调两种原住民语言图像描述方案，发现级联方法在数据稀缺下更强。",
+      "categories": [
+        "text"
+      ],
+      "date": "2026-04-04",
+      "dateType": "accepted",
+      "archivedOn": "2026-12-02",
+      "sourceFile": "daily-papers/2026/2026-12-02.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://aclanthology.org/2026.americasnlp-6.23.pdf",
+      "venue": "ACL 2026",
+      "authors": [],
+      "repository": "MirelleB/InclusionVLM",
+      "codeUrl": "https://github.com/MirelleB/InclusionVLM"
+    },
+    {
+      "id": "title:2fdb984e8b23a0dd5845ee556f567dbb532acc972aff4a0a0ab73ec9880a023e",
+      "kind": "paper",
+      "title": "跨模态鲁棒性迁移（CMRT）：利用对抗文本训练鲁棒语音翻译模型",
+      "titleEn": "Cross-Modal Robustness Transfer (CMRT): Training Robust Speech Translation Models Using Adversarial Text Abderrahmane Issam, Yusuf Can Semerci, Jan Scholtes, Gerasimos Spanakis",
+      "summary": "论文提出跨模态鲁棒性迁移（CMRT），用对抗文本训练鲁棒语音翻译模型。",
+      "categories": [
+        "speech"
+      ],
+      "date": null,
+      "dateType": "accepted",
+      "archivedOn": "2026-12-01",
+      "sourceFile": "daily-papers/2026/2026-12-01.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://www.isca-archive.org/interspeech_2026/issam26_interspeech.html",
+      "venue": "Interspeech 2026",
+      "authors": [],
+      "repository": null,
+      "codeUrl": null
+    },
+    {
+      "id": "project:HengtaoWu/xlive",
+      "kind": "project",
+      "title": "xlive",
+      "titleEn": "HengtaoWu/xlive",
+      "summary": "X-Live提出双分支全双工语音智能体，并行生成对话与工具控制，实现边说边异步执行任务。",
+      "categories": [
+        "omni"
+      ],
+      "date": "2026-12-10",
+      "dateType": "arxiv-announced",
+      "archivedOn": "2026-12-18",
+      "sourceFile": "daily-papers/2026/2026-12-18.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://github.com/HengtaoWu/xlive",
+      "venue": "arXiv 2612.14829",
+      "authors": [
+        "Hengtao Wu",
+        "Zhanxun Liu",
+        "Ningkai Wu",
+        "Yifan Duan",
+        "Xie Chen"
+      ],
+      "repository": "HengtaoWu/xlive",
+      "codeUrl": "https://github.com/HengtaoWu/xlive",
+      "paperUrl": "https://arxiv.org/abs/2612.14829",
+      "relatedTitle": "X-Live：实时语音智能体中的并发说话与执行",
+      "license": "未在归档中提供"
+    },
+    {
+      "id": "project:Aratako/Irodori-TTS",
+      "kind": "project",
+      "title": "Irodori-TTS",
+      "titleEn": "Aratako/Irodori-TTS",
+      "summary": "提出开源日语TTS模型Irodori-TTS v5，用flow matching扩散Transformer生成音频潜变量，支持零样本克隆与风格控制。",
+      "categories": [
+        "tts"
+      ],
+      "date": "2026-12-15",
+      "dateType": "arxiv-announced",
+      "archivedOn": "2026-12-16",
+      "sourceFile": "daily-papers/2026/2026-12-16.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://github.com/Aratako/Irodori-TTS",
+      "venue": "arXiv 2612.20156",
+      "authors": [
+        "Chihiro Arata"
+      ],
+      "repository": "Aratako/Irodori-TTS",
+      "codeUrl": "https://github.com/Aratako/Irodori-TTS",
+      "paperUrl": "https://arxiv.org/abs/2612.20156",
+      "relatedTitle": "Irodori-TTS v5技术报告",
+      "license": "未在归档中提供"
+    },
+    {
+      "id": "project:MM-Speech/WaveRL",
+      "kind": "project",
+      "title": "WaveRL",
+      "titleEn": "MM-Speech/WaveRL",
+      "summary": "提出WaveRL，以波形为公共接口用强化学习将专用TTS模型的表现力蒸馏进LALM，避免共享词表与token对齐。",
+      "categories": [
+        "tts"
+      ],
+      "date": "2026-12-14",
+      "dateType": "arxiv-announced",
+      "archivedOn": "2026-12-15",
+      "sourceFile": "daily-papers/2026/2026-12-15.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://github.com/MM-Speech/WaveRL",
+      "venue": "arXiv 2612.18324",
+      "authors": [
+        "Tianle Liang",
+        "Chong Deng",
+        "Yifu Chen",
+        "Shengpeng Ji",
+        "Yijun Chen",
+        "Jingyu Lu",
+        "Qian Chen",
+        "Xiangang Li",
+        "Xiaoda Yang",
+        "Changhao Pan",
+        "Yangzhuo Li",
+        "Fan Zhuo",
+        "Zhou Zhao"
+      ],
+      "repository": "MM-Speech/WaveRL",
+      "codeUrl": "https://github.com/MM-Speech/WaveRL",
+      "paperUrl": "https://arxiv.org/abs/2612.18324",
+      "relatedTitle": "WaveRL：面向大型音频语言模型表现力语音蒸馏的强化学习",
+      "license": "未在归档中提供"
+    },
+    {
+      "id": "project:InternLM/Sage-Interaction",
+      "kind": "project",
+      "title": "Sage-Interaction",
+      "titleEn": "InternLM/Sage-Interaction",
+      "summary": "提出全双工交互全模态模型，前端实时对话并将长时任务异步委派后台执行，在FD-Bench V1.5等评测取得领先。",
+      "categories": [
+        "omni"
+      ],
+      "date": "2026-12-02",
+      "dateType": "arxiv-announced",
+      "archivedOn": "2026-12-03",
+      "sourceFile": "daily-papers/2026/2026-12-03.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://github.com/InternLM/Sage-Interaction",
+      "venue": "arXiv 2612.02084",
+      "authors": [
+        "Luxin Xu",
+        "Zhiqiu Zhang",
+        "Song Dai",
+        "Futing Wang",
+        "Yingpeng Ma",
+        "Yun Luo",
+        "Yansong Shi",
+        "Haodi Lei",
+        "Changlian Ma",
+        "Yuhan Zhu",
+        "Xuyang Hu",
+        "Yang Yang",
+        "Qi Zhang",
+        "Yafu Li",
+        "Tong Zhu",
+        "Limin Wang",
+        "Yu Cheng"
+      ],
+      "repository": "InternLM/Sage-Interaction",
+      "codeUrl": "https://github.com/InternLM/Sage-Interaction",
+      "paperUrl": "https://arxiv.org/abs/2612.02084",
+      "relatedTitle": "Sage-Interaction：具备智能体任务委派能力的全模态交互模型",
+      "license": "未在归档中提供"
+    },
+    {
+      "id": "project:abhinavgulisetty/tamil-dialect-asr",
+      "kind": "project",
+      "title": "tamil-dialect-asr",
+      "titleEn": "abhinavgulisetty/tamil-dialect-asr",
+      "summary": "本文用单一泰米尔语适配的Whisper Medium模型统一完成方言识别与方言ASR两项任务。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2026-04-04",
+      "dateType": "accepted",
+      "archivedOn": "2026-12-03",
+      "sourceFile": "daily-papers/2026/2026-12-03.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://github.com/abhinavgulisetty/tamil-dialect-asr",
+      "venue": "ACL 2026",
+      "authors": [],
+      "repository": "abhinavgulisetty/tamil-dialect-asr",
+      "codeUrl": "https://github.com/abhinavgulisetty/tamil-dialect-asr",
+      "paperUrl": "https://aclanthology.org/2026.dravidianlangtech-1.33.pdf",
+      "relatedTitle": "DLRG@DravidianLangTech 2026：双用途Whisper适配用于泰米尔语方言识别与方言语音识别",
+      "license": "未在归档中提供"
+    },
+    {
+      "id": "project:MirelleB/InclusionVLM",
+      "kind": "project",
+      "title": "InclusionVLM",
+      "titleEn": "MirelleB/InclusionVLM",
+      "summary": "论文比较级联VLM加机器翻译与PaliGemma 2单阶段微调两种原住民语言图像描述方案，发现级联方法在数据稀缺下更强。",
+      "categories": [
+        "text"
+      ],
+      "date": "2026-04-04",
+      "dateType": "accepted",
+      "archivedOn": "2026-12-02",
+      "sourceFile": "daily-papers/2026/2026-12-02.json",
+      "source": "Multimodal AI HOT",
+      "url": "https://github.com/MirelleB/InclusionVLM",
+      "venue": "ACL 2026",
+      "authors": [],
+      "repository": "MirelleB/InclusionVLM",
+      "codeUrl": "https://github.com/MirelleB/InclusionVLM",
+      "paperUrl": "https://aclanthology.org/2026.americasnlp-6.23.pdf",
+      "relatedTitle": "面向原住民语言的视觉语言模型文化接地图像描述：级联与单阶段方法",
+      "license": "未在归档中提供"
+    },
+    {
+      "id": "news:tw16qxl2g02d3l031cdeqnhmv",
+      "kind": "news",
+      "title": "Google 发布 Gemini Live 1 与全双工 Gemini Live Duplex 1",
+      "summary": "Google 在 12 月 2 日发布 Gemini 4 Live 两周后推出 Gemini Live 1 和 Gemini Live Duplex 1，后者被称为首个能同时看、听、说的全双工模型，可主动双向打断并持续查看摄像头或屏幕。",
+      "categories": [
+        "omni"
+      ],
+      "date": "2026-12-17",
+      "dateType": "archive",
+      "archivedOn": "2026-12-17",
+      "sourceFile": "daily/2026/2026-12-17.json",
+      "source": "9to5Google · Gemini",
+      "url": "https://9to5google.com/2026/12/16/gemini-live-duplex-1/",
+      "authors": []
+    },
+    {
+      "id": "news:vkonvh0bc6nf4ejpbnpym4ulc",
+      "kind": "news",
+      "title": "腾讯混元发布语音识别模型 Hy ASR 3.0，覆盖 9 大汉语方言大区",
+      "summary": "腾讯混元发布语音识别模型 Hy ASR 3.0，称在普通话、英语、粤语和方言的开源基准评测中汇总错误率均为参评模型最低，该基准为 24 个公开测试集等权均值（普通话 10 集、英语 9 集、粤语 4 集、方言 1 集）。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2026-12-15",
+      "dateType": "archive",
+      "archivedOn": "2026-12-15",
+      "sourceFile": "daily/2026/2026-12-15.json",
+      "source": "腾讯混元 · 公众号 RSS",
+      "url": "https://mp.weixin.qq.com/s?__biz=MzkwODU2OTQyNQ==&mid=2247499232&idx=1&sn=f3a6d8f9d0fca89b176e6d6e08056e5c",
+      "authors": []
+    },
+    {
+      "id": "news:x33xs5hyarj8d0pt2lf57tr6m",
+      "kind": "news",
+      "title": "Fish Audio 开源 Realtime1-Mini：35B-A3B 全双工实时语音智能体",
+      "summary": "Fish Audio 开源 Realtime1-Mini，这是其全双工实时语音智能体的开放权重核心，由 35B 总参数、每 token 激活 3B 的 Realtime1-Mini-Thinker 音频推理模型，配合流式轮次检测模型 Fish Audio ATD 与流式 TTS 组成。",
+      "categories": [
+        "tts",
+        "omni"
+      ],
+      "date": "2026-12-15",
+      "dateType": "archive",
+      "archivedOn": "2026-12-15",
+      "sourceFile": "daily/2026/2026-12-15.json",
+      "source": "Fish Audio",
+      "url": "https://fish.audio/blog/fish-audio-realtime1-mini/",
+      "authors": []
+    },
+    {
+      "id": "news:b06tj6xaev82v6tdyh7w4r9cf",
+      "kind": "news",
+      "title": "Cohere 发布开源语音识别模型 Transcribe 2 与 Transcribe 2 Nano",
+      "summary": "Cohere 发布两款 Apache 2.0 开源语音识别模型 Transcribe 2（2B）和 Transcribe 2 Nano（450M），采用 conformer 编码器-解码器架构，训练覆盖 14 种语言，支持词级时间戳、自动语种检测和 verbatim/clean 两种转写模式。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2026-12-08",
+      "dateType": "archive",
+      "archivedOn": "2026-12-08",
+      "sourceFile": "daily/2026/2026-12-08.json",
+      "source": "Cohere",
+      "url": "https://cohere.com/blog/transcribe-2",
+      "authors": []
+    },
+    {
+      "id": "news:onizmzb8rtiq512m0x4x8izsq",
+      "kind": "news",
+      "title": "Kyutai 提出 Gaussian Z RL：在不知道对数概率的情况下用 GRPO 微调 Pocket TTS",
+      "summary": "Kyutai 为基于 CALM 架构的 Pocket TTS 提出 Gaussian Z RL：冻结一步采样头并将其视为随机环境，在 backbone 输出的 z 上加高斯噪声，从而得到精确的高斯对数概率，使 GRPO 可直接使用，且方法不依赖采样器类型。",
+      "categories": [
+        "tts"
+      ],
+      "date": "2026-12-06",
+      "dateType": "archive",
+      "archivedOn": "2026-12-06",
+      "sourceFile": "daily/2026/2026-12-06.json",
+      "source": "Kyutai",
+      "url": "https://kyutai.org/blog/2026-12-04-pocket-tts-rl/",
+      "authors": []
+    }
+  ]
+}

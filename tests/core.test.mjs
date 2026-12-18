@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { classify, selectItems, uniqueItems, toBibtex, safeUrl } from '../core.mjs';
+
+test('六类业务可独立分类，避免普通图像生成进入图像翻译', () => {
+  assert.deepEqual(classify('Multilingual speech recognition ASR'), ['asr']);
+  assert.deepEqual(classify('全双工流式 Omni 对话'), ['omni']);
+  assert.deepEqual(classify('端到端语音翻译'), ['speech']);
+  assert.deepEqual(classify('Neural machine translation'), ['text']);
+  assert.deepEqual(classify('OCR image translation'), ['image']);
+  assert.deepEqual(classify('image generation'), []);
+});
+
+test('多语言 TTS 支持中英文任务名称且不误匹配普通语音识别', () => {
+  for (const text of ['Multilingual TTS', 'Text-to-speech synthesis', 'text to speech', '多语言语音合成', '语音克隆']) {
+    assert.deepEqual(classify(text), ['tts']);
+  }
+  assert.deepEqual(classify('speech recognition'), ['asr']);
+  assert.deepEqual(classify('全双工模型配合流式 TTS'), ['tts', 'omni']);
+});
+
+test('分类、关键词、收藏和代码过滤可组合，未知日期排后', () => {
+  const items = [
+    { id: 'a', title: 'Whisper ASR', categories: ['asr'], date: null },
+    { id: 'b', title: 'Whisper multilingual', categories: ['asr'], date: '2026-12-01', codeUrl: 'https://github.com/a/b' },
+    { id: 'c', title: 'Translation', categories: ['text'], date: '2026-12-18' },
+  ];
+  assert.deepEqual(selectItems(items, { category: 'asr' }).map(x => x.id), ['b', 'a']);
+  assert.deepEqual(selectItems(items, { category: 'asr', query: 'WHISPER multilingual', codeOnly: true, savedOnly: true, saved: ['b'] }).map(x => x.id), ['b']);
+  assert.equal(selectItems(items, { query: '不存在' }).length, 0);
+});
+
+test('相同来源链接跨日去重', () => {
+  assert.equal(uniqueItems([{ id: 'a', url: 'https://x/a' }, { id: 'b', url: 'https://x/a' }]).length, 1);
+});
+
+test('相同论文标题的不同来源入口去重', () => {
+  const items = [
+    { id: 'a', titleEn: '$\\tau$-Voice: A Benchmark', url: 'https://x/a' },
+    { id: 'b', titleEn: '$τ$-Voice: A Benchmark', url: 'https://y/b' },
+  ];
+  assert.equal(uniqueItems(items).length, 1);
+});
+
+test('引用保留真实年份并转义花括号，拒绝可执行协议', () => {
+  const bib = toBibtex({ id: 'x', title: 'Test {AI}', date: null, authors: ['A B'], url: 'https://x/a' });
+  assert.match(bib, /\\\{AI\\\}/);
+  assert.doesNotMatch(bib, /year/);
+  assert.equal(safeUrl('javascript:alert(1)'), '');
+  assert.equal(safeUrl('https://arxiv.org/abs/123'), 'https://arxiv.org/abs/123');
+});
