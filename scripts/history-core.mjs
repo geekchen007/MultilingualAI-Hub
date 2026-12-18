@@ -2,9 +2,15 @@ import { classify } from '../core.mjs';
 
 export function paperIdentity(value) {
   let url;
-  try { url = new URL(value.replace(/&amp;/gu, '&')); } catch { return null; }
+  try { url = new URL(value.replace(/[†].*$/u, '').replace(/&amp;/gu, '&')); } catch { return null; }
   if (!['https:', 'http:'].includes(url.protocol)) return null;
   const host = url.hostname.replace(/^www\./u, '').toLowerCase();
+  if (host === 'doi.org' && /^\/10\.48550\/arxiv\.\d{4}\.\d{4,5}(?:v\d+)?\/?$/iu.test(url.pathname)) {
+    return paperIdentity(`https://arxiv.org/abs/${url.pathname.split('.').slice(-2).join('.')}`);
+  }
+  if (host === 'doi.org' && /^\/10\.18653\/v1\/[\w.-]+\/?$/iu.test(url.pathname)) {
+    return paperIdentity(`https://aclanthology.org/${url.pathname.split('/').filter(Boolean).at(-1)}/`);
+  }
   const match = url.pathname.match(/\/(?:abs|pdf|html|papers)\/((?:\d{4}\.\d{4,5}|[a-z-]+(?:\.[A-Z]{2})?\/\d{7}))(?:v\d+)?(?:\.pdf)?\/?$/iu);
   if (['arxiv.org', 'export.arxiv.org', 'huggingface.co', 'alphaxiv.org'].includes(host) && match) {
     return { id: `arxiv:${match[1]}`, url: `https://arxiv.org/abs/${match[1]}`, provider: 'arXiv' };
@@ -43,10 +49,15 @@ export function visibleMessage(record) {
 export function historyCategories(text) {
   const result = new Set(classify(text));
   if (/\bwhisper\b|\bfleurs\b|\bcommon voice\b/iu.test(text)) result.add('asr');
-  if (/\bmoshi\b|\bomnilingual\b|\bsalmonn.omni\b|\badaptduplex\b|\bminicpm.o\b|\bgander\b|\brealtime.venus\b/iu.test(text)) result.add('omni');
+  if (/\bmoshi\b|\bsalmonn.omni\b|\badaptduplex\b|\bminicpm.o\b|\bgander\b|\brealtime.venus\b/iu.test(text)) result.add('omni');
+  if (/omni.modal|omni[\s-]*(?:model|interaction)|全模态|real.time (?:spoken|voice) (?:dialogue|conversation)/iu.test(text)) result.add('omni');
+  if (/speech[\s-]+to[\s-]+(?:speech|text) translation|simultaneous speech translation/iu.test(text)) result.add('speech');
   if (/\bf5.tts\b|\bcosyvoice\b|\bxtts\b|\bvoxcpm\b|\bspark.tts\b/iu.test(text)) result.add('tts');
   if (/\bseamlessm4t\b|\bseamlessstreaming\b|\bsimulst\b|\bsimul.slt\b|\btranslatotron\b/iu.test(text)) result.add('speech');
   if (/\bnllb\b|\bmadlad.400\b|\btowerinstruct\b/iu.test(text)) result.add('text');
+  if (result.has('image') && !/image|visual|\bocr\b|layout|\bpdf\b|scene.text|图像|图片|视觉|版面|文字识别/iu.test(text)) result.delete('image');
+  if (/image.to.image|unpaired image|cycle.?gan/iu.test(text)
+      && !/\bocr\b|scene.text|multilingual|language translation|image.text translation|文字翻译/iu.test(text)) result.delete('image');
   return [...result];
 }
 
@@ -58,7 +69,7 @@ function cleanTitle(value) {
 
 export function extractReferences(text, hint = '') {
   const result = [];
-  const urlPattern = /https?:\/\/[^\s<>"'\]\[)）}，。；|`]+/gu;
+  const urlPattern = /https?:\/\/[^\s\\<>"'\]\[)）}，。；|`†]+/gu;
   for (const match of text.matchAll(urlPattern)) {
     const identity = paperIdentity(match[0].replace(/[.,;:]+$/u, ''));
     if (!identity) continue;
@@ -79,6 +90,25 @@ export function extractReferences(text, hint = '') {
     if (!categories.length && text.length < 1500) categories = historyCategories(text);
     if (!categories.length) categories = historyCategories(hint);
     result.push({ ...identity, title, categories });
+  }
+  return result;
+}
+
+export function mergePapers(archived, local) {
+  const result = archived.map(item => ({ ...item, collection: 'hub' }));
+  const index = new Map(result.map((item, position) => [paperIdentity(item.url)?.id || item.id, position]));
+  for (const item of local) {
+    const key = paperIdentity(item.url)?.id || item.id;
+    if (!index.has(key)) { index.set(key, result.length); result.push(item); continue; }
+    const position = index.get(key);
+    const original = result[position];
+    result[position] = {
+      ...original, ...item, id: original.id, codeUrl: original.codeUrl || item.codeUrl,
+      repository: original.repository || item.repository,
+      categories: [...new Set([...item.categories, ...original.categories])],
+      source: '本地阅读记录 + Multimodal AI HOT', sourceFile: original.sourceFile,
+      archiveSource: original.source,
+    };
   }
   return result;
 }

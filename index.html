@@ -37,14 +37,14 @@
           <section class="content-section" id="results" tabindex="-1">
             <div class="section-heading"><div><span class="section-mark"></span><h2 id="section-title">研究情报</h2><span id="result-count" class="count"></span></div><button class="text-button export-button" id="export-button">导出结果</button></div>
             <div class="search-box"><span id="search-icon"></span><input id="search" type="search" placeholder="搜索论文、项目、作者或关键词…" aria-label="搜索研究情报" autocomplete="off"><kbd>/</kbd></div>
-            <div class="filter-bar"><div class="type-tabs" id="type-tabs" aria-label="内容类型"></div><div class="sort-options"><label class="code-check"><input type="checkbox" id="code-only">含代码</label><select id="sort" aria-label="排序方式"><option value="newest">日期从新到旧</option><option value="oldest">日期从旧到新</option><option value="title">按标题排序</option></select></div></div>
+            <div class="filter-bar"><div class="type-tabs" id="type-tabs" aria-label="内容类型"></div><div class="sort-options"><select id="collection" aria-label="内容来源"><option value="all">全部来源</option><option value="local">我的本地阅读</option><option value="hub">Hub 归档</option></select><label class="code-check"><input type="checkbox" id="code-only">含代码</label><select id="sort" aria-label="排序方式"><option value="newest">日期从新到旧</option><option value="oldest">日期从旧到新</option><option value="title">按标题排序</option></select></div></div>
             <div id="active-filter"></div><div class="item-list" id="item-list" aria-live="polite"><div class="empty-state">正在读取本地归档…</div></div>
             <p class="results-footnote">日期保留归档语义；缺少发表日期的论文会单独标注。关键词分类可能存在偏差，请结合原文判断。</p>
           </section>
           <aside class="right-rail" aria-label="研究概览">
             <section class="rail-card"><div class="rail-heading"><h2>方向速览</h2><span>本地收录</span></div><div id="coverage"></div><p class="rail-note">同一条目可能关联多个方向。</p></section>
             <section class="rail-card reading-card"><div class="rail-heading"><h2>建立你的阅读清单</h2><span id="reading-icon"></span></div><p>收藏值得继续读的论文和项目，让下一次探索从这里开始。</p><button class="secondary-button" id="open-saved">查看我的收藏 <span id="saved-count">0</span></button><small>仅保存在当前浏览器</small></section>
-            <section class="source-note"><h3>有来源，才有线索。</h3><p>内容摘自本地 Multimodal AI HOT 归档，保留原文入口与来源。当前为离线快照，未联网核验。</p><button class="text-button" id="source-button">数据与许可说明</button></section>
+            <section class="source-note"><h3>有来源，才有线索。</h3><p id="source-description">合并本地阅读论文与 Multimodal AI HOT 归档，保留原文入口。本地导入论文单独标注元数据核对状态。</p><button class="text-button" id="source-button">数据与许可说明</button></section>
           </aside>
         </div>
         <footer>LinguaScope · 多语言智能情报站 <span>为研究而整理，为探索而连接。</span></footer>

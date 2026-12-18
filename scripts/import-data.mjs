@@ -2,6 +2,7 @@ import { readdir, readFile, writeFile, copyFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { classify, uniqueItems, safeUrl } from '../core.mjs';
+import { mergePapers } from './history-core.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const source = path.resolve(process.argv[2] || path.join(root, '../MultimodalAIHot-Hub'));
@@ -52,19 +53,23 @@ for (const archive of newsArchives) {
     });
   }
 }
-const uniquePapers = uniqueItems(papers);
+let localData = { items: [], report: null };
+try { localData = JSON.parse(await readFile(path.join(root, 'data/local-papers.json'), 'utf8')); }
+catch (error) { if (error.code !== 'ENOENT') throw error; }
+const uniquePapers = uniqueItems(mergePapers(uniqueItems(papers), localData.items));
 const projects = uniqueItems(uniquePapers.filter(item => item.codeUrl).map(item => ({
   ...item, id: `project:${item.repository}`, kind: 'project',
   title: item.repository.split('/').at(-1), titleEn: item.repository,
   url: item.codeUrl, paperUrl: item.url, relatedTitle: item.title,
   license: '未在归档中提供',
 })));
-const items = [...uniquePapers, ...projects, ...uniqueItems(news)];
+const items = [...uniquePapers, ...projects, ...uniqueItems(news).map(item => ({ ...item, collection: 'hub' }))];
 const output = {
-  source: 'Multimodal AI HOT', sourceUrl: 'https://mmaihot.com',
+  source: 'LinguaScope · 本地阅读与 Hub 归档', sourceUrl: 'https://mmaihot.com',
   archiveThrough: [...paperArchives, ...newsArchives].map(x => x.date).sort().at(-1),
   generatedAt: new Date().toISOString(),
-  note: '本地归档快照，未联网核验；分类由关键词生成，需结合原文判断。',
+  localImport: localData.report,
+  note: '合并本地阅读论文与 Hub 归档；本地导入论文已核对官方元数据，Hub 条目保留其原有状态。分类由关键词生成，需结合原文判断。',
   items,
 };
 await writeFile(path.join(root, 'data/content.json'), `${JSON.stringify(output, null, 2)}\n`);

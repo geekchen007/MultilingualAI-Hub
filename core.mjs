@@ -40,6 +40,7 @@ export function selectItems(items, options = {}) {
     const text = `${item.title} ${item.titleEn || ''} ${item.summary || ''} ${(item.authors || []).join(' ')} ${item.repository || ''}`.toLocaleLowerCase();
     return (!options.kind || item.kind === options.kind)
       && (!options.category || options.category === 'all' || item.categories.includes(options.category))
+      && (!options.collection || options.collection === 'all' || item.collection === options.collection)
       && (!options.codeOnly || Boolean(item.codeUrl))
       && (!options.savedOnly || (options.saved || []).includes(item.id))
       && words.every(word => text.includes(word));
@@ -65,7 +66,7 @@ export function toBibtex(item) {
   const key = item.id.replace(/[^a-zA-Z0-9]/gu, '').slice(0, 45) || 'reference';
   const fields = [`  title = {${escape(item.titleEn || item.title)}}`];
   if (item.authors?.length) fields.push(`  author = {${item.authors.map(escape).join(' and ')}}`);
-  if (item.date) fields.push(`  year = {${item.date.slice(0, 4)}}`);
+  if (item.date || item.publicationYear) fields.push(`  year = {${item.date?.slice(0, 4) || item.publicationYear}}`);
   if (item.url) fields.push(`  url = {${escape(item.url)}}`);
   return `@misc{${key},\n${fields.join(',\n')}\n}`;
 }

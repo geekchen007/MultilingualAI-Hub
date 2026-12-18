@@ -25,3 +25,5 @@
   .top-nav a{font-size:13px}
   .sidebar{top:104px;height:calc(100dvh - 104px)}
 }
+.metadata-tag{color:#168c87;background:#edf8f5;border-radius:4px;padding:3px 7px;font-size:11px;line-height:1.5}
+.sort-options{flex-wrap:wrap}

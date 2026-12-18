@@ -6,7 +6,8 @@
   "scripts": {
     "start": "node server.mjs",
     "test": "node --test",
-    "import:data": "node scripts/import-data.mjs"
+    "import:data": "node scripts/import-data.mjs",
+    "import:history": "node scripts/extract-history.mjs && node scripts/resolve-history.mjs && node scripts/build-local-papers.mjs && node scripts/import-data.mjs"
   },
-  "engines": { "node": ">=22" }
+  "engines": { "node": ">=24" }
 }

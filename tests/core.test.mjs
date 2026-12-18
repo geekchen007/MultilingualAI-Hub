@@ -49,3 +49,8 @@ test('引用保留真实年份并转义花括号，拒绝可执行协议', () =>
   assert.equal(safeUrl('javascript:alert(1)'), '');
   assert.equal(safeUrl('https://arxiv.org/abs/123'), 'https://arxiv.org/abs/123');
 });
+
+test('按本地阅读来源筛选，只有年份的引用不虚构月日', () => {
+  assert.equal(selectItems([{ title: 'a', collection: 'hub' }, { title: 'b', collection: 'local' }], { collection: 'local' }).length, 1);
+  assert.match(toBibtex({ id: 'acl:x', title: 'Title', publicationYear: '2024' }), /year = \{2024\}/u);
+});

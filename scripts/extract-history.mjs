@@ -12,12 +12,12 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const configFile = path.join(root, '.local/history-config.json');
 const defaults = {
   sessionRoots: [path.join(os.homedir(), '.codex/sessions'), path.join(os.homedir(), '.codex/archived_sessions')],
-  noteRoots: [path.join(os.homedir(), 'Documents/Obsidian Vault'), 'D:/图库-截图/知识库'],
+  noteRoots: [path.join(os.homedir(), 'Documents/Obsidian Vault'), path.join(os.homedir(), '.codex/sessions'), path.join(os.homedir(), '.codex/.chatgpt-projects')],
   chatgptExports: [],
 };
 await mkdir(path.join(root, '.local'), { recursive: true });
 let config;
-try { config = JSON.parse(await readFile(configFile, 'utf8')); }
+try { config = JSON.parse((await readFile(configFile, 'utf8')).replace(/^\uFEFF/u, '')); }
 catch (error) {
   if (error.code !== 'ENOENT') throw error;
   config = defaults;
@@ -73,7 +73,7 @@ for (const directory of config.sessionRoots) {
         number++;
         if (!line.trim()) continue;
         let record;
-        try { record = JSON.parse(line); } catch { stats.errors++; continue; }
+        try { record = JSON.parse(line); } catch { stats.errors++; errors.push({ file, line: number, error: 'INVALID_JSON' }); continue; }
         if (record.type === 'session_meta' && record.payload?.cwd) {
           exclude = path.resolve(record.payload.cwd).toLowerCase() === path.resolve(root).toLowerCase();
           if (exclude) stats.excludedCurrentProject++;
@@ -99,7 +99,7 @@ for (const directory of config.noteRoots) {
   }
 }
 for (const file of config.chatgptExports || []) {
-  const conversations = JSON.parse(await readFile(file, 'utf8'));
+  const conversations = JSON.parse((await readFile(file, 'utf8')).replace(/^\uFEFF/u, ''));
   if (!Array.isArray(conversations)) throw new Error('ChatGPT 导出必须是 conversations.json 数组。');
   for (const conversation of conversations) {
     stats.chatgptConversations++;

@@ -22,7 +22,7 @@ const external = (url, text) => safeUrl(url) ? `<a href="${esc(safeUrl(url))}" t
 const types = { all: '全部', paper: '论文', project: '开源项目', news: '技术动态' };
 const views = { overview: '总览', papers: '论文', projects: '开源项目', news: '技术动态' };
 const viewKinds = { papers: 'paper', projects: 'project', news: 'news' };
-const state = { view: 'overview', category: 'all', query: '', type: 'all', sort: 'newest', codeOnly: false };
+const state = { view: 'overview', category: 'all', query: '', type: 'all', sort: 'newest', codeOnly: false, collection: 'all' };
 let content;
 let saved = [];
 let currentItems = [];
@@ -79,10 +79,10 @@ function renderHero() {
 
 function card(item) {
   const isSaved = saved.includes(item.id);
-  const date = item.date ? `${item.dateType === 'archive' ? '归档 ' : ''}${item.date}` : '发表日期未提供';
+  const date = item.date ? `${item.dateType === 'archive' ? '归档 ' : ''}${item.date}` : item.publicationYear ? `${item.publicationYear} · 月日未提供` : '发表日期未提供';
   return `<article class="item-card">
     <button class="icon-button save-button ${isSaved ? 'saved' : ''}" data-save="${esc(item.id)}" aria-label="${isSaved ? '取消收藏' : '收藏'}：${esc(item.title)}" aria-pressed="${isSaved}">${icon('save')}</button>
-    <div class="item-meta"><span class="kind-label">${types[item.kind]}</span>${item.categories.map(categoryTag).join('')}<time class="item-date" ${item.date ? `datetime="${item.date}"` : ''}>${date}</time></div>
+    <div class="item-meta"><span class="kind-label">${types[item.kind]}</span>${item.collection === 'local' ? '<span class="metadata-tag">本地阅读 · 元数据已核对</span>' : ''}${item.categories.map(categoryTag).join('')}<time class="item-date" ${item.date ? `datetime="${item.date}"` : ''}>${date}</time></div>
     <h3 class="item-title">${external(item.url, esc(item.kind === 'project' ? item.repository : item.title))}</h3>
     <p class="item-summary">${esc(item.summary)}</p>
     <div class="item-bottom"><span class="item-source" title="${esc(item.source)}">${esc(item.kind === 'project' ? '关联论文代码 · 许可待查' : item.venue || item.source)}</span><div class="item-actions">${item.codeUrl ? external(item.codeUrl, `${icon('code')}代码`) : ''}<button data-detail="${esc(item.id)}">${icon('book')}详情</button>${item.kind === 'paper' ? `<button data-cite="${esc(item.id)}">引用</button>` : external(item.url, '原文')}</div></div>
@@ -110,12 +110,12 @@ function render() {
 }
 
 function openDetail(item) {
-  $('#dialog-content').innerHTML = `<div>${item.categories.map(categoryTag).join(' ')}</div><h2 class="dialog-title" id="dialog-title">${esc(item.title)}</h2>${item.titleEn && item.titleEn !== item.title ? `<p class="eyebrow">${esc(item.titleEn)}</p>` : ''}<p class="dialog-summary">${esc(item.summary)}</p><dl class="dialog-fields"><dt>内容类型</dt><dd>${types[item.kind]}</dd><dt>日期语义</dt><dd>${item.date ? `${esc(item.date)} · ${item.dateType === 'archive' ? '日报归档日期' : esc(item.dateType || '原归档日期')}` : '原归档未提供发表日期'}</dd><dt>推荐归档</dt><dd>${esc(item.archivedOn)}</dd><dt>作者 / 来源</dt><dd>${esc(item.authors?.join('、') || item.source)}</dd><dt>出处文件</dt><dd>${esc(item.sourceFile)}</dd>${item.kind === 'project' ? `<dt>项目许可</dt><dd>${esc(item.license)}，请在代码仓库中确认。</dd><dt>关联论文</dt><dd>${external(item.paperUrl, esc(item.relatedTitle))}</dd>` : ''}<dt>数据来源</dt><dd>Multimodal AI HOT 本地归档，未联网核验。</dd></dl><div class="dialog-actions">${external(item.url, '<span class="primary-button">查看原文</span>')}${item.codeUrl ? external(item.codeUrl, '<span class="secondary-button">打开代码仓库</span>') : ''}${item.kind === 'paper' ? `<button class="secondary-button" data-cite="${esc(item.id)}">复制 BibTeX</button>` : ''}<button class="secondary-button" data-save="${esc(item.id)}">${saved.includes(item.id) ? '取消收藏' : '加入收藏'}</button></div>`;
+  $('#dialog-content').innerHTML = `<div>${item.categories.map(categoryTag).join(' ')}</div><h2 class="dialog-title" id="dialog-title">${esc(item.title)}</h2>${item.titleEn && item.titleEn !== item.title ? `<p class="eyebrow">${esc(item.titleEn)}</p>` : ''}<p class="dialog-summary">${esc(item.summary)}</p><dl class="dialog-fields"><dt>内容类型</dt><dd>${types[item.kind]}</dd><dt>日期语义</dt><dd>${item.date ? `${esc(item.date)} · ${item.dateType === 'archive' ? '日报归档日期' : esc(item.dateType || '原归档日期')}` : '原归档未提供发表日期'}</dd><dt>推荐归档</dt><dd>${esc(item.archivedOn)}</dd><dt>作者 / 来源</dt><dd>${esc(item.authors?.join('、') || item.source)}</dd><dt>出处文件</dt><dd>${esc(item.sourceFile)}</dd>${item.kind === 'project' ? `<dt>项目许可</dt><dd>${esc(item.license)}，请在代码仓库中确认。</dd><dt>关联论文</dt><dd>${external(item.paperUrl, esc(item.relatedTitle))}</dd>` : ''}<dt>数据来源</dt><dd>${esc(item.source)}。${item.metadataStatus === 'verified' ? '题名、作者与日期已核对官方元数据；不代表结论已验证。' : '归档内容，未单独联网核验。'}</dd>${item.metadataStatus === 'verified' ? `<dt>元数据来源</dt><dd>${external(item.metadataUrl, '官方论文页面')} · ${esc(item.verifiedAt?.slice(0, 10))}</dd>` : ''}</dl><div class="dialog-actions">${external(item.url, '<span class="primary-button">查看原文</span>')}${item.codeUrl ? external(item.codeUrl, '<span class="secondary-button">打开代码仓库</span>') : ''}${item.kind === 'paper' ? `<button class="secondary-button" data-cite="${esc(item.id)}">复制 BibTeX</button>` : ''}<button class="secondary-button" data-save="${esc(item.id)}">${saved.includes(item.id) ? '取消收藏' : '加入收藏'}</button></div>`;
   if (!$('#detail-dialog').open) $('#detail-dialog').showModal();
 }
 
 function about() {
-  $('#dialog-content').innerHTML = `<h2 class="dialog-title" id="dialog-title">关于 LinguaScope</h2><div class="about-copy"><p>一个聚焦多语言智能的本地情报站，整理多语言 ASR、多语言 TTS、流式全双工 OMNI、语音翻译、文本翻译和图像翻译六类研究方向。</p><p>当前收录 ${content.items.filter(x => x.kind === 'paper').length} 篇论文、${content.items.filter(x => x.kind === 'project').length} 个关联代码仓库及 ${content.items.filter(x => x.kind === 'news').length} 条动态。关联代码仓库从论文元数据提取，不代表独立项目评测。</p><p>数据来自 ${external(content.sourceUrl, 'Multimodal AI HOT')}，归档截至 ${esc(content.archiveThrough)}。内容未联网核验，业务分类来自关键词匹配；本次不提供自动采集或模型推理。</p><p>原站导读与文字采用 CC BY-NC 4.0，保留署名，限非商业使用。原论文、项目及报道仍按各自许可使用。参见 <a href="./data/SOURCE-LICENSE.txt" target="_blank" rel="noopener">来源许可</a>与<a href="./data/SOURCE-NOTICE.md" target="_blank" rel="noopener">来源说明</a>。</p><p>收藏仅保存在当前浏览器，可通过“导出结果”备份收藏列表。刷新归档：在项目目录运行 <code>npm run import:data</code>。</p></div>`;
+  $('#dialog-content').innerHTML = `<h2 class="dialog-title" id="dialog-title">关于 LinguaScope</h2><div class="about-copy"><p>一个聚焦多语言智能的本地情报站，整理多语言 ASR、多语言 TTS、流式全双工 OMNI、语音翻译、文本翻译和图像翻译六类研究方向。</p><p>当前收录 ${content.items.filter(x => x.kind === 'paper').length} 篇论文、${content.items.filter(x => x.kind === 'project').length} 个关联代码仓库及 ${content.items.filter(x => x.kind === 'news').length} 条动态。关联代码仓库从论文元数据提取，不代表独立项目评测。</p><p>数据包含 ${external(content.sourceUrl, 'Multimodal AI HOT')} 归档与本地 Codex / 论文笔记引用。本地导入论文已核对官方题名、作者和日期，分类来自论文题名与摘要；Hub 原始条目保留其核验状态。此次本地导入 ${content.localImport?.importedPapers || 0} 篇论文；不代表已访问 ChatGPT 云端全部历史。</p><p>原站导读与文字采用 CC BY-NC 4.0，保留署名，限非商业使用。原论文、项目及报道仍按各自许可使用。参见 <a href="./data/SOURCE-LICENSE.txt" target="_blank" rel="noopener">来源许可</a>与<a href="./data/SOURCE-NOTICE.md" target="_blank" rel="noopener">来源说明</a>。</p><p>收藏仅保存在当前浏览器，可通过“导出结果”备份收藏列表。刷新归档：运行 <code>npm run import:data</code>；重新扫描本地阅读记录：运行 <code>npm run import:history</code>。聊天全文与本地完整路径不导入页面。</p></div>`;
   $('#detail-dialog').showModal();
 }
 
@@ -166,13 +166,14 @@ document.addEventListener('click', event => {
   const cite = event.target.closest('[data-cite]');
   if (cite) { copyCitation(content.items.find(x => x.id === cite.dataset.cite)); return; }
   if (event.target.closest('#reset-filters')) {
-    state.category = 'all'; state.query = ''; state.type = 'all'; state.codeOnly = false;
+    state.category = 'all'; state.query = ''; state.type = 'all'; state.codeOnly = false; state.collection = 'all'; $('#collection').value = 'all';
     $('#search').value = ''; $('#code-only').checked = false;
     if (state.view === 'saved' && !saved.length) location.hash = 'overview';
     render();
   }
 });
 $('#search').addEventListener('input', event => { state.query = event.target.value; if (content) renderResults(); });
+$('#collection').addEventListener('change', event => { state.collection = event.target.value; if (content) renderResults(); });
 $('#sort').addEventListener('change', event => { state.sort = event.target.value; if (content) renderResults(); });
 $('#code-only').addEventListener('change', event => { state.codeOnly = event.target.checked; if (content) renderResults(); });
 $('#saved-nav').onclick = $('#open-saved').onclick = () => { location.hash = 'saved'; };
@@ -207,7 +208,7 @@ try {
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   content = await response.json();
   if (!Array.isArray(content.items)) throw new Error('归档结构无效');
-  $('#snapshot').innerHTML = `本地归档快照<b>${esc(content.archiveThrough)} 更新</b>`;
+  $('#snapshot').innerHTML = `本地资料库<b>${esc((content.generatedAt || content.archiveThrough).slice(0, 10))} 更新 · ${content.localImport?.importedPapers || 0} 篇本地论文</b>`;
   const max = Math.max(1, ...categories.map(category => counts(category.id)));
   $('#coverage').innerHTML = categories.map(category => `<div class="coverage-row"><div class="coverage-label"><span>${category.id === 'omni' ? '全双工 OMNI' : category.name}</span><strong>${counts(category.id)}</strong></div><div class="coverage-bar" style="--category-color:${category.color}"><i style="width:${counts(category.id) / max * 100}%"></i></div></div>`).join('');
   navigate();
