@@ -1,6 +1,7 @@
-import { readFile, writeFile } from 'node:fs/promises';
+import { readFile } from 'node:fs/promises';
 import { safeUrl, uniqueItems } from '../core.mjs';
 import { parseArxivFeed } from './paper-sources.mjs';
+import { writePublicSnapshot } from './public-snapshot.mjs';
 
 const archive = new URL('../.local/public-site/data/content.json', import.meta.url);
 const curatedFile = new URL('../data/public-selected.json', import.meta.url);
@@ -104,10 +105,10 @@ for (const paper of papers) {
   if (github) paper.github = github;
 }
 const news = uniqueItems(carried.filter(item => item.kind === 'news'));
-await writeFile(archive, JSON.stringify({
+await writePublicSnapshot({
   ...base, generatedAt: now,
   update: { arxivSucceeded: arxivOk, projectsRefreshed: updated },
   items: [...papers, ...knownProjects, ...news],
-}, null, 2) + '\n');
+});
 console.log(`Selected: ${curated.items.length}; arXiv candidates: ${discovered.length}; GitHub metrics refreshed: ${updated}; total: ${papers.length + knownProjects.length + news.length}`);
 if (!arxivOk && !updated) throw new Error('Both public sources failed. Keeping the deployed site.');

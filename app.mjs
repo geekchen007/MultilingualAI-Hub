@@ -385,8 +385,7 @@ function renderResults() {
   $('#result-count').textContent = matches.length;
   $('#export-button').disabled = !matches.length;
   $('#active-filter').innerHTML = state.category !== 'all' || state.query || state.collection !== 'all' || state.unreadOnly || state.codeOnly ? `<div class="filter-chip">${esc(state.category === 'all' ? T('results') : D(state.category))}<button data-reset aria-label="${T('clearFilters')}">${icon('close')}</button></div>` : '';
-  if (loading) $('#item-list').innerHTML = `<div class="empty-state">${T('loading')}</div>`;
-  else if (!visible.length) $('#item-list').innerHTML = `<div class="empty-state">${icon(state.view === 'trash' ? 'trash' : 'search')}<h3>${T(state.view === 'trash' ? 'emptyTrash' : state.view === 'saved' ? 'emptySaved' : 'empty')}</h3><p>${T(state.view === 'trash' ? 'trashHelp' : state.view === 'saved' ? 'savedHelp' : 'emptyHelp')}</p><button data-reset>${T('clearFilters')}</button></div>`;
+  if (!visible.length) $('#item-list').innerHTML = `<div class="empty-state">${icon(state.view === 'trash' ? 'trash' : 'search')}<h3>${T(state.view === 'trash' ? 'emptyTrash' : state.view === 'saved' ? 'emptySaved' : 'empty')}</h3><p>${T(state.view === 'trash' ? 'trashHelp' : state.view === 'saved' ? 'savedHelp' : 'emptyHelp')}</p><button data-reset>${T('clearFilters')}</button></div>`;
   else {
     const leadIndex = state.view === 'overview' && state.category === 'all' && state.type === 'all' && !state.query ? 0 : -1;
     $('#item-list').innerHTML = visible.map((item, index) => card(item, index, index === leadIndex)).join('');
@@ -626,9 +625,8 @@ async function fetchArchive(url) {
 
 function showStartupError() {
   const preview = $('.startup-preview');
-  preview.setAttribute('aria-busy', 'false');
-  $('#startup-status').remove();
-  const message = $('.startup-content');
+  preview?.setAttribute('aria-busy', 'false');
+  const message = $('.startup-content[aria-hidden]') || $('#app');
   message.removeAttribute('aria-hidden');
   message.innerHTML = `<div class="startup-error" role="alert"><p>${T('startupError')}</p><button type="button" class="secondary-button" id="startup-retry">${T('retry')}</button></div>`;
   $('#startup-retry').addEventListener('click', () => location.reload());
@@ -745,13 +743,14 @@ function initAtmosphere() {
 }
 
 document.documentElement.lang = locale === 'en' ? 'en' : 'zh-CN';
-$('#startup-brand').textContent = T('brand');
-$('#startup-status').textContent = T('startupStatus');
+const startupBrand = $('#startup-brand');
+if (startupBrand) startupBrand.textContent = T('brand');
 initAtmosphere();
 readRoute();
 if (publicSite) {
   try {
-    content = await fetchArchive('./data/content.json');
+    const embedded = $('#public-snapshot');
+    content = embedded ? JSON.parse(embedded.textContent) : await fetchArchive('./data/content.json');
     loading = false;
     render();
   } catch {

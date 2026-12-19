@@ -2,6 +2,7 @@ import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { safeUrl } from '../core.mjs';
+import { writePublicSnapshot } from './public-snapshot.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, '.local/public-site');
@@ -33,12 +34,10 @@ const assets = [
   'vendor/marked.mjs', 'data/SOURCE-LICENSE.txt', 'data/SOURCE-NOTICE.md',
 ];
 await Promise.all(['data', 'vendor'].map(folder => mkdir(path.join(output, folder), { recursive: true })));
-const page = await readFile(path.join(root, 'index.html'), 'utf8');
 const snapshot = { source: 'Multilingual Intelligence Foresight System', generatedAt: content.generatedAt, items };
 await Promise.all([
   ...assets.map(file => copyFile(path.join(root, file), path.join(output, file))),
-  writeFile(path.join(output, 'index.html'), page.replace('<html ', '<html data-public-site="true" '), 'utf8'),
-  writeFile(path.join(output, 'data/content.json'), JSON.stringify(snapshot, null, 2) + '\n', 'utf8'),
+  writePublicSnapshot(snapshot),
   writeFile(path.join(output, '.nojekyll'), ''),
 ]);
 console.log(`Public preview: ${output} (${items.length} entries)`);

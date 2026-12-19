@@ -30,7 +30,7 @@ export const messages = {
   about: ['关于多语言智能先知系统', 'About Multilingual Intelligence Foresight System'], aboutCopy: ['面向全球多语言智能研究的本地情报与探索工作台，整合研究记录、公开论文、开源项目与持续更新信号。已核实信息标明来源；分类和项目解读仍需结合原文判断。', 'A local intelligence and discovery workspace for global multilingual AI research, combining reading history, public papers, open projects, and evolving signals. Verified facts link to sources; assess classifications and insights against the original work.'], privacyCopy: ['原始聊天与本地完整路径不在网站中展示。收藏、删除、笔记和设置保存在本地服务中；语言偏好保存在浏览器中。', 'Raw conversations and local file paths are not exposed. Saved items, trash, notes, and settings persist on the local server; language preference stays in your browser.'], licenseCopy: ['Hub 原有文字遵循 CC BY-NC 4.0；论文与项目遵循各自许可。', 'Original Hub text uses CC BY-NC 4.0; papers and projects retain their own licenses.'], sourceLicense: ['来源许可', 'Source license'], sourceNotice: ['来源说明', 'Source notice'],
   localPapers: ['{n} 篇本地论文', '{n} papers from local reading'], snapshot: ['资料库更新', 'Library updated'], statsHint: ['全库统计，不随当前筛选变化；同一条目可关联多个方向。', 'Entire-library counts, independent of filters. An item may have multiple directions.'], readingTitle: ['你的研究清单', 'Your reading list'], readingCopy: ['收藏、已读、笔记与回收站，让每次阅读留下可继续的线索。', 'Use saved items, reading status, notes, and trash to keep research moving.'], persisted: ['保存在本地服务中', 'Stored on your local server'],
   sourceTitle: ['有来源，才有判断依据。', 'Evidence before judgement.'], sourceCopy: ['Stars 附采集时间，研究解读附原始来源；未知信息明确标记。', 'Stars include observation dates; insights link to evidence. Unknown fields stay explicit.'],
-  close: ['关闭', 'Close'], language: ['界面语言', 'Interface language'], menu: ['切换方向导航', 'Toggle direction navigation'], skip: ['跳至内容', 'Skip to content'], loading: ['正在读取资料库…', 'Loading the library…'], loadFailed: ['无法读取资料库，请检查本地服务后刷新。', 'Unable to load the library. Check the local server and reload.'],
+  close: ['关闭', 'Close'], language: ['界面语言', 'Interface language'], menu: ['切换方向导航', 'Toggle direction navigation'], skip: ['跳至内容', 'Skip to content'],
   footer: ['为研究而整理，为探索而连接。', 'Organized for research. Connected for discovery.'], signal: ['听见 · 理解 · 连接', 'LISTEN · UNDERSTAND · CONNECT'], signalCopy: ['让声音、文字与画面跨越语言的边界。', 'Connect speech, text, and vision across languages.'], sixDirections: ['六个研究方向', 'Six research directions'],
 };
 messages.local = ['个人研究记录', 'Personal research history'];
@@ -38,7 +38,6 @@ messages.localPapers = ['{n} 篇个人研究记录论文', '{n} papers from pers
 messages.blogTitle = ['个人技术博客 · 综述与专题', 'Technical Blog · Reviews & Special Topics'];
 messages.blogSubhead = ['围绕多语言语音、翻译与多模态技术的长篇研究笔记。', 'Long-form research notes on multilingual speech, translation, and multimodal AI.'];
 messages.selectedPapers = ['代表论文精选', 'Selected papers'];
-messages.startupStatus = ['正在准备页面', 'Preparing the page'];
 messages.startupError = ['暂时打不开研究资料，请重试。', 'The research archive is temporarily unavailable. Please try again.'];
 
 export function t(locale, key, values = {}) {
