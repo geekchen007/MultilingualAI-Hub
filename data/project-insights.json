@@ -1,0 +1,41 @@
+{
+  "HengtaoWu/xlive": {
+    "affiliations": [{ "zh": "上海交通大学 X-LANCE 实验室", "en": "X-LANCE Lab, Shanghai Jiao Tong University", "sourceUrl": "https://hengtaowu.github.io/xlive/" }, { "zh": "上海创智学院", "en": "Shanghai Innovation Institute", "sourceUrl": "https://hengtaowu.github.io/xlive/" }],
+    "summaryZh": "将连续语音对话与异步任务执行结合，双分支前端可同时生成对话和工具调用。",
+    "summaryEn": "Combines continuous voice conversation with asynchronous tasks through parallel dialogue and tool-call branches.",
+    "evidenceZh": "官方仓库提供前端模型、推理框架与 AsyncVoiceBench；中英文演示可供对照。",
+    "evidenceEn": "The repository links frontend models, an inference framework, AsyncVoiceBench, and Chinese/English demonstrations.",
+    "constraintsZh": "官方参考部署使用 Linux 与 6 张 RTX 4090；完整系统复现成本需评估。",
+    "constraintsEn": "The reference setup uses Linux and six RTX 4090 GPUs; assess full-system deployment cost.",
+    "languages": ["zh", "en"],
+    "sourceUrl": "https://github.com/HengtaoWu/xlive"
+  },
+  "InternLM/Sage-Interaction": {
+    "summaryZh": "基于 MiniCPM-o 4.5 的 9B 全模态交互模型，边处理音视频对话边委派后台任务。",
+    "summaryEn": "A 9B model built on MiniCPM-o 4.5, combining audio/video interaction with background task delegation.",
+    "evidenceZh": "官方报告 FD-Bench v1.5 平均 80.73 分；FD-Bench v1 轮次延迟 1.29 秒，两项来自不同评测设置。",
+    "evidenceEn": "Reports 80.73 on FD-Bench v1.5 and 1.29 s turn-taking latency on FD-Bench v1, under different evaluation settings.",
+    "constraintsZh": "提供模型权重、SFT 代码与实时演示；指标为作者报告，仍需在目标业务复测。",
+    "constraintsEn": "Weights, SFT code, and a real-time demo are linked. Results are author-reported and need task-specific validation.",
+    "sourceUrl": "https://github.com/InternLM/Sage-Interaction"
+  },
+  "Aratako/Irodori-TTS": {
+    "summaryZh": "基于流匹配的语音合成，支持风格控制、参考音色与多种微调方式。",
+    "summaryEn": "Flow-matching speech synthesis with style control, voice references, and multiple fine-tuning options.",
+    "evidenceZh": "仓库提供架构文档、推理入口与模型链接，可检查不同风格和音色控制能力。",
+    "evidenceEn": "Architecture documentation, inference tools, and model links support evaluation of style and voice control.",
+    "constraintsZh": "日语示例与编解码器是当前文档重点；不能据此推断支持全部语言。",
+    "constraintsEn": "Documentation emphasizes Japanese examples and a Japanese codec; broader language coverage is not established here.",
+    "languages": ["ja"],
+    "sourceUrl": "https://github.com/Aratako/Irodori-TTS"
+  },
+  "MM-Speech/WaveRL": {
+    "summaryZh": "利用波形桥接不同语音 tokenizer，将专用 TTS 教师的表现力迁移给音频语言模型。",
+    "summaryEn": "Uses waveforms to bridge speech tokenizers and distill expressive TTS capabilities into audio language models.",
+    "evidenceZh": "作者报告两个学生模型的 VStyle Overall 分别提升 8.4% 与 9.1%；应结合基线与实验表阅读。",
+    "evidenceEn": "Reports VStyle Overall gains of 8.4% and 9.1% for two student models; inspect the baselines and experimental tables.",
+    "constraintsZh": "训练与语音到语音推理代码已发布；当前 README 中权重和数据仍标记为待发布。",
+    "constraintsEn": "Training and speech-to-speech inference code are released; the README marks weights and data as forthcoming.",
+    "sourceUrl": "https://github.com/MM-Speech/WaveRL"
+  }
+}

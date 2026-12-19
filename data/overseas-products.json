@@ -1,0 +1,138 @@
+{
+  "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
+  "archivedOn": "2026-12-19",
+  "items": [
+    {
+      "id": "overseas:apple-live-translation",
+      "kind": "news",
+      "title": "Apple Live Translation：把多语翻译嵌入系统通信场景",
+      "titleEn": "Apple Live Translation: multilingual translation inside system communication",
+      "summaryZh": "Apple 将 Live Translation 放进 Messages、FaceTime、Phone 与 AirPods 等系统场景，优势是多语言切换自然；公开资料对东南亚句内混语仍缺少专项承诺。",
+      "summaryEn": "Apple brings Live Translation into Messages, FaceTime, Phone, and AirPods. The strength is seamless language switching, while explicit Southeast Asian code-switching support is not publicly emphasized.",
+      "categories": ["speech", "omni", "text", "asr"],
+      "url": "https://support.apple.com/en-euro/guide/iphone/iph22b72984d/ios",
+      "venue": "ChatGPT 出海调研 · Apple 官方"
+    },
+    {
+      "id": "overseas:samsung-galaxy-ai-live-translate",
+      "kind": "news",
+      "title": "Samsung Galaxy AI：区域语言包与端侧翻译转写组合",
+      "titleEn": "Samsung Galaxy AI: regional language packs with on-device translation and transcription",
+      "summaryZh": "Galaxy AI 的 Live Translate、Interpreter、Transcript Assist 与 Chat Assist 已覆盖 Indonesian、Thai、Vietnamese、Filipino，路线接近区域语言包加端侧翻译与转写。",
+      "summaryEn": "Galaxy AI combines Live Translate, Interpreter, Transcript Assist, and Chat Assist with Indonesian, Thai, Vietnamese, and Filipino coverage, following a regional-language-pack plus on-device translation strategy.",
+      "categories": ["speech", "omni", "asr", "text"],
+      "url": "https://www.samsungmobilepress.com/press-releases/galaxy-ai-now-supports-more-languages-with-latest-update/",
+      "venue": "ChatGPT 出海调研 · Samsung 官方"
+    },
+    {
+      "id": "overseas:oppo-coloros-ai-translation",
+      "kind": "news",
+      "title": "OPPO ColorOS AI 翻译：把多语言能力放进系统与服务链路",
+      "titleEn": "OPPO ColorOS AI translation across the system and service workflow",
+      "summaryZh": "OPPO 与 Microsoft AI 合作，把翻译和语音能力放进 ColorOS、文档与售后客服链路；海外用户价值更多来自完整服务覆盖，而不只是单点模型。",
+      "summaryEn": "OPPO works with Microsoft AI to bring translation and voice capabilities into ColorOS, documents, support, and service workflows. Overseas value comes from end-to-end coverage rather than a single model.",
+      "categories": ["speech", "text", "image"],
+      "url": "https://www.oppo.com/en/newsroom/press/oppo-coloros-15-launch-microsoft-ai/",
+      "venue": "ChatGPT 出海调研 · OPPO 官方"
+    },
+    {
+      "id": "overseas:xiaomi-ai-subtitles",
+      "kind": "news",
+      "title": "Xiaomi AI Subtitles：东南亚多语字幕与系统级 AI 能力",
+      "titleEn": "Xiaomi AI Subtitles: Southeast Asian multilingual captions and system AI",
+      "summaryZh": "Xiaomi AI subtitles 与 HyperAI 覆盖 Malay、Indonesian、Vietnamese、Thai、Filipino 等语言，适合观察系统字幕、转写与翻译在东南亚机型上的落地。",
+      "summaryEn": "Xiaomi AI subtitles and HyperAI cover Malay, Indonesian, Vietnamese, Thai, Filipino, and more, making them useful examples of system captions, transcription, and translation in Southeast Asia.",
+      "categories": ["asr", "speech", "text"],
+      "url": "https://www.mi.com/ph/support/faq/details/KA-536505/",
+      "venue": "ChatGPT 出海调研 · Xiaomi 官方"
+    },
+    {
+      "id": "overseas:vivo-ai-captions",
+      "kind": "news",
+      "title": "vivo AI Captions：会议、通话与视频的多语转写",
+      "titleEn": "vivo AI Captions: multilingual transcription for meetings, calls, and video",
+      "summaryZh": "vivo 的 AI Captions 面向会议、通话和视频，公开资料强调多语转写、摘录与翻译；区域适配重点是常见应用、语言覆盖和不同机型的开放范围。",
+      "summaryEn": "vivo AI Captions targets meetings, calls, and video with multilingual transcription, notes, and translation. Regional readiness depends on app coverage, supported languages, and device availability.",
+      "categories": ["asr", "speech", "text"],
+      "url": "https://www.vivo.com/in/products/y31t-5g",
+      "venue": "ChatGPT 出海调研 · vivo 官方"
+    },
+    {
+      "id": "overseas:azure-speech",
+      "kind": "news",
+      "title": "Microsoft Azure Speech：通用云端语音底座仍需要区域混语适配",
+      "titleEn": "Microsoft Azure Speech: a broad cloud base that still needs regional code-switching adaptation",
+      "summaryZh": "Azure Speech 语言覆盖广，适合做云端语音底座；真实 Taglish、Manglish、Singlish 等混语场景仍需补充语料、口音测试和业务评测。",
+      "summaryEn": "Azure Speech has broad language coverage and fits as a cloud speech foundation, but realistic Taglish, Manglish, and Singlish use still benefits from extra data, accent testing, and domain evaluation.",
+      "categories": ["asr", "tts", "speech"],
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/Speech-Service/language-support",
+      "venue": "ChatGPT 出海调研 · Microsoft 官方"
+    },
+    {
+      "id": "overseas:aws-transcribe",
+      "kind": "news",
+      "title": "AWS Transcribe：海外语音应用的通用识别基础设施",
+      "titleEn": "AWS Transcribe: general speech-recognition infrastructure for overseas applications",
+      "summaryZh": "AWS Transcribe 提供多语言流式与批量转写能力，适合作为海外语音应用的基础设施；混语、口音、专名和本地俚语通常需要二次适配。",
+      "summaryEn": "AWS Transcribe provides multilingual streaming and batch transcription for overseas products. Code-switching, accents, proper nouns, and local slang usually require additional adaptation.",
+      "categories": ["asr", "speech"],
+      "url": "https://docs.aws.amazon.com/transcribe/latest/dg/supported-languages.html",
+      "venue": "ChatGPT 出海调研 · AWS 官方"
+    },
+    {
+      "id": "overseas:google-cloud-speech",
+      "kind": "news",
+      "title": "Google Cloud Speech-to-Text：广泛语种覆盖后的本地体验竞争",
+      "titleEn": "Google Cloud Speech-to-Text: local experience becomes the differentiator after language coverage",
+      "summaryZh": "Google Cloud Speech-to-Text 具备广泛语言与模型选择，是东南亚产品的通用识别底座；本地混语、口音和专名仍要通过数据与业务评测拉开体验差距。",
+      "summaryEn": "Google Cloud Speech-to-Text offers broad language and model choices, but local code-switching, accents, and named entities still determine the experienced quality gap.",
+      "categories": ["asr", "speech"],
+      "url": "https://cloud.google.com/speech-to-text/docs/speech-to-text-supported-languages",
+      "venue": "ChatGPT 出海调研 · Google Cloud 官方"
+    },
+    {
+      "id": "overseas:sea-lion",
+      "kind": "news",
+      "title": "SEA-LION：面向东南亚语言与文化语境的区域模型",
+      "titleEn": "SEA-LION: regional models built for Southeast Asian languages and cultural context",
+      "summaryZh": "SEA-LION 面向东南亚语言与文化语境，价值不在通用榜单，而在区域语种覆盖和本地语境适配，可作为 SEA 产品的区域模型底座。",
+      "summaryEn": "SEA-LION focuses on Southeast Asian languages and cultural context. Its strategic value is regional coverage and localization, making it a candidate regional model base.",
+      "categories": ["text", "speech", "asr"],
+      "url": "https://sea-lion.ai/about/",
+      "venue": "ChatGPT 出海调研 · SEA-LION 官方"
+    },
+    {
+      "id": "overseas:meralion",
+      "kind": "news",
+      "title": "MERaLiON：新加坡方向的多模态、语音与语言模型平台",
+      "titleEn": "MERaLiON: a Singapore-oriented multimodal speech and language platform",
+      "summaryZh": "MERaLiON 聚焦新加坡与东南亚方向的多模态、语音和语言模型，适合观察区域化语音理解、生成与对话能力的组合方式。",
+      "summaryEn": "MERaLiON works on multimodal, speech, and language models for Singapore and Southeast Asia, offering a regional view of combined speech understanding and generation.",
+      "categories": ["speech", "omni", "asr", "tts"],
+      "url": "https://www.meralion.ai/",
+      "venue": "ChatGPT 出海调研 · MERaLiON 官方"
+    },
+    {
+      "id": "overseas:valsea",
+      "kind": "news",
+      "title": "VALSEA：围绕东南亚口音与语言差异的语音能力",
+      "titleEn": "VALSEA: speech capabilities centered on Southeast Asian accents and languages",
+      "summaryZh": "VALSEA 强调 Southeast Asian accents and languages，定位更贴近真实口音与区域语言，而不是只覆盖少数标准语种。",
+      "summaryEn": "VALSEA emphasizes Southeast Asian accents and languages, positioning itself closer to real regional speech than to a small set of standardized languages.",
+      "categories": ["asr", "tts", "speech"],
+      "url": "https://valsea.ai/",
+      "venue": "ChatGPT 出海调研 · VALSEA 官方"
+    },
+    {
+      "id": "overseas:firechat-pyrotechnics",
+      "kind": "news",
+      "title": "Pyrotechnics FireChat：面向东南亚企业的语音优先智能体",
+      "titleEn": "Pyrotechnics FireChat: voice-first agents built for Southeast Asian businesses",
+      "summaryZh": "Pyrotechnics 的 FireChat 面向东南亚企业，强调电话、WhatsApp 与 Telegram 全渠道服务，以及 Singlish、Manglish、区域口音和本地合规。",
+      "summaryEn": "Pyrotechnics FireChat targets Southeast Asian businesses with voice, WhatsApp, and Telegram agents, emphasizing Singlish, Manglish, regional accents, and local compliance.",
+      "categories": ["speech", "omni", "asr", "tts"],
+      "url": "https://pyrotechnics.io/",
+      "venue": "ChatGPT 出海调研 · Pyrotechnics 官方"
+    }
+  ]
+}

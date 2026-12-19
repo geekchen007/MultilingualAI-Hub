@@ -54,3 +54,14 @@ test('按本地阅读来源筛选，只有年份的引用不虚构月日', () =>
   assert.equal(selectItems([{ title: 'a', collection: 'hub' }, { title: 'b', collection: 'local' }], { collection: 'local' }).length, 1);
   assert.match(toBibtex({ id: 'acl:x', title: 'Title', publicationYear: '2024' }), /year = \{2024\}/u);
 });
+
+test('Stars 排序区分 0 与未知，按团队名称搜索，支持只有年份的排序', () => {
+  const items = [
+    { id: 'a', title: 'A', github: { stars: 0, ownerName: 'Lab Zero' }, date: '2024-01-01' },
+    { id: 'b', title: 'B', github: { stars: 100 }, publicationYear: '2025' },
+    { id: 'c', title: 'C', date: null },
+  ];
+  assert.deepEqual(selectItems(items, { sort: 'stars' }).map(item => item.id), ['b', 'a', 'c']);
+  assert.deepEqual(selectItems(items, { sort: 'newest' }).map(item => item.id), ['b', 'a', 'c']);
+  assert.equal(selectItems(items, { query: 'Lab Zero' }).length, 1);
+});

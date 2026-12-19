@@ -1,57 +1,20 @@
-﻿<!doctype html>
-<html lang="zh-CN">
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#2563eb">
-    <meta name="description" content="聚焦多语言 ASR、多语言 TTS、全双工 OMNI、语音翻译、文本翻译与图像翻译的本地研究情报站。">
-    <title>LinguaScope · 多语言智能情报站</title>
+    <meta name="theme-color" content="#061219">
+    <meta name="description" content="Multilingual Intelligence Foresight System — a bilingual global atlas of multilingual ASR, TTS, OMNI, speech, text, and image translation research.">
+    <title>多语言智能先知系统 · Multilingual Intelligence Foresight System</title>
     <link rel="icon" href="./favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="./styles.css">
+    <link rel="stylesheet" href="./observatory.css">
+    <link rel="stylesheet" href="./atmosphere.css">
     <script type="module" src="./app.mjs"></script>
   </head>
   <body>
-    <a class="skip-link" href="#results">跳至内容</a>
-    <header class="header">
-      <a class="brand" href="#overview" aria-label="LinguaScope 首页"><span class="brand-mark">LS</span><span>LinguaScope<span class="brand-en">MULTILINGUAL AI INTELLIGENCE</span></span></a>
-      <nav class="top-nav" aria-label="主要导航" id="top-nav"></nav>
-      <div class="header-end"><span class="local-label">本地研究空间</span><button class="icon-button menu-toggle" id="menu-toggle" aria-label="展开方向导航" aria-expanded="false"></button></div>
-    </header>
-    <div class="layout">
-      <aside class="sidebar" id="sidebar">
-        <div class="sidebar-label">研究方向 <span>RESEARCH</span></div>
-        <nav aria-label="业务方向" id="category-nav"></nav>
-        <div class="sidebar-divider"></div>
-        <button class="saved-nav" id="saved-nav"></button>
-        <div class="sidebar-note"><span class="note-symbol">文 A</span><h3>语言不同，探索相通。</h3><p>把分散的研究，放回同一张知识地图。</p><button class="text-button" id="about-button">关于这个站点</button></div>
-        <div class="sidebar-bottom">独立本地站点 · v1.0<br>源于 Multimodal AI HOT 归档</div>
-      </aside>
-      <main id="main">
-        <div class="page-heading"><div><div class="eyebrow">MULTILINGUAL AI OBSERVATORY</div><h1 id="page-title">跨越语言，追踪智能<span>。</span></h1><p id="page-description">从语音到视觉，连接多语言智能的研究与实践。</p></div><span class="snapshot" id="snapshot">正在读取归档</span></div>
-        <section class="signal-panel" id="signal-panel" aria-label="六类多语言智能业务">
-          <div class="signal-intro"><span class="signal-kicker">听见 · 理解 · 连接</span><h2>Every language.<br>One conversation.</h2><p>让声音、文字与画面<br>跨越语言的边界。</p><span class="signal-footer">多语言智能 / 六个研究方向</span></div>
-          <div class="signal-art" aria-hidden="true"><div class="signal-line"><span>你好，世界</span><b>中文</b></div><div class="wave-line" id="wave-line"></div><div class="signal-line english"><span>Hello, world.</span><b>EN</b></div><div class="signal-line japanese"><span>こんにちは、世界</span><b>日本語</b></div><div class="signal-caption">SPEECH · TEXT · VISION</div></div>
-        </section>
-        <section class="direction-grid" id="direction-grid" aria-label="按业务探索"></section>
-        <div class="content-layout">
-          <section class="content-section" id="results" tabindex="-1">
-            <div class="section-heading"><div><span class="section-mark"></span><h2 id="section-title">研究情报</h2><span id="result-count" class="count"></span></div><button class="text-button export-button" id="export-button">导出结果</button></div>
-            <div class="search-box"><span id="search-icon"></span><input id="search" type="search" placeholder="搜索论文、项目、作者或关键词…" aria-label="搜索研究情报" autocomplete="off"><kbd>/</kbd></div>
-            <div class="filter-bar"><div class="type-tabs" id="type-tabs" aria-label="内容类型"></div><div class="sort-options"><select id="collection" aria-label="内容来源"><option value="all">全部来源</option><option value="local">我的本地阅读</option><option value="hub">Hub 归档</option></select><label class="code-check"><input type="checkbox" id="code-only">含代码</label><select id="sort" aria-label="排序方式"><option value="newest">日期从新到旧</option><option value="oldest">日期从旧到新</option><option value="title">按标题排序</option></select></div></div>
-            <div id="active-filter"></div><div class="item-list" id="item-list" aria-live="polite"><div class="empty-state">正在读取本地归档…</div></div>
-            <p class="results-footnote">日期保留归档语义；缺少发表日期的论文会单独标注。关键词分类可能存在偏差，请结合原文判断。</p>
-          </section>
-          <aside class="right-rail" aria-label="研究概览">
-            <section class="rail-card"><div class="rail-heading"><h2>方向速览</h2><span>本地收录</span></div><div id="coverage"></div><p class="rail-note">同一条目可能关联多个方向。</p></section>
-            <section class="rail-card reading-card"><div class="rail-heading"><h2>建立你的阅读清单</h2><span id="reading-icon"></span></div><p>收藏值得继续读的论文和项目，让下一次探索从这里开始。</p><button class="secondary-button" id="open-saved">查看我的收藏 <span id="saved-count">0</span></button><small>仅保存在当前浏览器</small></section>
-            <section class="source-note"><h3>有来源，才有线索。</h3><p id="source-description">合并本地阅读论文与 Multimodal AI HOT 归档，保留原文入口。本地导入论文单独标注元数据核对状态。</p><button class="text-button" id="source-button">数据与许可说明</button></section>
-          </aside>
-        </div>
-        <footer>LinguaScope · 多语言智能情报站 <span>为研究而整理，为探索而连接。</span></footer>
-      </main>
-    </div>
-    <dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow">RESEARCH NOTE</span><button class="icon-button" id="close-dialog" aria-label="关闭详情"></button></div><div id="dialog-content"></div></dialog>
-    <div id="toast" class="toast" role="status"></div>
+    <canvas class="atmosphere-canvas" id="atmosphere-canvas" aria-hidden="true"></canvas>
+    <div id="app"><p class="empty-state">Loading Multilingual Intelligence Foresight System / 正在读取资料库…</p></div>
+    <noscript>Multilingual Intelligence Foresight System requires JavaScript / 请启用 JavaScript。</noscript>
   </body>
 </html>
-

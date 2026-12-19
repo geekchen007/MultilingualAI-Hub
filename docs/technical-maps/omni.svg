@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+  <defs><marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3b82f6"/></marker></defs>
+  <rect width="1200" height="820" fill="#ffffff"/>
+  <text x="50" y="63" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="28" font-weight="650" text-anchor="start"><tspan x="50" dy="0">全双工 OMNI 技术地图</tspan></text>
+<text x="50" y="100" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="18" font-weight="500" text-anchor="start"><tspan x="50" dy="0">让模型边听边说，并持续处理语音、文本与视觉事件。难点从单轮生成转向时间同步、状态记忆与打断决策。</tspan></text>
+<line x1="50" y1="143" x2="1150" y2="143" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="50" y="163" width="250" height="418" rx="16" fill="#dbe4ff" fill-opacity="0.42" stroke="#94a3b8" stroke-width="2"/>
+<text x="67" y="197" fill="#3b82f6" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="start"><tspan x="67" dy="0">01</tspan></text>
+<text x="67" y="227" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="67" dy="0">输入</tspan></text>
+<text x="67" y="254" fill="#3b82f6" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="67" dy="0">INPUT</tspan></text>
+<rect x="67" y="276" width="216" height="56" rx="16" fill="#a5d8ff" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="175" y="310" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="175" dy="0">流式音频</tspan></text>
+<rect x="67" y="348" width="216" height="56" rx="16" fill="#d3f9d8" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="175" y="382" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="175" dy="0">视频 / 视觉</tspan></text>
+<rect x="67" y="420" width="216" height="56" rx="16" fill="#e5dbff" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="175" y="454" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="175" dy="0">文本上下文</tspan></text>
+<rect x="67" y="492" width="216" height="56" rx="16" fill="#fff3bf" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="175" y="526" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="175" dy="0">双向用户事件</tspan></text>
+<line x1="296" y1="193" x2="332" y2="193" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="340" y="163" width="250" height="418" rx="16" fill="#e5dbff" fill-opacity="0.42" stroke="#94a3b8" stroke-width="2"/>
+<text x="357" y="197" fill="#3b82f6" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="start"><tspan x="357" dy="0">02</tspan></text>
+<text x="357" y="227" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="357" dy="0">建模</tspan></text>
+<text x="357" y="254" fill="#3b82f6" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="357" dy="0">MODEL</tspan></text>
+<rect x="357" y="276" width="216" height="56" rx="16" fill="#d3f9d8" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="465" y="310" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="465" dy="0">共享骨干</tspan></text>
+<rect x="357" y="348" width="216" height="56" rx="16" fill="#e5dbff" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="465" y="382" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="465" dy="0">音频 Token</tspan></text>
+<rect x="357" y="420" width="216" height="56" rx="16" fill="#fff3bf" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="465" y="454" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="465" dy="0">视觉编码</tspan></text>
+<rect x="357" y="492" width="216" height="56" rx="16" fill="#a5d8ff" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="465" y="526" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="465" dy="0">状态与记忆</tspan></text>
+<line x1="586" y1="193" x2="622" y2="193" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="630" y="163" width="250" height="418" rx="16" fill="#d3f9d8" fill-opacity="0.42" stroke="#94a3b8" stroke-width="2"/>
+<text x="647" y="197" fill="#3b82f6" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="start"><tspan x="647" dy="0">03</tspan></text>
+<text x="647" y="227" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="647" dy="0">交互</tspan></text>
+<text x="647" y="254" fill="#3b82f6" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="647" dy="0">INTERACT</tspan></text>
+<rect x="647" y="276" width="216" height="56" rx="16" fill="#e5dbff" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="755" y="310" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="755" dy="0">轮流检测</tspan></text>
+<rect x="647" y="348" width="216" height="56" rx="16" fill="#fff3bf" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="755" y="382" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="755" dy="0">打断处理</tspan></text>
+<rect x="647" y="420" width="216" height="56" rx="16" fill="#a5d8ff" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="755" y="454" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="755" dy="0">工具调用</tspan></text>
+<rect x="647" y="492" width="216" height="56" rx="16" fill="#d3f9d8" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="755" y="526" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="755" dy="0">流式语音生成</tspan></text>
+<line x1="876" y1="193" x2="912" y2="193" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="920" y="163" width="250" height="418" rx="16" fill="#ffd8a8" fill-opacity="0.42" stroke="#94a3b8" stroke-width="2"/>
+<text x="937" y="197" fill="#3b82f6" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="start"><tspan x="937" dy="0">04</tspan></text>
+<text x="937" y="227" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="937" dy="0">验证</tspan></text>
+<text x="937" y="254" fill="#3b82f6" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="937" dy="0">EVALUATE</tspan></text>
+<rect x="937" y="276" width="216" height="56" rx="16" fill="#fff3bf" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="1045" y="310" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="1045" dy="0">首响延迟</tspan></text>
+<rect x="937" y="348" width="216" height="56" rx="16" fill="#a5d8ff" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="1045" y="382" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="1045" dy="0">打断恢复</tspan></text>
+<rect x="937" y="420" width="216" height="56" rx="16" fill="#d3f9d8" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="1045" y="454" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="1045" dy="0">全双工基准</tspan></text>
+<rect x="937" y="492" width="216" height="56" rx="16" fill="#e5dbff" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="1045" y="526" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="1045" dy="0">长时稳定性</tspan></text>
+<text x="50" y="624" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="50" dy="0">选型与验证关注</tspan></text>
+<rect x="50" y="642" width="346" height="128" rx="16" fill="#fff3bf" fill-opacity="1" stroke="#d6a84b" stroke-width="1.5"/>
+<text x="63" y="668" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="63" dy="0">01  全双工不是把 ASR、LLM、TTS 简单串联，而是</tspan><tspan x="63" dy="17.5">共享时间轴上的联合决策。</tspan></text>
+<rect x="420" y="642" width="346" height="128" rx="16" fill="#fff3bf" fill-opacity="1" stroke="#d6a84b" stroke-width="1.5"/>
+<text x="433" y="668" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="433" dy="0">02  轮流检测与打断恢复通常比离线识别准确率更影</tspan><tspan x="433" dy="17.5">响真实体验。</tspan></text>
+<rect x="790" y="642" width="346" height="128" rx="16" fill="#fff3bf" fill-opacity="1" stroke="#d6a84b" stroke-width="1.5"/>
+<text x="803" y="668" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="803" dy="0">03  端到端延迟应拆分为感知、决策和首包输出，避</tspan><tspan x="803" dy="17.5">免只报平均耗时。</tspan></text>
+  </svg>

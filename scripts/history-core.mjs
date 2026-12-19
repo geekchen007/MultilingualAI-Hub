@@ -95,7 +95,7 @@ export function extractReferences(text, hint = '') {
 }
 
 export function mergePapers(archived, local) {
-  const result = archived.map(item => ({ ...item, collection: 'hub' }));
+  const result = archived.map(item => ({ ...item, collection: item.collection || 'hub' }));
   const index = new Map(result.map((item, position) => [paperIdentity(item.url)?.id || item.id, position]));
   for (const item of local) {
     const key = paperIdentity(item.url)?.id || item.id;

@@ -1,29 +1,30 @@
 {
-  "generatedAt": "2026-12-18T14:56:02.360Z",
+  "generatedAt": "2026-12-19T03:38:02.060Z",
   "report": {
-    "generatedAt": "2026-12-18T14:56:02.360Z",
+    "generatedAt": "2026-12-19T03:38:02.060Z",
     "scanned": {
       "sessionFiles": 909,
       "noteFiles": 4216,
       "chatgptConversations": 0,
-      "visibleMessages": 15895,
+      "visibleMessages": 15928,
       "errors": 26,
       "excludedCurrentProject": 1
     },
-    "uniqueReferences": 674,
-    "importedPapers": 173,
+    "uniqueReferences": 713,
+    "importedPapers": 206,
+    "chatgptCloudReferences": 43,
     "duplicateTitles": 3,
     "unresolvedMetadata": 7,
-    "excludedUnrelated": 491,
+    "excludedUnrelated": 497,
     "categories": {
-      "多语言 ASR": 84,
-      "多语言 TTS": 22,
-      "流式全双工 OMNI": 42,
-      "多语言语音翻译": 45,
-      "文本翻译": 46,
-      "图像翻译": 3
+      "多语言 ASR": 102,
+      "多语言 TTS": 32,
+      "流式全双工 OMNI": 52,
+      "多语言语音翻译": 48,
+      "文本翻译": 51,
+      "图像翻译": 5
     },
-    "coverage": "覆盖本地 Codex 会话与配置的笔记目录；未访问 ChatGPT 云端完整历史。"
+    "coverage": "Local Codex sessions and notes plus public paper references from ChatGPT cloud research index v79. This does not include all cloud chats or re-verify every research claim."
   },
   "items": [
     {
@@ -65,6 +66,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -103,6 +105,7 @@
         }
       ],
       "occurrenceCount": 4,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -149,6 +152,7 @@
         }
       ],
       "occurrenceCount": 4,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -256,6 +260,7 @@
         }
       ],
       "occurrenceCount": 15,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -294,6 +299,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -333,6 +339,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -369,6 +376,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -411,6 +419,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -450,6 +459,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -489,6 +499,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -529,6 +540,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -566,6 +578,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -607,6 +620,7 @@
         }
       ],
       "occurrenceCount": 4,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -647,6 +661,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -684,6 +699,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -724,6 +740,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -764,6 +781,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -803,6 +821,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -839,6 +858,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -879,6 +899,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -938,6 +959,7 @@
         }
       ],
       "occurrenceCount": 4,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1039,6 +1061,7 @@
         }
       ],
       "occurrenceCount": 9,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1078,6 +1101,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1127,6 +1151,7 @@
         }
       ],
       "occurrenceCount": 19,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1194,6 +1219,7 @@
         }
       ],
       "occurrenceCount": 7,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1244,6 +1270,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1286,6 +1313,7 @@
         }
       ],
       "occurrenceCount": 6,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1323,6 +1351,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1363,6 +1392,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1402,6 +1432,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1440,6 +1471,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1477,6 +1509,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1549,6 +1582,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1585,6 +1619,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1625,6 +1660,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1660,6 +1696,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1701,6 +1738,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1744,6 +1782,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1789,6 +1828,7 @@
         }
       ],
       "occurrenceCount": 4,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1827,6 +1867,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1867,6 +1908,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1904,6 +1946,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -1964,6 +2007,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -2006,6 +2050,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -2081,6 +2126,7 @@
         }
       ],
       "occurrenceCount": 21,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -2097,11 +2143,11 @@
       "publicationYear": "2026",
       "dateType": "publication",
       "archivedOn": "2026-09-25",
-      "sourceFile": "local-history/8ccbe34ab3bc2732.json",
-      "source": "Codex / 本地阅读记录",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
       "collection": "local",
       "url": "https://arxiv.org/abs/2609.13814",
-      "venue": "arXiv · 本地阅读",
+      "venue": "arXiv · ChatGPT cloud research index",
       "authors": [
         "Ant Group"
       ],
@@ -2128,9 +2174,14 @@
         {
           "id": "da2a62d8589c84b2",
           "type": "note"
+        },
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
         }
       ],
       "occurrenceCount": 23,
+      "historySource": "ChatGPT cloud research index, v79",
       "codeUrl": null,
       "repository": null
     },
@@ -2270,6 +2321,7 @@
         }
       ],
       "occurrenceCount": 9,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -2310,6 +2362,7 @@
         }
       ],
       "occurrenceCount": 4,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -2350,6 +2403,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -2402,6 +2456,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -2439,6 +2494,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -2500,6 +2556,7 @@
         }
       ],
       "occurrenceCount": 5,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -2550,6 +2607,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -2594,6 +2652,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -2636,6 +2695,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -2674,6 +2734,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -2709,6 +2770,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -2746,6 +2808,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -2785,6 +2848,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -2826,6 +2890,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -2862,6 +2927,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -2899,6 +2965,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -2935,6 +3002,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -2976,6 +3044,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -3013,6 +3082,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -3054,6 +3124,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -3091,6 +3162,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -3144,6 +3216,7 @@
         }
       ],
       "occurrenceCount": 4,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -3160,11 +3233,11 @@
       "publicationYear": "2023",
       "dateType": "publication",
       "archivedOn": "2026-10-05",
-      "sourceFile": "local-history/72808473b475cd92.json",
-      "source": "Codex / 本地阅读记录",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
       "collection": "local",
       "url": "https://arxiv.org/abs/2307.14743",
-      "venue": "arXiv · 本地阅读",
+      "venue": "arXiv · ChatGPT cloud research index",
       "authors": [
         "Dominik Macháček",
         "Raj Dabre",
@@ -3177,9 +3250,14 @@
         {
           "id": "72808473b475cd92",
           "type": "codex"
+        },
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
         }
       ],
       "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
       "codeUrl": null,
       "repository": null
     },
@@ -3196,11 +3274,11 @@
       "publicationYear": "2026",
       "dateType": "publication",
       "archivedOn": "2026-10-16",
-      "sourceFile": "local-history/72808473b475cd92.json",
-      "source": "Codex / 本地阅读记录",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
       "collection": "local",
       "url": "https://arxiv.org/abs/2607.13158",
-      "venue": "arXiv · 本地阅读",
+      "venue": "arXiv · ChatGPT cloud research index",
       "authors": [
         "Junkun Chen",
         "Jian Xue",
@@ -3221,9 +3299,14 @@
         {
           "id": "89fc419a39eaa7d4",
           "type": "codex"
+        },
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
         }
       ],
       "occurrenceCount": 6,
+      "historySource": "ChatGPT cloud research index, v79",
       "codeUrl": null,
       "repository": null
     },
@@ -3260,6 +3343,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -3303,6 +3387,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -3345,6 +3430,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -3410,6 +3496,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -3453,6 +3540,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -3494,6 +3582,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -3533,6 +3622,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -3570,6 +3660,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -3610,6 +3701,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -3688,6 +3780,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -3727,6 +3820,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -3770,6 +3864,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -3786,11 +3881,11 @@
       "publicationYear": "2026",
       "dateType": "publication",
       "archivedOn": "2026-09-25",
-      "sourceFile": "local-history/2e929ab7c1c620a1.json",
-      "source": "Codex / 本地阅读记录",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
       "collection": "local",
       "url": "https://arxiv.org/abs/2601.21337",
-      "venue": "arXiv · 本地阅读",
+      "venue": "arXiv · ChatGPT cloud research index",
       "authors": [
         "Xian Shi",
         "Xiong Wang",
@@ -3813,9 +3908,14 @@
         {
           "id": "2e929ab7c1c620a1",
           "type": "codex"
+        },
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
         }
       ],
       "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
       "codeUrl": null,
       "repository": null
     },
@@ -3854,6 +3954,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -3891,6 +3992,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -3926,6 +4028,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -3964,6 +4067,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4003,6 +4107,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4039,6 +4144,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4095,6 +4201,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4133,6 +4240,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4173,6 +4281,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4209,6 +4318,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4248,6 +4358,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4306,6 +4417,7 @@
         }
       ],
       "occurrenceCount": 4,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4346,6 +4458,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4385,6 +4498,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4425,6 +4539,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4467,6 +4582,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4574,6 +4690,7 @@
         }
       ],
       "occurrenceCount": 4,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4623,6 +4740,7 @@
         }
       ],
       "occurrenceCount": 4,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4663,6 +4781,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4705,6 +4824,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4745,6 +4865,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4783,6 +4904,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4822,6 +4944,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4869,6 +4992,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4909,6 +5033,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -4945,6 +5070,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5000,6 +5126,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5036,6 +5163,7 @@
         }
       ],
       "occurrenceCount": 9,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5075,6 +5203,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5115,6 +5244,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5163,6 +5293,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5198,6 +5329,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5236,6 +5368,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5274,6 +5407,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5319,6 +5453,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5357,6 +5492,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5401,6 +5537,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5438,6 +5575,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5455,11 +5593,11 @@
       "publicationYear": "2021",
       "dateType": "publication",
       "archivedOn": "2026-09-29",
-      "sourceFile": "local-history/a8a66587e2a4804f.json",
-      "source": "Codex / 本地阅读记录",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
       "collection": "local",
       "url": "https://arxiv.org/abs/2111.09296",
-      "venue": "arXiv · 本地阅读",
+      "venue": "arXiv · ChatGPT cloud research index",
       "authors": [
         "Arun Babu",
         "Changhan Wang",
@@ -5482,9 +5620,14 @@
         {
           "id": "a8a66587e2a4804f",
           "type": "codex"
+        },
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
         }
       ],
       "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
       "codeUrl": null,
       "repository": null
     },
@@ -5547,6 +5690,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5597,6 +5741,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5646,6 +5791,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5712,6 +5858,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5755,6 +5902,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5799,6 +5947,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5838,6 +5987,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5885,6 +6035,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5929,6 +6080,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5966,6 +6118,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -5982,11 +6135,11 @@
       "publicationYear": "2026",
       "dateType": "publication",
       "archivedOn": "2026-10-03",
-      "sourceFile": "local-history/770f83a7e845a40e.json",
-      "source": "Codex / 本地阅读记录",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
       "collection": "local",
       "url": "https://arxiv.org/abs/2609.31948",
-      "venue": "arXiv · 本地阅读",
+      "venue": "arXiv · ChatGPT cloud research index",
       "authors": [
         "Chengqian Ma",
         "Wenhao Feng",
@@ -6014,9 +6167,14 @@
         {
           "id": "04936225e76a3e16",
           "type": "codex"
+        },
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
         }
       ],
       "occurrenceCount": 3,
+      "historySource": "ChatGPT cloud research index, v79",
       "codeUrl": null,
       "repository": null
     },
@@ -6060,6 +6218,7 @@
         }
       ],
       "occurrenceCount": 12,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -6101,6 +6260,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -6205,6 +6365,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -6294,6 +6455,7 @@
         }
       ],
       "occurrenceCount": 4,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -6336,6 +6498,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -6378,6 +6541,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -6415,6 +6579,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -6453,6 +6618,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -6491,6 +6657,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -6527,6 +6694,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -6564,6 +6732,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -6603,6 +6772,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -6640,6 +6810,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -6685,6 +6856,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -6726,6 +6898,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -6765,6 +6938,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -6781,11 +6955,11 @@
       "publicationYear": "2026",
       "dateType": "publication",
       "archivedOn": "2026-10-18",
-      "sourceFile": "local-history/5049927859b27986.json",
-      "source": "Codex / 本地阅读记录",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
       "collection": "local",
       "url": "https://arxiv.org/abs/2610.20763",
-      "venue": "arXiv · 本地阅读",
+      "venue": "arXiv · ChatGPT cloud research index",
       "authors": [
         "Yuxuan Chen",
         "Yang Xiao",
@@ -6801,9 +6975,14 @@
         {
           "id": "5049927859b27986",
           "type": "codex"
+        },
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
         }
       ],
       "occurrenceCount": 2,
+      "historySource": "ChatGPT cloud research index, v79",
       "codeUrl": null,
       "repository": null
     },
@@ -6849,6 +7028,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -6917,6 +7097,7 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -6957,6 +7138,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -7410,6 +7592,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -7448,6 +7631,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -7485,6 +7669,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -7501,11 +7686,11 @@
       "publicationYear": "2026",
       "dateType": "publication",
       "archivedOn": "2026-08-04",
-      "sourceFile": "local-history/bc11edfc2ab91452.json",
-      "source": "本地论文笔记",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
       "collection": "local",
       "url": "https://arxiv.org/abs/2604.21406",
-      "venue": "arXiv · 本地阅读",
+      "venue": "arXiv · ChatGPT cloud research index",
       "authors": [
         "Chengyou Wang",
         "Hongfei Xue",
@@ -7524,9 +7709,14 @@
         {
           "id": "bc11edfc2ab91452",
           "type": "note"
+        },
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
         }
       ],
       "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
       "codeUrl": null,
       "repository": null
     },
@@ -7569,6 +7759,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -7624,6 +7815,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -7683,6 +7875,7 @@
         }
       ],
       "occurrenceCount": 5,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -7725,6 +7918,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -7891,6 +8085,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -7906,7 +8101,7 @@
       "date": "2025-05-17",
       "publicationYear": "2025",
       "dateType": "publication",
-      "archivedOn": "2026-12-18",
+      "archivedOn": "2026-12-19",
       "sourceFile": "local-history/ae66e689f67d88a2.json",
       "source": "本地论文笔记",
       "collection": "local",
@@ -7942,6 +8137,7 @@
         }
       ],
       "occurrenceCount": 3,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -7957,7 +8153,7 @@
       "date": "2026-06-12",
       "publicationYear": "2026",
       "dateType": "publication",
-      "archivedOn": "2026-12-18",
+      "archivedOn": "2026-12-19",
       "sourceFile": "local-history/ae66e689f67d88a2.json",
       "source": "本地论文笔记",
       "collection": "local",
@@ -7990,6 +8186,7 @@
         }
       ],
       "occurrenceCount": 4,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -8005,7 +8202,7 @@
       "date": "2026-05-04",
       "publicationYear": "2026",
       "dateType": "publication",
-      "archivedOn": "2026-12-18",
+      "archivedOn": "2026-12-19",
       "sourceFile": "local-history/ae66e689f67d88a2.json",
       "source": "本地论文笔记",
       "collection": "local",
@@ -8042,6 +8239,7 @@
         }
       ],
       "occurrenceCount": 4,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -8057,7 +8255,7 @@
       "date": "2026-05-20",
       "publicationYear": "2026",
       "dateType": "publication",
-      "archivedOn": "2026-12-18",
+      "archivedOn": "2026-12-19",
       "sourceFile": "local-history/ae66e689f67d88a2.json",
       "source": "本地论文笔记",
       "collection": "local",
@@ -8103,6 +8301,7 @@
         }
       ],
       "occurrenceCount": 4,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -8118,7 +8317,7 @@
       "date": "2025-03-06",
       "publicationYear": "2025",
       "dateType": "publication",
-      "archivedOn": "2026-12-18",
+      "archivedOn": "2026-12-19",
       "sourceFile": "local-history/ae66e689f67d88a2.json",
       "source": "本地论文笔记",
       "collection": "local",
@@ -8155,6 +8354,7 @@
         }
       ],
       "occurrenceCount": 4,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -8170,12 +8370,12 @@
       "date": "2025-07-30",
       "publicationYear": "2025",
       "dateType": "publication",
-      "archivedOn": "2026-12-18",
-      "sourceFile": "local-history/ae66e689f67d88a2.json",
-      "source": "本地论文笔记",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
       "collection": "local",
       "url": "https://arxiv.org/abs/2507.23159",
-      "venue": "arXiv · 本地阅读",
+      "venue": "arXiv · ChatGPT cloud research index",
       "authors": [
         "Guan-Ting Lin",
         "Shih-Yun Shan Kuan",
@@ -8204,9 +8404,14 @@
         {
           "id": "da2a62d8589c84b2",
           "type": "note"
+        },
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
         }
       ],
       "occurrenceCount": 4,
+      "historySource": "ChatGPT cloud research index, v79",
       "codeUrl": null,
       "repository": null
     },
@@ -8222,7 +8427,7 @@
       "date": "2026-09-11",
       "publicationYear": "2026",
       "dateType": "publication",
-      "archivedOn": "2026-12-18",
+      "archivedOn": "2026-12-19",
       "sourceFile": "local-history/ae66e689f67d88a2.json",
       "source": "本地论文笔记",
       "collection": "local",
@@ -8268,6 +8473,7 @@
         }
       ],
       "occurrenceCount": 4,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -8283,12 +8489,12 @@
       "date": "2026-09-17",
       "publicationYear": "2026",
       "dateType": "publication",
-      "archivedOn": "2026-12-18",
-      "sourceFile": "local-history/ae66e689f67d88a2.json",
-      "source": "本地论文笔记",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
       "collection": "local",
       "url": "https://arxiv.org/abs/2609.19596",
-      "venue": "arXiv · 本地阅读",
+      "venue": "arXiv · ChatGPT cloud research index",
       "authors": [
         "Linkai Peng",
         "Baorian Nuchged",
@@ -8314,9 +8520,14 @@
         {
           "id": "da2a62d8589c84b2",
           "type": "note"
+        },
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
         }
       ],
       "occurrenceCount": 4,
+      "historySource": "ChatGPT cloud research index, v79",
       "codeUrl": null,
       "repository": null
     },
@@ -8332,7 +8543,7 @@
       "date": "2026-03-09",
       "publicationYear": "2026",
       "dateType": "publication",
-      "archivedOn": "2026-12-18",
+      "archivedOn": "2026-12-19",
       "sourceFile": "local-history/ae66e689f67d88a2.json",
       "source": "本地论文笔记",
       "collection": "local",
@@ -8371,6 +8582,7 @@
         }
       ],
       "occurrenceCount": 4,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -8388,7 +8600,7 @@
       "date": "2024-11-27",
       "publicationYear": "2024",
       "dateType": "publication",
-      "archivedOn": "2026-12-18",
+      "archivedOn": "2026-12-19",
       "sourceFile": "local-history/da2a62d8589c84b2.json",
       "source": "本地论文笔记",
       "collection": "local",
@@ -8416,6 +8628,7 @@
         }
       ],
       "occurrenceCount": 1,
+      "historySource": null,
       "codeUrl": null,
       "repository": null
     },
@@ -8456,6 +8669,1350 @@
         }
       ],
       "occurrenceCount": 2,
+      "historySource": null,
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2610.09307",
+      "kind": "paper",
+      "title": "vLLM-Omni Technical Report: A Unified Serving Runtime for Omni-Modality Generation",
+      "titleEn": "vLLM-Omni Technical Report: A Unified Serving Runtime for Omni-Modality Generation",
+      "summary": "涉及多语言 TTS、流式全双工 OMNI方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "tts",
+        "omni"
+      ],
+      "date": "2026-10-07",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2610.09307",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "vLLM-Omni Team"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2610.09307",
+      "verifiedAt": "2026-12-19T03:30:41.233Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2609.37007",
+      "kind": "paper",
+      "title": "RVQ Position Aware Speculative Decoding for On Device Text to Speech",
+      "titleEn": "RVQ Position Aware Speculative Decoding for On Device Text to Speech",
+      "summary": "涉及多语言 TTS方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "tts"
+      ],
+      "date": "2026-09-29",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2609.37007",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Berkin Durmus",
+        "Eduardo Pacheco",
+        "Zach Nagengast",
+        "Atila Orhon"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2609.37007",
+      "verifiedAt": "2026-12-19T03:30:41.233Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2606.22983",
+      "kind": "paper",
+      "title": "OmniCast: Interaction-Aware Serving for Real-Time Omni-Modal LLMs",
+      "titleEn": "OmniCast: Interaction-Aware Serving for Real-Time Omni-Modal LLMs",
+      "summary": "涉及流式全双工 OMNI方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "omni"
+      ],
+      "date": "2026-06-22",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2606.22983",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Xiangyu Zhi",
+        "Peiqi Yin",
+        "Sheng Guan",
+        "Chenguang Zheng",
+        "James Cheng",
+        "Xiao Yan"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2606.22983",
+      "verifiedAt": "2026-12-19T03:30:41.233Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2606.28728",
+      "kind": "paper",
+      "title": "Improving Large-Scale Weakly Supervised ASR by Filtering and Selection",
+      "titleEn": "Improving Large-Scale Weakly Supervised ASR by Filtering and Selection",
+      "summary": "涉及多语言 ASR方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2026-06-27",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2606.28728",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Kohei Matsuura",
+        "Masato Mimura"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2606.28728",
+      "verifiedAt": "2026-12-19T03:30:41.233Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2605.19069",
+      "kind": "paper",
+      "title": "Benchmarking Commercial ASR Systems on Code-Switching Speech: Arabic, Persian, and German",
+      "titleEn": "Benchmarking Commercial ASR Systems on Code-Switching Speech: Arabic, Persian, and German",
+      "summary": "涉及多语言 ASR方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2026-05-18",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2605.19069",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Sajjad Abdoli",
+        "Ghassan Al-Sumaidaee",
+        "Clayton W. Taylor",
+        "Ahmad ElShiekh",
+        "Ahmed Rashad"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2605.19069",
+      "verifiedAt": "2026-12-19T03:30:41.228Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2610.36538",
+      "kind": "paper",
+      "title": "Agentic Data Sampling Framework for Multilingual ASR via Linguistic-Aware Error-Driven Optimization",
+      "titleEn": "Agentic Data Sampling Framework for Multilingual ASR via Linguistic-Aware Error-Driven Optimization",
+      "summary": "涉及多语言 ASR方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2026-10-27",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2610.36538",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Zhiheng Qian",
+        "Junhao Du",
+        "Jing Peng",
+        "Hanqi Li",
+        "Kunyang Peng",
+        "Feng Xue",
+        "Lu Chen",
+        "Shuai Wang",
+        "Kai Yu"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2610.36538",
+      "verifiedAt": "2026-12-19T03:30:41.233Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2607.02757",
+      "kind": "paper",
+      "title": "Reinforcement Learning for Data-Efficient Code-Switched ASR",
+      "titleEn": "Reinforcement Learning for Data-Efficient Code-Switched ASR",
+      "summary": "涉及多语言 ASR、多语言 TTS方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "asr",
+        "tts"
+      ],
+      "date": "2026-07-02",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2607.02757",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Ziwei Ye",
+        "Peter Vickers"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2607.02757",
+      "verifiedAt": "2026-12-19T03:30:41.233Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2610.19869",
+      "kind": "paper",
+      "title": "SEA-HELM Audio: Evaluating Multilingual ASR-LLM Pipeline Performance Across SEA-HELM Subsets",
+      "titleEn": "SEA-HELM Audio: Evaluating Multilingual ASR-LLM Pipeline Performance Across SEA-HELM Subsets",
+      "summary": "涉及多语言 ASR方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2026-10-14",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2610.19869",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Aulia Adila",
+        "Yixian Tan",
+        "Jonathan Heng",
+        "Kunat Pipatanakul",
+        "Donghang Wu",
+        "Anocha Sutaveephamochanon"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2610.19869",
+      "verifiedAt": "2026-12-19T03:30:41.234Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2609.20833",
+      "kind": "paper",
+      "title": "Transsion's Speaker-Attributed Multilingual ASR System for the MLC-SLM 2026 Challenge",
+      "titleEn": "Transsion's Speaker-Attributed Multilingual ASR System for the MLC-SLM 2026 Challenge",
+      "summary": "涉及多语言 ASR方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2026-07-24",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2609.20833",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Zhecheng Ren",
+        "Xuanji He",
+        "Xiaoxiao Li",
+        "Zhichen Han",
+        "Gaoyang Dong",
+        "Gaosheng Zhang",
+        "Minchuan Chen",
+        "Fengjie Zhu"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2609.20833",
+      "verifiedAt": "2026-12-19T03:30:41.234Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2607.08208",
+      "kind": "paper",
+      "title": "Diarization-Guided Qwen-ASR Adaptation for Multilingual Two-Speaker Conversational Speech",
+      "titleEn": "Diarization-Guided Qwen-ASR Adaptation for Multilingual Two-Speaker Conversational Speech",
+      "summary": "涉及多语言 ASR、多语言 TTS方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "asr",
+        "tts"
+      ],
+      "date": "2026-07-09",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2607.08208",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Hao Wu",
+        "RongQi Han",
+        "Zhen Wang",
+        "Wei Liang",
+        "Wei Xu"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2607.08208",
+      "verifiedAt": "2026-12-19T03:30:45.242Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2607.05051",
+      "kind": "paper",
+      "title": "Listen, Think, Transcribe: Continuous Latent Test-Time Scaling for ASR",
+      "titleEn": "Listen, Think, Transcribe: Continuous Latent Test-Time Scaling for ASR",
+      "summary": "涉及多语言 ASR方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2026-07-06",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2607.05051",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Ho Lam Chung",
+        "Yiming Chen",
+        "Dau-Cheng Lyu",
+        "Hsiao-Tsung Hung",
+        "Hung-yi Lee"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2607.05051",
+      "verifiedAt": "2026-12-19T03:30:45.243Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2610.16579",
+      "kind": "paper",
+      "title": "LLM-HB: Language-Aware LLM-Guided Hotword Biasing for Code-Switching ASR",
+      "titleEn": "LLM-HB: Language-Aware LLM-Guided Hotword Biasing for Code-Switching ASR",
+      "summary": "涉及多语言 ASR方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2026-10-12",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2610.16579",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Yuxuan He",
+        "Genshun Wan",
+        "Pengcheng Li",
+        "Gongping Huang",
+        "Jianqing Gao",
+        "Yanmin Qian"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2610.16579",
+      "verifiedAt": "2026-12-19T03:30:45.243Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2610.19134",
+      "kind": "paper",
+      "title": "CAFE: Confining Feature Distillation to Language-Routed Adapters for Compact Multilingual Automatic Speech Recognition",
+      "titleEn": "CAFE: Confining Feature Distillation to Language-Routed Adapters for Compact Multilingual Automatic Speech Recognition",
+      "summary": "涉及多语言 ASR方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2026-10-13",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2610.19134",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Tianchi Liu",
+        "Nicholas Moratelli",
+        "Khurram Azeem Hashmi",
+        "Mohammadreza Zolfaghari",
+        "Rishabh Jain",
+        "Louis Lu",
+        "Changdae Park",
+        "Amril Nazir"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2610.19134",
+      "verifiedAt": "2026-12-19T03:30:45.243Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2512.24092",
+      "kind": "paper",
+      "title": "HY-MT1.5 Technical Report",
+      "titleEn": "HY-MT1.5 Technical Report",
+      "summary": "涉及文本翻译方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "text"
+      ],
+      "date": "2025-12-30",
+      "publicationYear": "2025",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2512.24092",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Mao Zheng",
+        "Zheng Li",
+        "Tao Chen",
+        "Mingyang Song",
+        "Di Wang"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2512.24092",
+      "verifiedAt": "2026-12-19T03:30:45.243Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2609.40181",
+      "kind": "paper",
+      "title": "Index-Translate: A Multilingual Translation Model Family -- Text, Speech, Controlled Dubbing, and Long-Document Translation",
+      "titleEn": "Index-Translate: A Multilingual Translation Model Family -- Text, Speech, Controlled Dubbing, and Long-Document Translation",
+      "summary": "涉及流式全双工 OMNI、多语言语音翻译、图像翻译方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "speech",
+        "image",
+        "omni"
+      ],
+      "date": "2026-09-30",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2609.40181",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Tianjiao Li",
+        "Mengran Yu",
+        "Chenyu Shi",
+        "Lusheng Zhang",
+        "Qisi Chen",
+        "Yanshan Zhou",
+        "Ji Qi",
+        "Jingying Liu",
+        "Yuang Feng",
+        "Ziang Cui",
+        "Tianxing Yan"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2609.40181",
+      "verifiedAt": "2026-12-19T03:30:45.243Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2506.00087",
+      "kind": "paper",
+      "title": "SwitchLingua: The First Large-Scale Multilingual and Multi-Ethnic Code-Switching Dataset",
+      "titleEn": "SwitchLingua: The First Large-Scale Multilingual and Multi-Ethnic Code-Switching Dataset",
+      "summary": "涉及多语言 ASR、多语言 TTS方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "asr",
+        "tts"
+      ],
+      "date": "2025-05-30",
+      "publicationYear": "2025",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2506.00087",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Peng Xie",
+        "Xingyuan Liu",
+        "Tsz Wai Chan",
+        "Yequan Bie",
+        "Yangqiu Song",
+        "Yang Wang",
+        "Hao Chen",
+        "Kani Chen"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2506.00087",
+      "verifiedAt": "2026-12-19T03:30:45.242Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2603.25460",
+      "kind": "paper",
+      "title": "CLAR: CIF-Localized Alignment for Retrieval-Augmented Speech LLM-Based Contextual ASR",
+      "titleEn": "CLAR: CIF-Localized Alignment for Retrieval-Augmented Speech LLM-Based Contextual ASR",
+      "summary": "涉及多语言 ASR方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2026-03-26",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2603.25460",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Shangkun Huang",
+        "Huan Shen",
+        "Wei Zou",
+        "Yunzhang Chen"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2603.25460",
+      "verifiedAt": "2026-12-19T03:30:45.243Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2603.06505",
+      "kind": "paper",
+      "title": "Speak in Context: Multilingual ASR with Speech Context Alignment via Contrastive Learning",
+      "titleEn": "Speak in Context: Multilingual ASR with Speech Context Alignment via Contrastive Learning",
+      "summary": "涉及多语言 ASR方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2026-03-06",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2603.06505",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Yuchen Zhang",
+        "Haralambos Mouratidis",
+        "Ravi Shekhar"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2603.06505",
+      "verifiedAt": "2026-12-19T03:30:45.242Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2608.16053",
+      "kind": "paper",
+      "title": "Agentic-DuplexGen: Decoupling Content, Timing, and Acoustics for Synthetic Dialogue Speech",
+      "titleEn": "Agentic-DuplexGen: Decoupling Content, Timing, and Acoustics for Synthetic Dialogue Speech",
+      "summary": "涉及多语言 TTS、流式全双工 OMNI方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "tts",
+        "omni"
+      ],
+      "date": "2026-08-17",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2608.16053",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Pengcheng Wang",
+        "Sheng Li",
+        "Jiyi Li",
+        "Takahiro Shinozaki"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2608.16053",
+      "verifiedAt": "2026-12-19T03:30:45.242Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2609.36903",
+      "kind": "paper",
+      "title": "MultiTalk: Scaling Full-Duplex Speech Models to Long, Multi-Party, Bilingual Conversation",
+      "titleEn": "MultiTalk: Scaling Full-Duplex Speech Models to Long, Multi-Party, Bilingual Conversation",
+      "summary": "涉及流式全双工 OMNI方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "omni"
+      ],
+      "date": "2026-09-29",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2609.36903",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Ke Wang",
+        "Houxing Ren",
+        "Zimu Lu",
+        "Yunqiao Yang",
+        "Zhuofan Zong",
+        "Mingjie Zhan",
+        "Hongsheng Li"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2609.36903",
+      "verifiedAt": "2026-12-19T03:30:49.806Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2610.02612",
+      "kind": "paper",
+      "title": "Learning When to Commit from Partial Speech for End-to-End Simultaneous Speech Translation",
+      "titleEn": "Learning When to Commit from Partial Speech for End-to-End Simultaneous Speech Translation",
+      "summary": "涉及多语言 ASR、多语言语音翻译方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "speech",
+        "asr"
+      ],
+      "date": "2026-10-02",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2610.02612",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Hieu Hoang",
+        "Amittai Axelrod"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2610.02612",
+      "verifiedAt": "2026-12-19T03:30:49.805Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2202.00842",
+      "kind": "paper",
+      "title": "Streaming Multi-Talker ASR with Token-Level Serialized Output Training",
+      "titleEn": "Streaming Multi-Talker ASR with Token-Level Serialized Output Training",
+      "summary": "涉及多语言 ASR方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2022-02-02",
+      "publicationYear": "2022",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2202.00842",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Naoyuki Kanda",
+        "Jian Wu",
+        "Yu Wu",
+        "Xiong Xiao",
+        "Zhong Meng",
+        "Xiaofei Wang",
+        "Yashesh Gaur",
+        "Zhuo Chen",
+        "Jinyu Li",
+        "Takuya Yoshioka"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2202.00842",
+      "verifiedAt": "2026-12-19T03:30:49.805Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2601.11002",
+      "kind": "paper",
+      "title": "Redefining Machine Simultaneous Interpretation: From Incremental Translation to Human-Like Strategies",
+      "titleEn": "Redefining Machine Simultaneous Interpretation: From Incremental Translation to Human-Like Strategies",
+      "summary": "涉及多语言 TTS、文本翻译方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "tts",
+        "text"
+      ],
+      "date": "2026-01-16",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2601.11002",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Qianen Zhang",
+        "Zeyu Yang",
+        "Satoshi Nakamura"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2601.11002",
+      "verifiedAt": "2026-12-19T03:30:49.805Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2609.17360",
+      "kind": "paper",
+      "title": "Same Words, Different Actions: Paired Turn-Taking Evaluation under Rewritten Dialogue Contexts",
+      "titleEn": "Same Words, Different Actions: Paired Turn-Taking Evaluation under Rewritten Dialogue Contexts",
+      "summary": "涉及流式全双工 OMNI方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "omni"
+      ],
+      "date": "2026-09-15",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2609.17360",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Shuofeng Zhao",
+        "Hongwei Cai",
+        "Wenke Fan",
+        "Qingxiang Guo",
+        "Zhou Wang",
+        "Dawei Yang",
+        "Zhiyang Zhou",
+        "Yingxin Shang",
+        "Weixu Wang",
+        "Lin Yang",
+        "Shuran Zhou",
+        "Yang Song"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2609.17360",
+      "verifiedAt": "2026-12-19T03:30:49.806Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2610.17124",
+      "kind": "paper",
+      "title": "D2: High-Capability Full-Duplex Spoken Language Models from Half-Duplex Backbones",
+      "titleEn": "D2: High-Capability Full-Duplex Spoken Language Models from Half-Duplex Backbones",
+      "summary": "涉及流式全双工 OMNI方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "omni"
+      ],
+      "date": "2026-10-12",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2610.17124",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Cheng-Kuang Chang",
+        "Alexander H. Liu",
+        "Brian Kingsbury",
+        "Hilde Kuehne",
+        "Rogerio Feris",
+        "Samuel Thomas",
+        "James Glass",
+        "Kai-Wei Chang"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2610.17124",
+      "verifiedAt": "2026-12-19T03:30:49.805Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2411.00774",
+      "kind": "paper",
+      "title": "Freeze-Omni: A Smart and Low Latency Speech-to-speech Dialogue Model with Frozen LLM",
+      "titleEn": "Freeze-Omni: A Smart and Low Latency Speech-to-speech Dialogue Model with Frozen LLM",
+      "summary": "涉及多语言 ASR、多语言 TTS方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "asr",
+        "tts"
+      ],
+      "date": "2024-11-01",
+      "publicationYear": "2024",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2411.00774",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Xiong Wang",
+        "Yangze Li",
+        "Chaoyou Fu",
+        "Yunhang Shen",
+        "Lei Xie",
+        "Ke Li",
+        "Xing Sun",
+        "Long Ma"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2411.00774",
+      "verifiedAt": "2026-12-19T03:30:49.805Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2507.19040",
+      "kind": "paper",
+      "title": "FD-Bench: A Full-Duplex Benchmarking Pipeline Designed for Full Duplex Spoken Dialogue Systems",
+      "titleEn": "FD-Bench: A Full-Duplex Benchmarking Pipeline Designed for Full Duplex Spoken Dialogue Systems",
+      "summary": "涉及多语言 ASR、多语言 TTS、流式全双工 OMNI方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "asr",
+        "tts",
+        "omni"
+      ],
+      "date": "2025-07-25",
+      "publicationYear": "2025",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2507.19040",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Yizhou Peng",
+        "Yi-Wen Chao",
+        "Dianwen Ng",
+        "Yukun Ma",
+        "Chongjia Ni",
+        "Bin Ma",
+        "Eng Siong Chng"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2507.19040",
+      "verifiedAt": "2026-12-19T03:30:49.805Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2609.25611",
+      "kind": "paper",
+      "title": "Qwen3.8-Omni: Towards Native Omni-Modal Agents",
+      "titleEn": "Qwen3.8-Omni: Towards Native Omni-Modal Agents",
+      "summary": "涉及流式全双工 OMNI方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "omni"
+      ],
+      "date": "2026-09-22",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2609.25611",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Qwen Team"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2609.25611",
+      "verifiedAt": "2026-12-19T03:30:49.805Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2603.23896",
+      "kind": "paper",
+      "title": "MMTIT-Bench: A Multilingual and Multi-Scenario Benchmark with Cognition-Perception-Reasoning Guided Text-Image Machine Translation",
+      "titleEn": "MMTIT-Bench: A Multilingual and Multi-Scenario Benchmark with Cognition-Perception-Reasoning Guided Text-Image Machine Translation",
+      "summary": "涉及文本翻译方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "text"
+      ],
+      "date": "2026-03-25",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2603.23896",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Gengluo Li",
+        "Chengquan Zhang",
+        "Yupu Liang",
+        "Huawen Shen",
+        "Yaping Zhang",
+        "Pengyuan Lyu",
+        "Weinong Wang",
+        "Xingyu Wan",
+        "Gangyan Zeng",
+        "Han Hu",
+        "Can Ma",
+        "Yu Zhou"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2603.23896",
+      "verifiedAt": "2026-12-19T03:30:53.687Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2608.16284",
+      "kind": "paper",
+      "title": "TransAnyText: Translating Arbitrary Text in E-commerce Images via Structured Visual Generation",
+      "titleEn": "TransAnyText: Translating Arbitrary Text in E-commerce Images via Structured Visual Generation",
+      "summary": "涉及文本翻译、图像翻译方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "text",
+        "image"
+      ],
+      "date": "2026-08-17",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2608.16284",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Xiaoan Liu",
+        "Lichen Ma",
+        "Zipeng Guo",
+        "Yu He",
+        "Xiaoyan Su",
+        "Shaojie Guo",
+        "Hao Yang",
+        "Jingling Fu",
+        "Xiaolong Fu",
+        "Zhen Chen",
+        "Yu Guo",
+        "Fei Wang",
+        "Xinyi Liu",
+        "Yongjun Zhang",
+        "Ke Zhang",
+        "Junshi Huang"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2608.16284",
+      "verifiedAt": "2026-12-19T03:30:53.687Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2611.37088",
+      "kind": "paper",
+      "title": "Babelfish: Balancing Quality and Latency in SimulST",
+      "titleEn": "Babelfish: Balancing Quality and Latency in SimulST",
+      "summary": "涉及多语言语音翻译、文本翻译方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "speech",
+        "text"
+      ],
+      "date": "2026-11-27",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2611.37088",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Shiyang Deng",
+        "Nanjie Li",
+        "Haihua Xu",
+        "Wei Shi",
+        "Hao Huang"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2611.37088",
+      "verifiedAt": "2026-12-19T03:26:07.763Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2612.07804",
+      "kind": "paper",
+      "title": "VoXtream3: Efficient Streaming Multilingual TTS",
+      "titleEn": "VoXtream3: Efficient Streaming Multilingual TTS",
+      "summary": "涉及多语言 ASR、多语言 TTS方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "tts",
+        "asr"
+      ],
+      "date": "2026-12-04",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2612.07804",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Nikita Torgashov",
+        "Gustav Eje Henter",
+        "Gabriel Skantze"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2612.07804",
+      "verifiedAt": "2026-12-19T03:26:07.763Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
+      "codeUrl": null,
+      "repository": null
+    },
+    {
+      "id": "arxiv:2612.13684",
+      "kind": "paper",
+      "title": "AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent",
+      "titleEn": "AmphionLive: An Open-Source Full-Duplex Voice Interaction Agent",
+      "summary": "涉及流式全双工 OMNI方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
+      "categories": [
+        "omni"
+      ],
+      "date": "2026-12-08",
+      "publicationYear": "2026",
+      "dateType": "publication",
+      "archivedOn": "2026-12-19",
+      "sourceFile": "chatgpt-cloud/research-index-v79.json",
+      "source": "ChatGPT cloud research index (public paper references)",
+      "collection": "local",
+      "url": "https://arxiv.org/abs/2612.13684",
+      "venue": "arXiv · ChatGPT cloud research index",
+      "authors": [
+        "Jiaqi Li",
+        "Yutong Bian",
+        "Yanglin Zhang",
+        "Zihao Wang",
+        "Wancheng Niu",
+        "Luoyuan Zhang",
+        "Junjie Ma",
+        "Yingda Shen",
+        "Yuxiang Wang",
+        "Zhizheng Wu"
+      ],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://arxiv.org/abs/2612.13684",
+      "verifiedAt": "2026-12-19T03:26:07.759Z",
+      "localSourceRefs": [
+        {
+          "id": "chatgpt-cloud-index-v79",
+          "type": "chatgpt-cloud-index"
+        }
+      ],
+      "occurrenceCount": 1,
+      "historySource": "ChatGPT cloud research index, v79",
       "codeUrl": null,
       "repository": null
     }

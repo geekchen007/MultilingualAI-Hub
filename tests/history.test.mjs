@@ -26,6 +26,11 @@ test('合并跨来源论文保留收藏 ID 与代码链接，采用已核对的�
   assert.equal(items[0].collection, 'local');
 });
 
+test('合并时保留在线来源，不将其误标为 Hub 归档', () => {
+  const result = mergePapers([{ id: 'online:1', url: 'https://example.com/paper', title: 'Online', collection: 'online' }], []);
+  assert.equal(result[0].collection, 'online');
+});
+
 test('仅读取用户及助手的可见文字，不把工具调用和日志作为聊天', () => {
   assert.equal(visibleMessage({ type: 'response_item', payload: { type: 'function_call_output', output: 'secret' } }), '');
   assert.equal(visibleMessage({ type: 'response_item', payload: { type: 'message', role: 'developer', content: [{ text: 'internal' }] } }), '');

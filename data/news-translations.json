@@ -1,0 +1,7 @@
+{
+  "news:tw16qxl2g02d3l031cdeqnhmv": { "titleEn": "Google announces Gemini Live 1 and the full-duplex Gemini Live Duplex 1", "summaryEn": "The archived report describes simultaneous perception and speech, interruptions, and continuous camera or screen input." },
+  "news:vkonvh0bc6nf4ejpbnpym4ulc": { "titleEn": "Tencent Hunyuan announces Hy ASR 3.0 with Chinese dialect coverage", "summaryEn": "The archived announcement discusses Mandarin, English, Cantonese, dialect recognition, and aggregate results across public benchmarks." },
+  "news:x33xs5hyarj8d0pt2lf57tr6m": { "titleEn": "Fish Audio releases the Realtime1-Mini full-duplex voice agent", "summaryEn": "The archived announcement combines an audio reasoning model, streaming turn detection, and speech synthesis." },
+  "news:b06tj6xaev82v6tdyh7w4r9cf": { "titleEn": "Cohere releases Transcribe 2 and Transcribe 2 Nano speech recognition models", "summaryEn": "The archived report describes multilingual transcription, word timestamps, language detection, and two output styles." },
+  "news:onizmzb8rtiq512m0x4x8izsq": { "titleEn": "Kyutai presents Gaussian Z RL for GRPO fine-tuning of Pocket TTS", "summaryEn": "The archived report describes adding Gaussian noise to backbone representations to support reinforcement learning across speech samplers." }
+}

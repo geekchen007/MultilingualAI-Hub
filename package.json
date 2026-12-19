@@ -1,13 +1,22 @@
 {
-  "name": "multilingual-ai-hub",
-  "version": "1.0.0",
+  "name": "multilingual-intelligence-foresight-system",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
     "test": "node --test",
     "import:data": "node scripts/import-data.mjs",
+    "import:overseas": "node scripts/import-overseas-products.mjs",
+    "sync": "node scripts/sync-worker.mjs",
+    "enrich:projects": "node scripts/enrich-projects.mjs",
+    "export:maps": "node scripts/export-technical-maps.mjs",
     "import:history": "node scripts/extract-history.mjs && node scripts/resolve-history.mjs && node scripts/build-local-papers.mjs && node scripts/import-data.mjs"
   },
-  "engines": { "node": ">=24" }
+  "engines": {
+    "node": ">=24"
+  },
+  "dependencies": {
+    "marked": "^18.4.2"
+  }
 }

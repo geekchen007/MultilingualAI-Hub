@@ -1,0 +1,20 @@
+const paths = {
+  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  asr: '<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/>',
+  tts: '<path d="M3 9h4l5-5v16l-5-5H3V9ZM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/>',
+  omni: '<path d="M3 8v8M7 4v16M11 8v8M15 2v20M19 6v12M23 9v6"/>',
+  speech: '<path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 8v4M12 6v8M16 8v4"/>',
+  text: '<path d="M3 5h12M9 2v3M6 5c0 6 5 10 7 11M13 5c0 6-5 10-9 12M14 21l4-10 4 10M15 18h6"/>',
+  image: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/>',
+  save: '<path d="M6 3h12v19l-6-4-6 4V3Z"/>', search: '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
+  book: '<path d="M12 5c-3-2-7-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-7-1-10 1Zm0 0v15"/>',
+  close: '<path d="m6 6 12 12M6 18 18 6"/>', menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
+  trash: '<path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>',
+  sync: '<path d="M20 7a9 9 0 0 0-15-2L2 8m0-5v5h5M4 17a9 9 0 0 0 15 2l3-3m0 5v-5h-5"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"/>',
+  moon: '<path d="M20.2 15.3A8.5 8.5 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3Z"/>',
+  hot: '<path d="M12 22c4 0 7-2.8 7-7 0-2.8-1.6-5.3-4-7 .2 1.8-.5 3.2-2 4.3.2-3.4-1.3-6.6-4-8.3.2 2.5-.7 4.4-2.6 6.3A6.7 6.7 0 0 0 5 15c0 4.2 3 7 7 7Z"/><path d="M12 19c1.8 0 3-1.2 3-3 0-1.2-.7-2.3-1.7-3-.1.9-.5 1.5-1.3 2-.5-1.2-1.2-2-2-2.7.1 1.3-.6 2.2-1 3.1-.3.6-.3 1.5-.1 2 .4.9 1.6 1.6 3.1 1.6Z"/>',
+  news: '<path d="M4 5h16v14H4zM8 9h8M8 13h5M8 16h7"/><path d="M2 8v10a2 2 0 0 0 2 2"/>',
+  check: '<path d="m5 12 4 4L19 6"/>', star: '<path d="m12 2 3 6 7 1-5 5 1 8-6-4-6 4 1-8-5-5 7-1 3-6Z"/>',
+};
+export const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.book}</svg>`;

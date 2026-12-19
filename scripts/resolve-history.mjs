@@ -4,21 +4,54 @@ import path from 'node:path';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const privateDirectory = path.join(root, '.local');
-const candidates = JSON.parse(await readFile(path.join(privateDirectory, 'history-candidates.json'), 'utf8')).candidates;
+const candidatesFile = path.join(privateDirectory, 'history-candidates.json');
+const candidateData = JSON.parse(await readFile(candidatesFile, 'utf8'));
+const candidates = candidateData.candidates;
+let cloudReferences = [];
+try {
+  cloudReferences = JSON.parse(
+    await readFile(path.join(privateDirectory, 'chatgpt-cloud-references.json'), 'utf8'),
+  ).arxiv || [];
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+}
+const knownIds = new Set(candidates.map(item => item.id));
+for (const reference of cloudReferences) {
+  const existing = candidates.find(item => item.id === reference.id);
+  if (existing) {
+    existing.sources ||= [];
+    if (!existing.sources.some(source => source.type === 'chatgpt-cloud-index')) {
+      existing.sources.push({ id: 'chatgpt-cloud-index-v79', type: 'chatgpt-cloud-index' });
+    }
+    existing.categories = [...new Set([...(existing.categories || []), ...reference.categories])];
+    continue;
+  }
+  candidates.push({
+    ...reference,
+    provider: 'arXiv',
+    title: null,
+    occurrences: 1,
+    lastSeen: '2026-12-19',
+    sources: [{ id: 'chatgpt-cloud-index-v79', type: 'chatgpt-cloud-index' }],
+  });
+  knownIds.add(reference.id);
+}
+await writeFile(candidatesFile, JSON.stringify({ ...candidateData, candidates }, null, 2));
 const cacheFile = path.join(privateDirectory, 'paper-metadata.json');
 let cache = {};
 try { cache = JSON.parse(await readFile(cacheFile, 'utf8')); } catch (error) { if (error.code !== 'ENOENT') throw error; }
 const decode = value => value.replace(/&amp;/gu, '&').replace(/&lt;/gu, '<').replace(/&gt;/gu, '>').replace(/&quot;/gu, '"').replace(/&#39;|&apos;/gu, "'").replace(/&#(\d+);/gu, (_, code) => String.fromCodePoint(Number(code))).replace(/&#x([0-9a-f]+);/giu, (_, code) => String.fromCodePoint(parseInt(code, 16))).replace(/\s+/gu, ' ').trim();
 const strip = value => decode(value.replace(/<[^>]+>/gu, ' '));
 async function get(url) {
-  const response = await fetch(url, { signal: AbortSignal.timeout(25000), headers: { 'User-Agent': 'LinguaScope/1.0 (local personal bibliography import)' } });
+  const response = await fetch(url, { signal: AbortSignal.timeout(25000), headers: { 'User-Agent': 'Multilingual-Foresight-System/1.0 (local bibliography import)' } });
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   return response.text();
 }
 const retryErrors = process.argv.includes('--retry-errors');
 const pendingArxiv = candidates.filter(item => item.provider === 'arXiv' && (!cache[item.id] || (retryErrors && cache[item.id].error)));
-for (let offset = 0; offset < pendingArxiv.length; offset += 35) {
-  const batch = pendingArxiv.slice(offset, offset + 35);
+const arxivBatchSize = 10;
+for (let offset = 0; offset < pendingArxiv.length; offset += arxivBatchSize) {
+  const batch = pendingArxiv.slice(offset, offset + arxivBatchSize);
   try {
     const url = `https://export.arxiv.org/api/query?id_list=${batch.map(item => item.id.slice(6)).join(',')}&max_results=35`;
     const xml = await get(url);
@@ -41,10 +74,14 @@ for (let offset = 0; offset < pendingArxiv.length; offset += 35) {
   }
   await writeFile(cacheFile, JSON.stringify(cache, null, 2));
   console.log(`arXiv 元数据 ${Math.min(offset + 35, pendingArxiv.length)}/${pendingArxiv.length}，累计有效 ${Object.values(cache).filter(item => item.title).length}。`);
-  if (offset + 35 < pendingArxiv.length) await new Promise(resolve => setTimeout(resolve, 3100));
+  if (offset + arxivBatchSize < pendingArxiv.length) await new Promise(resolve => setTimeout(resolve, 3100));
 }
 
-const pendingPages = candidates.filter(item => item.provider !== 'arXiv' && (!cache[item.id] || cache[item.id].error === '未找到论文题名元数据' || (retryErrors && cache[item.id].error)));
+const pendingPages = candidates.filter(item => {
+  if (cache[item.id]?.title) return false;
+  if (item.provider === 'arXiv') return !cache[item.id]?.error || retryErrors;
+  return !cache[item.id] || cache[item.id].error === '未找到论文题名元数据' || (retryErrors && cache[item.id].error);
+});
 async function page(item) {
   try {
     if (item.provider === 'OpenReview') {

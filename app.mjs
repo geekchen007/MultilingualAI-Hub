@@ -1,222 +1,745 @@
-﻿import { categories, selectItems, safeUrl, toBibtex } from './core.mjs';
+import { categories, hotScore, rankHotItems, selectItems, safeUrl, toBibtex } from './core.mjs';
+import { t, direction } from './i18n.mjs';
+import { icon } from './icons.mjs';
+import { technicalMaps } from './technical-maps.mjs';
+import { subscribeToContentRevisions } from './live-client.mjs';
+import { marked } from './vendor/marked.mjs';
 
 const $ = selector => document.querySelector(selector);
-const icons = {
-  grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
-  asr: '<rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/>',
-  tts: '<path d="M3 9h4l5-5v16l-5-5H3V9ZM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14"/>',
-  omni: '<path d="M3 8v8M7 4v16M11 8v8M15 2v20M19 6v12M23 9v6"/>',
-  speech: '<path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 8v4M12 6v8M16 8v4"/>',
-  text: '<path d="M3 5h12M9 2v3M6 5c0 6 5 10 7 11M13 5c0 6-5 10-9 12M14 21l4-10 4 10M15 18h6"/>',
-  image: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/>',
-  save: '<path d="M6 3h12v19l-6-4-6 4V3Z"/>',
-  search: '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
-  code: '<path d="m8 5-6 7 6 7M16 5l6 7-6 7M14 3l-4 18"/>',
-  book: '<path d="M12 5c-3-2-7-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-7-1-10 1Zm0 0v15"/>',
-  close: '<path d="m6 6 12 12M6 18 18 6"/>',
-  menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
-};
-const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name] || icons.book}</svg>`;
 const esc = value => String(value ?? '').replace(/[&<>"']/gu, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
-const external = (url, text) => safeUrl(url) ? `<a href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${text}</a>` : '';
-const types = { all: '全部', paper: '论文', project: '开源项目', news: '技术动态' };
-const views = { overview: '总览', papers: '论文', projects: '开源项目', news: '技术动态' };
-const viewKinds = { papers: 'paper', projects: 'project', news: 'news' };
-const state = { view: 'overview', category: 'all', query: '', type: 'all', sort: 'newest', codeOnly: false, collection: 'all' };
-let content;
-let saved = [];
-let currentItems = [];
-let storageAvailable = true;
+let locale = 'zh';
+try { locale = localStorage.getItem('lingua-locale') === 'en' ? 'en' : 'zh'; } catch { /* Default language remains available without browser storage. */ }
+let theme = 'light';
+try { theme = localStorage.getItem('lingua-theme') === 'dark' ? 'dark' : 'light'; } catch { /* Light is the default without browser storage. */ }
+document.documentElement.dataset.theme = theme;
+const T = (key, values) => t(locale, key, values);
+const D = id => direction(locale, id);
+const external = (url, label, className = '') => safeUrl(url) ? `<a class="${className}" href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${label}</a>` : '';
+const date = value => value ? new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'zh-CN', { year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(value.length === 4 ? `${value}-01-01` : value)) : T('notProvided');
+const title = item => locale === 'zh' ? item.titleZh || item.title : item.titleEn || item.title;
+const summary = item => locale === 'zh' ? item.insight?.summaryZh || item.summaryZh || item.summary : item.insight?.summaryEn || item.summaryEn || item.github?.descriptionEn || T('synopsisPending');
+const views = ['overview', 'news', 'ranking', 'papers', 'projects', 'blog'];
+const kinds = { papers: 'paper', projects: 'project', news: 'news' };
+const state = { view: 'overview', category: 'all', query: '', collection: 'all', type: 'all', sort: 'newest', codeOnly: false, unreadOnly: false, page: 1 };
+const pageSize = 20;
+let content = { items: [] };
+let blogPosts = [];
+let blogQuery = '';
+let blogCategory = 'all';
+let blogArticleId = '';
+let contentRevision = '';
+let library = { version: 0, saved: [], deleted: {}, read: [], notes: {}, settings: { autoSync: true, intervalMinutes: 60 } };
+let sync = { state: 'idle' };
+let writable = false;
+let loading = true;
+let selected = new Set();
+let matches = [];
+let visible = [];
+let busy = false;
+let polling = false;
 let toastTimer;
-try {
-  const stored = JSON.parse(localStorage.getItem('lingua-saved-v1') || '[]');
-  saved = Array.isArray(stored) ? stored.filter(x => typeof x === 'string') : [];
-} catch { storageAvailable = false; }
+let undoIds = [];
+let syncCardSignature = '';
+let openItemId = null;
+let pendingRender = false;
+let refreshQueued = false;
+let liveStatus = 'connecting';
 
-function toast(message) {
-  $('#toast').textContent = message;
+function readRoute() {
+  const [view, query = ''] = location.hash.slice(1).split('?');
+  const params = new URLSearchParams(query);
+  blogArticleId = view === 'blog' ? params.get('article') || '' : '';
+  state.view = [...views, 'saved', 'trash'].includes(view) ? view : 'overview';
+  state.category = categories.some(item => item.id === params.get('direction')) ? params.get('direction') : 'all';
+  state.query = params.get('q') || '';
+  state.collection = ['local', 'hub', 'online'].includes(params.get('source')) ? params.get('source') : 'all';
+  state.sort = ['newest', 'oldest', 'title', 'stars', 'updated', 'added'].includes(params.get('sort')) ? params.get('sort') : state.view === 'projects' ? 'stars' : 'newest';
+  state.type = ['paper', 'project', 'news'].includes(params.get('type')) ? params.get('type') : 'all';
+  state.codeOnly = params.get('code') === '1'; state.unreadOnly = params.get('unread') === '1';
+  state.page = Math.max(1, Number(params.get('page')) || 1);
+}
+function writeRoute() {
+  if (state.view === 'blog') return;
+  const params = new URLSearchParams();
+  if (state.category !== 'all') params.set('direction', state.category);
+  if (state.query) params.set('q', state.query);
+  if (state.collection !== 'all') params.set('source', state.collection);
+  if (state.sort !== 'newest') params.set('sort', state.sort);
+  if (state.type !== 'all') params.set('type', state.type);
+  if (state.codeOnly) params.set('code', '1');
+  if (state.unreadOnly) params.set('unread', '1');
+  if (state.page > 1) params.set('page', state.page);
+  history.replaceState(null, '', `#${state.view}${params.size ? `?${params}` : ''}`);
+}
+function toast(message, undo = false) {
+  $('#toast').innerHTML = `${esc(message)}${undo ? `<button data-undo>${T('undo')}</button>` : ''}`;
   $('#toast').classList.add('visible');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => $('#toast').classList.remove('visible'), 3000);
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => $('#toast')?.classList.remove('visible'), undo ? 9000 : 3500);
+}
+async function post(url, value) {
+  const response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(value), signal: AbortSignal.timeout(12000) });
+  if (!response.ok) throw new Error('request_failed');
+  return response.json();
+}
+async function mutate(action, ids, value) {
+  if (!writable || busy) { if (!writable) toast(T('apiUnavailable')); return; }
+  busy = true;
+  try {
+    library = await post('/api/actions', { action, ids, value });
+    if (action === 'trash') undoIds = [...ids];
+    selected.clear();
+    if (action === 'note') toast(T('noteSaved'));
+    else {
+      render();
+      toast(T(action === 'trash' ? 'trashedToast' : action === 'restore' ? 'restoredToast' : action === 'read' ? 'readToast' : value ? 'savedToast' : 'unsavedToast'), action === 'trash');
+      if (openItemId && action !== 'trash') showDetail(openItemId);
+    }
+  } catch { toast(T('requestFailed')); }
+  finally { busy = false; }
 }
 
-function saveItem(id) {
-  saved = saved.includes(id) ? saved.filter(item => item !== id) : [...saved, id];
-  try { localStorage.setItem('lingua-saved-v1', JSON.stringify(saved)); }
-  catch { storageAvailable = false; }
-  const button = document.activeElement?.closest('[data-save]');
-  render();
-  if (button) [...document.querySelectorAll('[data-save]')].find(x => x.dataset.save === id)?.focus();
-  toast(storageAvailable ? (saved.includes(id) ? '已加入收藏' : '已移除收藏') : '浏览器存储不可用，收藏仅在本次打开时保留');
+function activeItems() { return content.items.filter(item => !library.deleted[item.id]); }
+function countDirection(id) { return activeItems().filter(item => id === 'all' || item.categories.includes(id)).length; }
+function tags(item) { return item.categories.map(id => `<span class="category-tag" style="--category-color:${categories.find(category => category.id === id)?.color || '#2563eb'}">${esc(D(id))}</span>`).join(''); }
+const disabled = () => writable ? '' : 'disabled';
+
+function globalAtlas() {
+  const regions = [
+    { id: 'us', point: [166, 157], elbow: [126, 190], label: [24, 180], width: 112, zh: '美国 · US', en: 'US · 美国' },
+    { id: 'eu', point: [361, 139], elbow: [329, 109], label: [225, 88], width: 132, zh: '欧洲 · EUROPE', en: 'EUROPE · 欧洲' },
+    { id: 'ru', point: [490, 122], elbow: [522, 92], label: [515, 66], width: 122, zh: '俄罗斯 · RU', en: 'RUSSIA · 俄罗斯' },
+    { id: 'ar', point: [408, 218], elbow: [370, 242], label: [247, 233], width: 160, zh: '阿拉伯地区 · ARAB WORLD', en: 'ARAB WORLD · 阿拉伯地区' },
+    { id: 'cn', point: [516, 183], elbow: [554, 180], label: [559, 164], width: 126, zh: '中国 · CHINA', en: 'CHINA · 中国' },
+    { id: 'sea', point: [541, 253], elbow: [570, 274], label: [570, 267], width: 136, zh: '东南亚 · SE ASIA', en: 'SE ASIA · 东南亚' },
+  ];
+  const markers = regions.map(region => {
+    const [x, y] = region.point;
+    const [elbowX, elbowY] = region.elbow;
+    const [labelX, labelY] = region.label;
+    const label = locale === 'zh' ? region.zh : region.en;
+    return `<g class="atlas-region atlas-region-${region.id}"><path class="atlas-leader" d="M${x} ${y} L${elbowX} ${elbowY} L${labelX + 6} ${elbowY}"/><circle class="atlas-pin-halo" cx="${x}" cy="${y}" r="10"/><circle class="atlas-pin" cx="${x}" cy="${y}" r="4"/><rect class="atlas-label-bg" x="${labelX}" y="${labelY}" width="${region.width}" height="24" rx="4"/><text class="atlas-label" x="${labelX + 8}" y="${labelY + 16}">${esc(label)}</text></g>`;
+  }).join('');
+  const papers = activeItems().filter(item => item.kind === 'paper').length;
+  const projects = activeItems().filter(item => item.kind === 'project').length;
+  const headline = locale === 'zh'
+    ? '让语言，<br>连接世界。'
+    : 'Intelligence<br>across languages.';
+  const greetings = locale === 'zh'
+    ? ['你好', 'Hello', 'Hola', 'สวัสดี', 'Привет', 'مرحبًا']
+    : ['Hello', '你好', 'Hola', 'สวัสดี', 'Привет', 'مرحبًا'];
+  return `<section class="global-atlas" aria-labelledby="atlas-title">
+    <div class="atlas-copy">
+      <span class="atlas-kicker"><i aria-hidden="true"></i>${locale === 'zh' ? '多语言智能 · 全球研究图谱' : 'MULTILINGUAL INTELLIGENCE · GLOBAL RESEARCH ATLAS'}</span>
+      <h2 id="atlas-title">${headline}<span>${locale === 'zh' ? 'Research without borders.' : '让研究跨越边界。'}</span></h2>
+      <p>${locale === 'zh' ? '从语音识别到全双工交互，追踪不同语言与地区中的研究进展。' : 'Track research across languages and regions, from speech recognition to real-time interaction.'}</p>
+      <div class="atlas-greetings" aria-label="${locale === 'zh' ? '多语言问候' : 'Greetings in multiple languages'}">${greetings.map(greeting => `<span>${greeting}</span>`).join('')}</div>
+      <a class="atlas-cta" href="#results">${locale === 'zh' ? '探索研究资料' : 'Explore the research'} <span aria-hidden="true">↗</span></a>
+      <div class="atlas-metrics"><div><strong>${papers}</strong><span>${locale === 'zh' ? '篇论文' : 'PAPERS'}</span></div><div><strong>${projects}</strong><span>${locale === 'zh' ? '个开源项目' : 'OPEN PROJECTS'}</span></div><div><strong>${categories.length}</strong><span>${locale === 'zh' ? '个研究方向' : 'RESEARCH AREAS'}</span></div></div>
+    </div>
+    <figure class="atlas-map">
+      <svg viewBox="0 0 720 390" role="img" aria-labelledby="atlas-map-desc">
+        <desc id="atlas-map-desc">${locale === 'zh' ? '示意地图标出美国、欧洲、俄罗斯、阿拉伯地区、中国和东南亚。位置不代表论文或项目的实际归属。' : 'Illustrative map marking the United States, Europe, Russia, the Arab region, China, and Southeast Asia. Pins do not indicate research provenance.'}</desc>
+        <defs><radialGradient id="atlas-glow"><stop stop-color="#56e0c2" stop-opacity=".16"/><stop offset="1" stop-color="#56e0c2" stop-opacity="0"/></radialGradient></defs>
+        <ellipse class="atlas-glow" cx="373" cy="197" rx="330" ry="190" fill="url(#atlas-glow)"/>
+        <g class="atlas-graticule"><ellipse cx="374" cy="196" rx="318" ry="163"/><ellipse cx="374" cy="196" rx="208" ry="163"/><ellipse cx="374" cy="196" rx="98" ry="163"/><path d="M57 196h634M78 135h592M78 257h592M139 87h470M139 305h470"/></g>
+        <g class="atlas-land">
+          <path d="m91 121 31-35 53-18 28 15 34 2 28 19-10 20-27 9-7 26-23 11-18 31-20-9-17-25-25-8-12-21-24-1-13-16zM206 200l31 6 20 23-5 23 20 23-9 30-17 20-12 37-13-17-3-27-17-26 7-33-13-27z"/>
+          <path d="m320 110 24-21 32 6 20 16-14 18-22 1-10 16-20-9-18-13zM365 112l28-19 49 4 33-9 52 10 31 19 47 7 27 23-10 17-38 3-22 16-32-8-22 17-26-5-15 22-31-10-16 13-20-18-26 8-19-18-19-5-13-20 19-16-12-16z"/>
+          <path d="m391 193 23 4 12 22-7 23-14 22-5 31-17 27-10-24-14-17 7-25-9-21 10-20-2-16zM511 242l15 5 20 2 12 15-7 13-28-5-17-15zM557 271l27 6 11 13-15 11-23-7z"/>
+        </g>
+        <g class="atlas-routes"><path d="M166 157Q286 52 361 139T516 183M166 157Q288 277 408 218T541 253M361 139Q383 175 408 218M490 122Q454 108 361 139M408 218Q476 224 516 183"/><path class="route-alt" d="M166 157Q358 42 516 183M361 139Q468 297 541 253"/></g>
+        ${markers}
+      </svg>
+      <figcaption><span>${locale === 'zh' ? '区域示意 · 不代表研究来源地' : 'REGIONS SHOWN FOR CONTEXT · NOT PAPER ORIGIN'}</span><span><i></i>${locale === 'zh' ? '跨语言研究连接' : 'CROSS-LANGUAGE RESEARCH LINKS'}</span></figcaption>
+    </figure>
+  </section>`;
 }
 
-function categoryTag(id) {
-  const category = categories.find(item => item.id === id);
-  return category ? `<span class="category-tag" style="--category-color:${category.color}">${esc(category.name)}</span>` : '';
+function dailySignals() {
+  const items = rankHotItems(activeItems().filter(item => item.kind !== 'project')).slice(0, 5);
+  if (!items.length) return '';
+  const liveText = liveStatus === 'live'
+    ? (locale === 'zh' ? '实时归档同步' : 'LIVE ARCHIVE SYNC')
+    : liveStatus === 'reconnecting'
+      ? (locale === 'zh' ? '正在重连归档' : 'RECONNECTING')
+      : (locale === 'zh' ? '正在连接归档' : 'CONNECTING');
+  const rows = items.map((item, index) => `<li>
+    <button type="button" data-detail="${esc(item.id)}">
+      <span class="daily-rank">${String(index + 1).padStart(2, '0')}</span>
+      <span class="daily-copy"><strong>${esc(title(item))}</strong><small>${esc(item.venue || T(item.collection || 'hub'))} · ${item.date ? date(item.date) : T('dateUnknown')}</small></span>
+      <svg class="daily-spark" viewBox="0 0 64 24" aria-hidden="true"><path d="${index % 2 ? 'M1 17 C12 4 18 21 28 12 S47 3 63 9' : 'M1 14 C13 19 17 3 29 10 S45 18 63 4'}"/></svg>
+    </button>
+  </li>`).join('');
+  return `<section class="daily-signals">
+    <header class="daily-signals-head"><div><span class="eyebrow">DAILY SIGNALS</span><h2>${locale === 'zh' ? '今天值得关注的 5 条信号' : 'Five signals worth watching today'}</h2></div>
+      <div class="daily-signals-tools"><span class="live-refresh ${liveStatus}" id="live-refresh"><i></i><span>${liveText}</span></span><a href="#ranking">${locale === 'zh' ? '完整热点榜' : 'Full hot list'} ↗</a></div></header>
+    <ol>${rows}</ol>
+  </section>`;
 }
 
-function counts(id) { return content.items.filter(item => item.categories.includes(id) && item.kind !== 'project').length; }
-
-function renderNavigation() {
-  $('#top-nav').innerHTML = Object.entries(views).map(([id, name]) => `<a href="#${id}" class="${state.view === id ? 'active' : ''}" ${state.view === id ? 'aria-current="page"' : ''}>${name}</a>`).join('');
-  $('#category-nav').innerHTML = [{ id: 'all', name: '全部方向', color: '#2563eb' }, ...categories].map(category => `<button class="category-button ${state.category === category.id ? 'active' : ''}" data-category="${category.id}" aria-pressed="${state.category === category.id}"><span class="category-icon" style="--category-color:${category.color}">${icon(category.id === 'all' ? 'grid' : category.id)}</span>${category.id === 'omni' ? '全双工 OMNI' : esc(category.name)}<span class="nav-count">${category.id === 'all' ? content.items.filter(x => x.kind !== 'project').length : counts(category.id)}</span></button>`).join('');
-  $('#saved-nav').innerHTML = `${icon('save')}<span>我的收藏</span><span>${content.items.filter(x => saved.includes(x.id)).length}</span>`;
-  $('#saved-nav').classList.toggle('active', state.view === 'saved');
-  $('#saved-nav').setAttribute('aria-pressed', String(state.view === 'saved'));
-  $('#saved-count').textContent = content.items.filter(x => saved.includes(x.id)).length;
+function rankingOverview() {
+  const items = rankHotItems(activeItems());
+  const top = items.slice(0, 3);
+  const podium = top.map(item => `<button type="button" data-detail="${esc(item.id)}" class="ranking-lead rank-${item.rank}">
+    <span class="ranking-lead-rank">#${item.rank}</span><span class="ranking-lead-copy"><strong>${esc(title(item))}</strong><small>${esc(kindLabel(item))} · ${item.score} ${locale === 'zh' ? '热度' : 'score'}</small></span><span class="ranking-lead-arrow">↗</span>
+  </button>`).join('');
+  return `<section class="ranking-overview">
+    <div class="ranking-overview-copy"><span class="eyebrow">LINGUASCOPE HOT INDEX</span><h2>${locale === 'zh' ? '完整热点榜' : 'Full hot list'}</h2><p>${locale === 'zh' ? '综合新鲜度、方向交叉度、证据出现次数与代码关注度生成，不使用外部热度或人工刷榜。' : 'Ranked from freshness, cross-direction reach, evidence frequency, and code attention—without external popularity signals.'}</p>
+      <div class="ranking-formula"><span>${locale === 'zh' ? '新鲜度' : 'FRESHNESS'}</span><span>${locale === 'zh' ? '方向交叉' : 'CROSS-DIRECTION'}</span><span>${locale === 'zh' ? '证据频次' : 'EVIDENCE'}</span><span>GitHub Stars</span></div></div>
+    <div class="ranking-podium">${podium}</div>
+  </section>`;
 }
 
-function renderHero() {
-  const overview = state.view === 'overview' && state.category === 'all';
-  $('#signal-panel').hidden = !overview;
-  $('#direction-grid').hidden = state.view !== 'overview';
-  const titles = { overview: '跨越语言，追踪智能', papers: '让每一次阅读，都有方向', projects: '从研究线索，走向开源实践', news: '关注多语言智能的新进展', saved: '把值得读的，留在这里' };
-  const category = categories.find(item => item.id === state.category);
-  $('#page-title').innerHTML = `${esc(category ? category.name : titles[state.view])}<span>。</span>`;
-  $('#page-description').textContent = category ? category.description : state.view === 'saved' ? '你的阅读清单，保存在当前浏览器中。' : '从语音到视觉，连接多语言智能的研究与实践。';
-  $('#direction-grid').innerHTML = categories.map(category => `<button class="direction-card ${state.category === category.id ? 'active' : ''}" style="--category-color:${category.color}" data-category="${category.id}" aria-pressed="${state.category === category.id}"><div class="direction-top">${icon(category.id)}<span class="direction-code">${category.short}</span></div><h3>${category.id === 'omni' ? '全双工 OMNI' : esc(category.name)}</h3><p>${counts(category.id)} 条研究线索</p></button>`).join('');
+function kindLabel(item) {
+  return locale === 'en' ? item.kind : ({ paper: '论文', project: '项目', news: '新闻' })[item.kind] || item.kind;
 }
 
-function card(item) {
-  const isSaved = saved.includes(item.id);
-  const date = item.date ? `${item.dateType === 'archive' ? '归档 ' : ''}${item.date}` : item.publicationYear ? `${item.publicationYear} · 月日未提供` : '发表日期未提供';
-  return `<article class="item-card">
-    <button class="icon-button save-button ${isSaved ? 'saved' : ''}" data-save="${esc(item.id)}" aria-label="${isSaved ? '取消收藏' : '收藏'}：${esc(item.title)}" aria-pressed="${isSaved}">${icon('save')}</button>
-    <div class="item-meta"><span class="kind-label">${types[item.kind]}</span>${item.collection === 'local' ? '<span class="metadata-tag">本地阅读 · 元数据已核对</span>' : ''}${item.categories.map(categoryTag).join('')}<time class="item-date" ${item.date ? `datetime="${item.date}"` : ''}>${date}</time></div>
-    <h3 class="item-title">${external(item.url, esc(item.kind === 'project' ? item.repository : item.title))}</h3>
-    <p class="item-summary">${esc(item.summary)}</p>
-    <div class="item-bottom"><span class="item-source" title="${esc(item.source)}">${esc(item.kind === 'project' ? '关联论文代码 · 许可待查' : item.venue || item.source)}</span><div class="item-actions">${item.codeUrl ? external(item.codeUrl, `${icon('code')}代码`) : ''}<button data-detail="${esc(item.id)}">${icon('book')}详情</button>${item.kind === 'paper' ? `<button data-cite="${esc(item.id)}">引用</button>` : external(item.url, '原文')}</div></div>
-  </article>`;
+function technicalMapSection(categoryId) {
+  const map = technicalMaps[categoryId];
+  const category = categories.find(item => item.id === categoryId);
+  if (!map || !category) return '';
+  const language = locale === 'en' ? 1 : 0;
+  const stages = map.stages.map((stage, index) => `<article class="map-stage" style="--stage-index:${index}">
+    <div class="map-stage-head"><span>${String(index + 1).padStart(2, '0')}</span><h3>${esc(stage.label[language])}</h3></div>
+    <div class="map-nodes">${stage.nodes.map(node => `<div class="map-node"><i aria-hidden="true"></i><span>${esc(node[language])}</span></div>`).join('')}</div>
+  </article>`).join('');
+  const checks = map.checks.map(check => `<li>${esc(check[language])}</li>`).join('');
+  return `<section class="technology-map" style="--map-color:${category.color}">
+    <header class="technology-map-head">
+      <div><span class="technology-map-kicker"><i aria-hidden="true"></i>TECHNOLOGY LANDSCAPE · ${esc(category.short)}</span>
+        <h2>${locale === 'zh' ? '技术地图概览' : 'Technology landscape'} <span>${esc(D(category.id))}</span></h2>
+        <p>${esc(map.summary[language])}</p></div>
+      <div class="technology-map-count"><b>${countDirection(category.id)}</b><span>${locale === 'zh' ? '当前资料信号' : 'active signals'}</span></div>
+    </header>
+    <div class="technology-map-flow">${stages}</div>
+    <div class="technology-map-notes">
+      <div class="map-notes-head">${icon('book')}<span>${locale === 'zh' ? '选型与验证关注' : 'SELECTION & VALIDATION'}</span></div>
+      <ol>${checks}</ol>
+    </div>
+  </section>`;
 }
 
-function renderResults() {
-  const kind = viewKinds[state.view] || (state.type !== 'all' ? state.type : undefined);
-  currentItems = selectItems(content.items, { ...state, kind, savedOnly: state.view === 'saved', saved });
-  $('#result-count').textContent = currentItems.length;
-  $('#section-title').textContent = state.view === 'saved' ? '我的收藏' : state.view === 'overview' ? '研究情报' : views[state.view];
-  $('#type-tabs').innerHTML = Object.entries(types).map(([id, label]) => `<button class="type-tab ${state.type === id ? 'active' : ''}" data-type="${id}" aria-pressed="${state.type === id}">${label}</button>`).join('');
-  $('#type-tabs').hidden = Boolean(viewKinds[state.view]);
-  const category = categories.find(item => item.id === state.category);
-  $('#active-filter').innerHTML = category ? `<div class="filter-chip">${category.name}<button data-category="all" aria-label="清除业务方向筛选">${icon('close')}</button></div>` : '';
-  $('#export-button').disabled = !currentItems.length;
-  $('#item-list').innerHTML = currentItems.length ? currentItems.map(card).join('') : `<div class="empty-state">${icon(state.view === 'saved' ? 'save' : 'search')}<h3>${state.view === 'saved' && !saved.length ? '还没有收藏的研究线索' : '暂无匹配的归档内容'}</h3><p>${state.view === 'saved' && !saved.length ? '在论文或项目卡片上点击收藏图标，即可建立自己的阅读清单。' : '试试其他关键词或放宽筛选；当前方向也可能尚无本地收录。'}</p><button id="reset-filters">${state.view === 'saved' && !saved.length ? '浏览研究情报' : '清除筛选'}</button></div>`;
+function inlineMarkdown(value) {
+  let html = esc(value);
+  html = html.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/gu, '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>');
+  html = html.replace(/`([^`]+)`/gu, '<code>$1</code>');
+  html = html.replace(/\*\*([^*]+)\*\*/gu, '<strong>$1</strong>');
+  return html.replace(/\*([^*]+)\*/gu, '<em>$1</em>');
+}
+
+function renderMarkdown(markdown) {
+  const template = document.createElement('template');
+  template.innerHTML = marked.parse(markdown.replace(/^# .+\n/u, ''), { gfm: true, breaks: false });
+  const allowed = new Set(['P', 'BR', 'HR', 'H1', 'H2', 'H3', 'H4', 'H5', 'H6', 'UL', 'OL', 'LI', 'BLOCKQUOTE', 'PRE', 'CODE', 'STRONG', 'EM', 'DEL', 'A', 'TABLE', 'THEAD', 'TBODY', 'TR', 'TH', 'TD']);
+  for (const element of [...template.content.querySelectorAll('*')]) {
+    if (!allowed.has(element.tagName)) { element.replaceWith(document.createTextNode(element.textContent)); continue; }
+    const url = element.tagName === 'A' ? safeUrl(element.getAttribute('href')) : null;
+    const listStart = element.tagName === 'OL' ? element.getAttribute('start') : null;
+    for (const attribute of [...element.attributes]) element.removeAttribute(attribute.name);
+    if (listStart && /^-?\d+$/u.test(listStart)) element.setAttribute('start', listStart);
+    if (url) {
+      element.setAttribute('href', url);
+      element.setAttribute('target', '_blank');
+      element.setAttribute('rel', 'noopener noreferrer');
+    } else if (element.tagName === 'A') {
+      element.replaceWith(...element.childNodes);
+    }
+  }
+  for (const table of template.content.querySelectorAll('table')) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'blog-table-wrap';
+    wrapper.tabIndex = 0;
+    wrapper.setAttribute('role', 'region');
+    wrapper.setAttribute('aria-label', locale === 'zh' ? '文章表格' : 'Article table');
+    table.before(wrapper);
+    wrapper.append(table);
+  }
+  const sections = [...template.content.querySelectorAll('h2')].map((heading, index) => {
+    heading.id = `blog-section-${index + 1}`;
+    heading.tabIndex = -1;
+    return { id: heading.id, title: heading.textContent };
+  });
+  for (const rule of template.content.querySelectorAll('hr')) {
+    if (rule.nextElementSibling?.matches('h2, h3')) rule.remove();
+  }
+  return { html: template.innerHTML, sections };
+}
+
+function renderBlog() {
+  const article = blogPosts.find(post => post.id === blogArticleId);
+  if (article) return renderBlogArticle(article);
+  const query = blogQuery.trim().toLocaleLowerCase();
+  const posts = blogPosts.filter(post => {
+    const category = locale === 'zh' ? post.categoryZh : post.categoryEn;
+    const searchableText = `${post.titleZh} ${post.titleEn} ${post.summaryZh} ${post.summaryEn} ${post.topics.join(' ')}`;
+    return (blogCategory === 'all' || category === blogCategory)
+      && (!query || searchableText.toLocaleLowerCase().includes(query));
+  });
+  const categoriesInPosts = [...new Set(blogPosts.map(post => locale === 'zh' ? post.categoryZh : post.categoryEn))];
+  return `<section class="blog-landing" id="blog-content" tabindex="-1" aria-label="${T('blog')}">
+    <div class="blog-tools"><label class="blog-search"><span aria-hidden="true">⌕</span><input id="blog-search" type="search" placeholder="${locale === 'zh' ? '搜索专题、技术或关键词' : 'Search topics and keywords'}" value="${esc(blogQuery)}"></label><select id="blog-category" aria-label="${locale === 'zh' ? '文章类别' : 'Article category'}"><option value="all">${locale === 'zh' ? '全部专题' : 'All topics'}</option>${categoriesInPosts.map(category => `<option value="${esc(category)}" ${blogCategory === category ? 'selected' : ''}>${esc(category)}</option>`).join('')}</select><span><b id="blog-count">${posts.length}</b> ${locale === 'zh' ? '篇文章' : 'articles'}</span></div>
+    <div class="blog-grid" id="blog-grid">${posts.length ? posts.map(post => `<article class="item-card blog-card"><div class="blog-card-top"><span>${esc(locale === 'zh' ? post.categoryZh : post.categoryEn)}</span><span>${esc(post.languageLabel)}</span></div><h3 class="item-title"><a href="#blog?article=${encodeURIComponent(post.id)}">${esc(locale === 'zh' ? post.titleZh : post.titleEn)}</a></h3><p>${esc(locale === 'zh' ? post.summaryZh : post.summaryEn)}</p><div class="blog-topics">${post.topics.map(topic => `<span>${esc(topic)}</span>`).join('')}</div><div class="blog-card-foot"><span>${Math.max(1, Math.ceil(post.wordCount / 400))} ${locale === 'zh' ? '分钟阅读' : 'min read'}</span><span>${post.wordCount.toLocaleString(locale)} ${locale === 'zh' ? '字' : 'chars'}</span><a href="#blog?article=${encodeURIComponent(post.id)}">${locale === 'zh' ? '阅读全文' : 'Read article'} <span aria-hidden="true">→</span></a></div></article>`).join('') : `<div class="blog-empty"><h3>${locale === 'zh' ? '没有匹配的专题' : 'No matching articles'}</h3><p>${locale === 'zh' ? '换一个关键词，或切换到全部专题。' : 'Try another keyword or select all topics.'}</p></div>`}</div>
+    <p class="blog-provenance">${locale === 'zh' ? `当前导入 ${blogPosts.length} 篇本地 Codex 研究工作区中的长文。文章保留中文原文；英文界面提供英文标题与导读。` : `${blogPosts.length} long-form articles imported from the local Codex research workspace. Full text remains in Chinese; English titles and summaries are provided.`}</p>
+  </section>`;
+}
+
+function updateBlogResults() {
+  const template = document.createElement('template');
+  template.innerHTML = renderBlog();
+  const grid = template.content.querySelector('#blog-grid');
+  const count = template.content.querySelector('#blog-count');
+  if ($('#blog-grid') && grid) $('#blog-grid').innerHTML = grid.innerHTML;
+  if ($('#blog-count') && count) $('#blog-count').textContent = count.textContent;
+}
+
+function renderBlogArticle(post) {
+  const heading = locale === 'zh' ? post.titleZh : post.titleEn;
+  const summaryText = locale === 'zh' ? post.summaryZh : post.summaryEn;
+  const sourceName = post.source.split('/').at(-1);
+  const { html, sections } = renderMarkdown(post.body);
+  const contentsLabel = locale === 'zh' ? '文章目录' : 'Contents';
+  return `<section class="blog-landing blog-reader-page" id="blog-content" tabindex="-1">
+    <a class="blog-back" href="#blog">← ${locale === 'zh' ? '返回技术博客' : 'Back to the technical blog'}</a>
+    <div class="blog-reading-layout">
+      <article class="blog-paper" aria-labelledby="blog-article-title">
+        <header class="blog-paper-head">
+          <div class="blog-article-meta"><span>${esc(locale === 'zh' ? post.categoryZh : post.categoryEn)}</span><span>${esc(post.languageLabel)}</span><span>${Math.max(1, Math.ceil(post.wordCount / 400))} ${locale === 'zh' ? '分钟阅读' : 'min read'}</span></div>
+          <h1 id="blog-article-title">${esc(heading)}</h1>
+          <p>${esc(summaryText)}</p>
+        </header>
+        <div class="blog-article-body" lang="zh-CN">${html}</div>
+        <div class="blog-article-source">${locale === 'zh' ? '原始文件' : 'Source file'} · ${esc(sourceName)}</div>
+      </article>
+      ${sections.length ? `<nav class="blog-toc" aria-label="${contentsLabel}">
+        <details ${matchMedia('(min-width: 1101px)').matches ? 'open' : ''}><summary>${contentsLabel}</summary><ol lang="zh-CN">
+        ${sections.map(section => `<li><button type="button" data-blog-section="${section.id}">${esc(section.title)}</button></li>`).join('')}
+        </ol></details>
+      </nav>` : ''}
+    </div>
+  </section>`;
 }
 
 function render() {
-  if (!content) return;
-  renderNavigation();
-  renderHero();
-  renderResults();
+  document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en';
+  document.title = `${T('brand')} · ${T('title')}`;
+  const headingKey = ({ overview: 'headline', papers: 'papersTitle', projects: 'projectsTitle', news: 'newsTitle', ranking: 'rankingTitle', blog: 'blogTitle', saved: 'savedTitle', trash: 'trashTitle' })[state.view];
+  const total = activeItems().length;
+  $('#app').innerHTML = `
+    <a class="skip-link" href="#results">${T('skip')}</a>
+    <header class="header"><a class="brand" href="#overview"><span class="brand-mark">MIFS</span><span>${T('brand')}${locale === 'zh' ? '<span class="brand-en">MULTILINGUAL INTELLIGENCE FORESIGHT SYSTEM</span>' : ''}</span></a>
+      <nav class="top-nav" aria-label="${T('research')}">${views.map(view => `<a href="#${view}" ${state.view === view ? 'class="active" aria-current="page"' : ''}>${T(view)}</a>`).join('')}</nav>
+      <div class="header-end"><button class="theme-toggle" type="button" data-theme-toggle aria-label="${theme === 'light' ? (locale === 'zh' ? '切换到暗色主题' : 'Switch to dark theme') : (locale === 'zh' ? '切换到浅色主题' : 'Switch to light theme')}">${icon(theme === 'light' ? 'moon' : 'sun')}<span>${theme === 'light' ? (locale === 'zh' ? '暗色' : 'Dark') : (locale === 'zh' ? '浅色' : 'Light')}</span></button><button class="command-trigger" type="button" data-command aria-label="${T('searchLabel')}">${icon('search')}<span>${T('searchLabel')}</span><kbd>/</kbd></button><label class="sr-only" for="language">${T('language')}</label><select id="language" class="language-select"><option value="zh" ${locale === 'zh' ? 'selected' : ''}>中文</option><option value="en" ${locale === 'en' ? 'selected' : ''}>English</option></select><button class="icon-button menu-toggle" id="menu-toggle" aria-label="${T('menu')}" aria-expanded="false">${icon('menu')}</button></div>
+    </header>
+      <div class="layout"><aside class="sidebar" id="sidebar"><div class="sidebar-label">${T('research')}<span>RESEARCH</span></div><nav aria-label="${T('research')}">${[{ id: 'all', color: '#3ed8c4' }, ...categories].map(category => `<button class="category-button ${state.category === category.id ? 'active' : ''}" data-category="${category.id}" aria-pressed="${state.category === category.id}" title="${category.id === 'all' ? T('allDirections') : D(category.id)}"><span class="category-icon" style="--category-color:${category.color}">${icon(category.id === 'all' ? 'grid' : category.id)}</span><span>${category.id === 'all' ? T('allDirections') : D(category.id)}</span><span class="nav-count">${countDirection(category.id)}</span></button>`).join('')}</nav>
+      <div class="sidebar-divider"></div><a class="saved-nav ranking-nav ${state.view === 'ranking' ? 'active' : ''}" href="#ranking">${icon('hot')}<span>${T('ranking')}</span><span>${activeItems().length}</span></a><a class="saved-nav ${state.view === 'news' ? 'active' : ''}" href="#news">${icon('news')}<span>${T('news')}</span><span>${activeItems().filter(item => item.kind === 'news').length}</span></a><a class="saved-nav ${state.view === 'blog' ? 'active' : ''}" href="#blog">${icon('book')}<span>${T('blog')}</span><span>${blogPosts.length}</span></a>${['saved', 'trash'].map(view => `<a class="saved-nav ${state.view === view ? 'active' : ''}" href="#${view}" title="${T(view)}">${icon(view === 'saved' ? 'save' : 'trash')}<span>${T(view)}</span><span>${view === 'saved' ? activeItems().filter(item => library.saved.includes(item.id)).length : content.items.filter(item => library.deleted[item.id]).length}</span></a>`).join('')}
+      <section class="sidebar-sync" id="sync-card"></section><div class="sidebar-bottom"><a class="text-button" href="/archive" target="_blank" rel="noopener">${locale === 'zh' ? '内容归档' : 'Content archive'}</a> · <button class="text-button" data-about>${T('about')}</button><br>v1.1 · ${T('persisted')}</div>
+    </aside><main>
+      ${!writable && !loading ? `<div class="service-banner">${T('apiUnavailable')}</div>` : ''}
+      ${state.view === 'blog' && blogArticleId ? '' : `<div class="page-heading"><div><div class="eyebrow">MULTILINGUAL INTELLIGENCE FORESIGHT SYSTEM · GLOBAL SIGNALS</div><h1>${state.category === 'all' ? T(headingKey) : esc(D(state.category))}</h1><p>${T(state.view === 'blog' ? 'blogSubhead' : 'subhead')}</p></div><span class="snapshot">${T('snapshot')}<b>${date(content.generatedAt)}</b>${T('localPapers', { n: content.localImport?.importedPapers || 0 })}</span></div>`}
+      ${state.view === 'overview' && state.category === 'all' ? globalAtlas() : ''}
+      ${state.view === 'overview' && state.category === 'all' ? dailySignals() : ''}
+      ${state.view === 'blog' ? renderBlog() : ''}
+      ${state.view === 'overview' ? `<section class="direction-grid" aria-label="${T('research')}">${categories.map(category => `<button class="direction-card ${state.category === category.id ? 'active' : ''}" data-category="${category.id}" style="--category-color:${category.color}" aria-pressed="${state.category === category.id}"><div class="direction-top">${icon(category.id)}<span class="direction-code">${category.short}</span></div><h3>${D(category.id)}</h3><p><b>${countDirection(category.id)}</b><span>${T('total')}</span></p><span class="direction-map-label">${locale === 'zh' ? '地图 →' : 'MAP →'}</span></button>`).join('')}</section>` : ''}
+      ${state.view === 'overview' && state.category !== 'all' ? technicalMapSection(state.category) : ''}
+      ${state.view === 'ranking' ? rankingOverview() : ''}
+      <div class="content-layout" ${state.view === 'blog' ? 'hidden' : ''}><section class="content-section" id="results" tabindex="-1"><div class="section-heading"><div><span class="section-mark"></span><h2>${T(state.view === 'overview' ? 'library' : state.view)}</h2><span id="result-count" class="count"></span></div><button class="text-button" id="export-button">${T('export')}</button></div>
+        <div class="search-box">${icon('search')}<input id="search" type="search" placeholder="${T('search')}" aria-label="${T('searchLabel')}" value="${esc(state.query)}"><kbd>/</kbd></div>
+        <div class="filter-bar"><div class="type-tabs" ${kinds[state.view] ? 'hidden' : ''}>${['all', 'paper', 'project', 'news'].map(kind => `<button class="type-tab ${state.type === kind ? 'active' : ''}" data-type="${kind}" aria-pressed="${state.type === kind}">${T(kind)}</button>`).join('')}</div><div class="sort-options"><select id="collection" aria-label="${T('source')}">${['all', 'local', 'hub', 'online'].map(source => `<option value="${source}" ${state.collection === source ? 'selected' : ''}>${T(source === 'all' ? 'allSources' : source)}</option>`).join('')}</select><label class="code-check"><input id="code-only" type="checkbox" ${state.codeOnly ? 'checked' : ''}>${T('codeOnly')}</label><label class="code-check"><input id="unread-only" type="checkbox" ${state.unreadOnly ? 'checked' : ''}>${T('unreadOnly')}</label><select id="sort" aria-label="${T('sort')}" ${state.view === 'ranking' ? 'disabled' : ''}>${['newest', 'oldest', 'title', 'stars', 'updated', 'added'].map(sort => `<option value="${sort}" ${state.sort === sort ? 'selected' : ''}>${T(sort === 'title' ? 'alphabetical' : sort)}</option>`).join('')}</select></div></div>
+        <div id="active-filter"></div><div class="batch-bar" id="batch-bar"></div><div class="item-list" id="item-list" aria-live="polite"></div><div class="pagination" id="pagination"></div>
+      </section><aside class="right-rail"><section class="rail-card"><div class="rail-heading"><h2>${T('research')}</h2><span>${T('total')} ${total}</span></div>${categories.map(category => `<div class="coverage-row"><div class="coverage-label"><span>${D(category.id)}</span><strong>${countDirection(category.id)}</strong></div><div class="coverage-bar" style="--category-color:${category.color}"><i style="width:${countDirection(category.id) / Math.max(1, ...categories.map(item => countDirection(item.id))) * 100}%"></i></div></div>`).join('')}<p class="rail-note">${T('statsHint')}</p></section>
+        <section class="rail-card reading-card"><div class="rail-heading"><h2>${T('readingTitle')}</h2>${icon('book')}</div><p>${T('readingCopy')}</p><a class="secondary-button" href="#saved">${T('saved')}<span>${library.saved.length}</span></a><small>${T('persisted')}</small></section><section class="source-note"><h3>${T('sourceTitle')}</h3><p>${T('sourceCopy')}</p><button class="text-button" data-about>${T('about')}</button></section>
+      </aside></div><footer>${T('brand')} · MULTILINGUAL INTELLIGENCE FORESIGHT SYSTEM<span>${T('footer')}</span></footer>
+    </main></div><dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow">${locale === 'zh' ? 'INTELLIGENCE DOSSIER · 情报档案' : 'INTELLIGENCE DOSSIER'}</span><button class="icon-button" data-close aria-label="${T('close')}">${icon('close')}</button></div><div id="dialog-content"></div></dialog><div id="toast" class="toast" role="status"></div>`;
+  syncCardSignature = ''; renderSync(); renderResults();
 }
 
-function openDetail(item) {
-  $('#dialog-content').innerHTML = `<div>${item.categories.map(categoryTag).join(' ')}</div><h2 class="dialog-title" id="dialog-title">${esc(item.title)}</h2>${item.titleEn && item.titleEn !== item.title ? `<p class="eyebrow">${esc(item.titleEn)}</p>` : ''}<p class="dialog-summary">${esc(item.summary)}</p><dl class="dialog-fields"><dt>内容类型</dt><dd>${types[item.kind]}</dd><dt>日期语义</dt><dd>${item.date ? `${esc(item.date)} · ${item.dateType === 'archive' ? '日报归档日期' : esc(item.dateType || '原归档日期')}` : '原归档未提供发表日期'}</dd><dt>推荐归档</dt><dd>${esc(item.archivedOn)}</dd><dt>作者 / 来源</dt><dd>${esc(item.authors?.join('、') || item.source)}</dd><dt>出处文件</dt><dd>${esc(item.sourceFile)}</dd>${item.kind === 'project' ? `<dt>项目许可</dt><dd>${esc(item.license)}，请在代码仓库中确认。</dd><dt>关联论文</dt><dd>${external(item.paperUrl, esc(item.relatedTitle))}</dd>` : ''}<dt>数据来源</dt><dd>${esc(item.source)}。${item.metadataStatus === 'verified' ? '题名、作者与日期已核对官方元数据；不代表结论已验证。' : '归档内容，未单独联网核验。'}</dd>${item.metadataStatus === 'verified' ? `<dt>元数据来源</dt><dd>${external(item.metadataUrl, '官方论文页面')} · ${esc(item.verifiedAt?.slice(0, 10))}</dd>` : ''}</dl><div class="dialog-actions">${external(item.url, '<span class="primary-button">查看原文</span>')}${item.codeUrl ? external(item.codeUrl, '<span class="secondary-button">打开代码仓库</span>') : ''}${item.kind === 'paper' ? `<button class="secondary-button" data-cite="${esc(item.id)}">复制 BibTeX</button>` : ''}<button class="secondary-button" data-save="${esc(item.id)}">${saved.includes(item.id) ? '取消收藏' : '加入收藏'}</button></div>`;
-  if (!$('#detail-dialog').open) $('#detail-dialog').showModal();
+function card(item, position = 0, featured = false) {
+  const saved = library.saved.includes(item.id);
+  const read = library.read.includes(item.id);
+  const rank = Number(item.rank) || 0;
+  const project = item.kind === 'project';
+  const github = item.github;
+  const signalColor = categories.find(category => item.categories.includes(category.id))?.color || '#3ed8c4';
+  const metric = github?.stars != null ? `<span class="star-metric">${icon('star')} ${Number(github.stars).toLocaleString(locale)}</span>` : '';
+  const names = item.authors?.length ? `${esc(item.authors.slice(0, 3).join(', '))}${item.authors.length > 3 ? ` +${item.authors.length - 3}` : ''}` : T('notProvided');
+  const affiliation = item.insight?.affiliations?.map(value => esc(locale === 'zh' ? value.zh : value.en)).join(' · ');
+  return `<article class="item-card ${featured ? 'is-featured' : ''} ${rank ? `is-ranked rank-${Math.min(rank, 10)}` : ''} ${read ? 'is-read' : ''}" style="--signal-color:${signalColor};--card-order:${Math.min(position, 8)}"><span class="card-beam" aria-hidden="true"></span><div class="card-controls"><input class="select-item" type="checkbox" data-select="${esc(item.id)}" ${selected.has(item.id) ? 'checked' : ''} aria-label="${esc(T('selectItem') + ': ' + title(item))}"><button class="icon-button save-button ${saved ? 'saved' : ''}" data-save="${esc(item.id)}" ${disabled()} aria-label="${esc((saved ? T('unsave') : T('save')) + ': ' + title(item))}" aria-pressed="${saved}">${icon('save')}</button></div>
+    <div class="item-meta">${rank ? `<span class="ranking-position">#${rank}</span>` : ''}${featured ? `<span class="lead-signal"><i aria-hidden="true"></i>${locale === 'zh' ? '重点信号' : 'LEAD SIGNAL'}</span>` : ''}<span class="kind-label">${T(item.kind)}</span>${item.collection === 'local' ? `<span class="metadata-tag">${T('local')}</span>` : ''}${read ? `<span class="read-state">${T('read')}</span>` : ''}${tags(item)}${rank ? `<span class="hot-score"><b>${item.score}</b>${locale === 'zh' ? '热度' : 'score'}</span>` : ''}<span class="item-date">${item.date ? date(item.date) : item.publicationYear ? T('yearOnly', { year: item.publicationYear }) : T('dateUnknown')}</span></div>
+    <h3 class="item-title">${external(item.url, esc(project ? item.repository : title(item)))}</h3>
+    <p class="item-summary">${esc(summary(item) || T('synopsisPending'))}</p>
+    <p class="card-authors"><span>${item.kind === 'news' ? (locale === 'zh' ? '发布 / 调研来源' : 'Publisher / research source') : T('authors')}</span> ${item.kind === 'news' ? esc(item.venue || item.source || T('notProvided')) : names}</p>
+    ${project ? `<div class="project-facts">${metric}<span>${T('owner')}: ${external(github?.ownerUrl || `https://github.com/${item.repository.split('/')[0]}`, esc(github?.ownerName || item.repository.split('/')[0]))}</span><span>${T('license')}: ${esc(github?.license || (item.license && item.license !== '未在归档中提供' ? item.license : T('unknown')))}</span>${github?.archived ? `<span>${T('archivedRepo')}</span>` : ''}</div><p class="card-team">${T('affiliations')}: ${affiliation || T('unknown')}</p>${github?.observedAt ? `<p class="metric-date">${T('observed')}: ${date(github.observedAt)} · ${T('repositoryActivity')}: ${date(github.pushedAt)}</p>` : ''}` : metric}
+    <div class="item-bottom"><span class="item-source">${esc(item.venue?.replace(' · 本地阅读', locale === 'en' ? ' · Local reading' : ' · 本地阅读') || T(item.collection || 'hub'))}</span><div class="item-actions"><button data-detail="${esc(item.id)}">${T('details')}</button>${item.kind === 'paper' ? `<button data-cite="${esc(item.id)}">${T('citation')}</button>` : ''}${state.view === 'trash' ? `<button data-restore="${esc(item.id)}" ${disabled()}>${T('restore')}</button>` : `<button data-read="${esc(item.id)}" ${disabled()}>${read ? T('markUnread') : T('markRead')}</button><button data-trash="${esc(item.id)}" ${disabled()}>${T('batchTrash')}</button>`}</div></div></article>`;
+}
+
+function renderResults() {
+  const base = content.items.filter(item => state.view === 'trash' ? Boolean(library.deleted[item.id]) : !library.deleted[item.id]);
+  const unread = state.unreadOnly ? base.filter(item => !library.read.includes(item.id)) : base;
+  const selected = selectItems(unread, { ...state, locale, kind: kinds[state.view] || (state.type !== 'all' ? state.type : undefined), savedOnly: state.view === 'saved', saved: library.saved });
+  matches = state.view === 'ranking' ? rankHotItems(selected) : selected;
+  const pages = Math.max(1, Math.ceil(matches.length / pageSize));
+  state.page = Math.min(state.page, pages);
+  visible = matches.slice((state.page - 1) * pageSize, state.page * pageSize);
+  $('#result-count').textContent = matches.length;
+  $('#export-button').disabled = !matches.length;
+  $('#active-filter').innerHTML = state.category !== 'all' || state.query || state.collection !== 'all' || state.unreadOnly || state.codeOnly ? `<div class="filter-chip">${esc(state.category === 'all' ? T('results') : D(state.category))}<button data-reset aria-label="${T('clearFilters')}">${icon('close')}</button></div>` : '';
+  if (loading) $('#item-list').innerHTML = `<div class="empty-state">${T('loading')}</div>`;
+  else if (!visible.length) $('#item-list').innerHTML = `<div class="empty-state">${icon(state.view === 'trash' ? 'trash' : 'search')}<h3>${T(state.view === 'trash' ? 'emptyTrash' : state.view === 'saved' ? 'emptySaved' : 'empty')}</h3><p>${T(state.view === 'trash' ? 'trashHelp' : state.view === 'saved' ? 'savedHelp' : 'emptyHelp')}</p><button data-reset>${T('clearFilters')}</button></div>`;
+  else {
+    const leadIndex = state.view === 'overview' && state.category === 'all' && state.type === 'all' && !state.query ? 0 : -1;
+    $('#item-list').innerHTML = visible.map((item, index) => card(item, index, index === leadIndex)).join('');
+  }
+  $('#pagination').innerHTML = matches.length > pageSize ? `<button class="secondary-button" data-page="${state.page - 1}" ${state.page === 1 ? 'disabled' : ''}>${T('previous')}</button><span>${T('page', { page: state.page, total: pages })}</span><button class="secondary-button" data-page="${state.page + 1}" ${state.page === pages ? 'disabled' : ''}>${T('next')}</button>` : '';
+  renderBatch(); writeRoute();
+}
+
+function renderBatch() {
+  $('#batch-bar').innerHTML = visible.length ? `<label><input id="select-page" type="checkbox" ${visible.every(item => selected.has(item.id)) ? 'checked' : ''}>${T('selectAll')}</label><span>${T('selected', { n: selected.size })}</span>${selected.size ? `${state.view === 'trash' ? `<button data-batch="restore" ${disabled()}>${T('restore')}</button>` : `<button data-batch="save" ${disabled()}>${T('batchSave')}</button><button data-batch="read" ${disabled()}>${T('batchRead')}</button><button data-batch="trash" ${disabled()}>${T('batchTrash')}</button>`}<button data-clear-selection>${T('clear')}</button>` : ''}` : '';
+}
+
+function renderSync() {
+  if (!$('#sync-card')) return;
+  const signature = JSON.stringify([sync, library.settings, locale, writable]);
+  if (signature === syncCardSignature) return;
+  syncCardSignature = signature;
+  const statusKey = sync.state === 'running' ? 'syncRunning' : sync.state === 'error' ? 'syncError' : sync.state === 'interrupted' ? 'syncInterrupted' : sync.state === 'success' ? sync.result?.warnings?.length ? 'syncWarning' : 'syncSuccess' : 'syncIdle';
+  $('#sync-card').innerHTML = `<div class="sync-heading">${icon('sync')}<strong>${T('syncTitle')}</strong></div><p class="sync-status" role="status">${T(statusKey)}</p>${sync.state === 'running' ? `<progress aria-label="${T('syncRunning')}"></progress><p>${T(sync.phase || 'discover')}</p>` : ''}<p class="sync-time">${T('lastSync')}: ${sync.lastSuccessAt ? date(sync.lastSuccessAt) : T('never')}</p>${sync.result && sync.state !== 'running' ? `<p>${T('syncResult', sync.result)}</p>` : ''}<button class="primary-button" id="sync-now" ${!writable || sync.state === 'running' ? 'disabled' : ''}>${T(sync.state === 'error' ? 'retry' : 'sync')}</button><button class="text-button sync-details" data-sync-details>${T('syncDetails')}</button><label class="auto-check"><input id="auto-sync" type="checkbox" ${library.settings.autoSync ? 'checked' : ''} ${disabled()}>${T('automatic')}</label><select id="sync-interval" aria-label="${T('interval')}" ${disabled()}>${[15, 30, 60, 120, 360].map(n => `<option value="${n}" ${library.settings.intervalMinutes === n ? 'selected' : ''}>${T('minutes', { n })}</option>`).join('')}</select><p class="sync-footnote">${T('serverRequired')}</p>`;
+}
+
+function dialog(html) { $('#dialog-content').innerHTML = html; if (!$('#detail-dialog').open) $('#detail-dialog').showModal(); }
+function showDetail(id) {
+  const item = content.items.find(item => item.id === id);
+  if (!item) return;
+  openItemId = id;
+  const github = item.github || {};
+  const insight = item.insight;
+  const affiliation = insight?.affiliations?.map(value => external(value.sourceUrl, esc(locale === 'zh' ? value.zh : value.en))).join('<br>');
+  const field = (name, value) => `<dt>${T(name)}</dt><dd>${value || T('notProvided')}</dd>`;
+  dialog(`${tags(item)}<h2 class="dialog-title" id="dialog-title">${esc(title(item))}</h2>${locale === 'zh' && item.titleZh && item.titleEn ? `<p class="original-title">${esc(item.titleEn)}</p>` : ''}<p class="dialog-summary">${esc(summary(item) || T('synopsisPending'))}</p>
+    ${insight ? `<div class="insight-box"><h3>${T('evidence')}</h3><p>${esc(locale === 'zh' ? insight.evidenceZh : insight.evidenceEn)}</p><h3>${T('constraints')}</h3><p>${esc(locale === 'zh' ? insight.constraintsZh : insight.constraintsEn)}</p>${external(insight.sourceUrl, T('evidenceSource'))}<small>${T('reported')}</small></div>` : ''}
+    ${item.abstractExcerptEn ? `<blockquote class="abstract-excerpt"><span>${T('abstractExcerpt')}</span><p lang="en">${esc(item.abstractExcerptEn)}</p></blockquote>` : ''}
+    <dl class="dialog-fields">${field('authors', esc(item.authors?.join(', ') || T('unknown')))}${field('affiliations', affiliation || T('unknown'))}${item.repository ? field('owner', external(github.ownerUrl || `https://github.com/${item.repository.split('/')[0]}`, esc(github.ownerName || item.repository.split('/')[0])) + `<small class="field-note">${T('ownerHint')}</small>`) : ''}${field('published', item.date ? date(item.date) : item.publicationYear ? T('yearOnly', { year: item.publicationYear }) : T('dateUnknown'))}${field('collected', date(item.archivedOn))}
+    ${item.repository ? `${field('repositoryActivity', date(github.pushedAt))}${field('stars', github.stars != null ? Number(github.stars).toLocaleString(locale) : T('unknown'))}${field('sevenDays', github.stars7d != null ? String(github.stars7d) : T('noBaseline'))}${field('forks', github.forks != null ? String(github.forks) : T('unknown'))}${field('issues', github.openIssues != null ? String(github.openIssues) : T('unknown'))}${field('license', esc(github.license || T('unknown')))}${field('observed', date(github.observedAt))}${field('metadataSource', external(github.sourceUrl, 'GitHub API'))}` : ''}
+    ${field('sourceRef', esc(item.collection === 'local' ? item.localSourceRefs?.map(source => source.id).join(', ') || T('local') : item.sourceFile))}${field('metadataSource', item.metadataStatus === 'verified' ? external(item.metadataUrl, T('verified')) : T('archiveStatus'))}</dl><p class="field-note">${T('metadataHint')}</p>
+    <div class="dialog-actions">${external(item.paperUrl || (item.kind === 'paper' ? item.url : null), T('paperLink'), 'primary-button')}${external(item.codeUrl || (item.kind === 'project' ? item.url : null), T('repository'), 'secondary-button')}${item.kind === 'news' ? external(item.url, T('original'), 'primary-button') : ''}${item.kind === 'paper' ? `<button class="secondary-button" data-cite="${esc(id)}">BibTeX</button>` : ''}</div>
+    <div class="note-editor"><label for="reading-note">${T('notes')}</label><textarea id="reading-note" maxlength="4000" placeholder="${T('notePlaceholder')}" ${disabled()}>${esc(library.notes[id] || '')}</textarea><button class="primary-button" data-save-note="${esc(id)}" ${disabled()}>${T('saveNote')}</button></div>`);
 }
 
 function about() {
-  $('#dialog-content').innerHTML = `<h2 class="dialog-title" id="dialog-title">关于 LinguaScope</h2><div class="about-copy"><p>一个聚焦多语言智能的本地情报站，整理多语言 ASR、多语言 TTS、流式全双工 OMNI、语音翻译、文本翻译和图像翻译六类研究方向。</p><p>当前收录 ${content.items.filter(x => x.kind === 'paper').length} 篇论文、${content.items.filter(x => x.kind === 'project').length} 个关联代码仓库及 ${content.items.filter(x => x.kind === 'news').length} 条动态。关联代码仓库从论文元数据提取，不代表独立项目评测。</p><p>数据包含 ${external(content.sourceUrl, 'Multimodal AI HOT')} 归档与本地 Codex / 论文笔记引用。本地导入论文已核对官方题名、作者和日期，分类来自论文题名与摘要；Hub 原始条目保留其核验状态。此次本地导入 ${content.localImport?.importedPapers || 0} 篇论文；不代表已访问 ChatGPT 云端全部历史。</p><p>原站导读与文字采用 CC BY-NC 4.0，保留署名，限非商业使用。原论文、项目及报道仍按各自许可使用。参见 <a href="./data/SOURCE-LICENSE.txt" target="_blank" rel="noopener">来源许可</a>与<a href="./data/SOURCE-NOTICE.md" target="_blank" rel="noopener">来源说明</a>。</p><p>收藏仅保存在当前浏览器，可通过“导出结果”备份收藏列表。刷新归档：运行 <code>npm run import:data</code>；重新扫描本地阅读记录：运行 <code>npm run import:history</code>。聊天全文与本地完整路径不导入页面。</p></div>`;
-  $('#detail-dialog').showModal();
+  openItemId = null;
+  dialog(`<h2 class="dialog-title" id="dialog-title">${T('about')}</h2><div class="about-copy"><p>${T('aboutCopy')}</p><p>${T('privacyCopy')}</p><p>${T('licenseCopy')}</p>${external('/data/SOURCE-LICENSE.txt', T('sourceLicense'))} · ${external('/data/SOURCE-NOTICE.md', T('sourceNotice'))}<p>${T('localPapers', { n: content.localImport?.importedPapers || 0 })}</p></div>`);
 }
-
-function navigate() {
-  const view = location.hash.slice(1);
-  state.view = Object.hasOwn(views, view) || view === 'saved' ? view : 'overview';
-  state.type = 'all';
-  $('#sidebar').classList.remove('open');
-  $('#menu-toggle').setAttribute('aria-expanded', 'false');
-  render();
-}
-
-async function copyCitation(item) {
-  const citation = toBibtex(item);
-  try { await navigator.clipboard.writeText(citation); toast('已复制 BibTeX 引用'); }
-  catch { download(citation, 'citation.bib', 'text/plain'); toast('剪贴板不可用，已下载引用文件'); }
+function showSyncDetails() {
+  openItemId = null;
+  dialog(`<h2 class="dialog-title" id="dialog-title">${T('syncDetails')}</h2><div class="about-copy"><p>${T('serverRequired')}</p><p>${T('lastSync')}: ${sync.lastSuccessAt ? date(sync.lastSuccessAt) : T('never')}</p>${sync.result ? `<p>${T('syncResult', sync.result)}</p>` : ''}${sync.result?.warnings?.length ? `<p>${T('warningCount', { n: sync.result.warnings.length })}</p><ul>${sync.result.warnings.map(item => `<li>${esc(item.repository || item.source)} · ${esc(item.message)}</li>`).join('')}</ul>` : ''}${sync.error ? `<p>${T('syncError')} · ${esc(sync.error)}</p>` : ''}</div>`);
 }
 
 function download(text, name, type) {
   const url = URL.createObjectURL(new Blob([text], { type }));
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  link.click();
+  const link = document.createElement('a'); link.href = url; link.download = name; link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
+async function cite(id) {
+  const item = content.items.find(item => item.id === id);
+  if (!item) return;
+  try { await navigator.clipboard.writeText(toBibtex(item)); toast(T('citationCopied')); }
+  catch { download(toBibtex(item), 'citation.bib', 'text/plain'); toast(T('citationDownloaded')); }
+}
+function filterChanged() { state.page = 1; selected.clear(); renderResults(); }
 
-document.addEventListener('click', event => {
-  if (!content) return;
-  const category = event.target.closest('[data-category]');
-  if (category) {
-    state.category = category.dataset.category;
-    $('#sidebar').classList.remove('open');
-    $('#menu-toggle').setAttribute('aria-expanded', 'false');
-    render();
-    return;
+document.addEventListener('input', event => {
+  if (event.target.id === 'search') { state.query = event.target.value; filterChanged(); }
+  if (event.target.id === 'blog-search') { blogQuery = event.target.value; updateBlogResults(); }
+});
+document.addEventListener('change', async event => {
+  const target = event.target;
+  if (target.id === 'language') {
+    locale = target.value === 'en' ? 'en' : 'zh';
+    blogCategory = 'all';
+    try { localStorage.setItem('lingua-locale', locale); } catch { /* The active language still changes. */ }
+    render(); return;
   }
-  const type = event.target.closest('[data-type]');
-  if (type) { state.type = type.dataset.type; renderResults(); return; }
-  const save = event.target.closest('[data-save]');
-  if (save) {
-    saveItem(save.dataset.save);
-    if ($('#detail-dialog').open) openDetail(content.items.find(x => x.id === save.dataset.save));
-    return;
+  const filters = { collection: 'collection', sort: 'sort', 'code-only': 'codeOnly', 'unread-only': 'unreadOnly' };
+  if (filters[target.id]) { state[filters[target.id]] = target.type === 'checkbox' ? target.checked : target.value; filterChanged(); return; }
+  if (target.id === 'blog-category') { blogCategory = target.value; updateBlogResults(); return; }
+  if (target.dataset.select) {
+    if (target.checked && selected.size >= 100) { target.checked = false; toast(T('selectionLimit')); return; }
+    target.checked ? selected.add(target.dataset.select) : selected.delete(target.dataset.select); renderBatch(); return;
   }
-  const detail = event.target.closest('[data-detail]');
-  if (detail) { openDetail(content.items.find(x => x.id === detail.dataset.detail)); return; }
-  const cite = event.target.closest('[data-cite]');
-  if (cite) { copyCitation(content.items.find(x => x.id === cite.dataset.cite)); return; }
-  if (event.target.closest('#reset-filters')) {
-    state.category = 'all'; state.query = ''; state.type = 'all'; state.codeOnly = false; state.collection = 'all'; $('#collection').value = 'all';
-    $('#search').value = ''; $('#code-only').checked = false;
-    if (state.view === 'saved' && !saved.length) location.hash = 'overview';
-    render();
+  if (target.id === 'select-page') {
+    for (const item of visible) { if (target.checked && selected.size < 100) selected.add(item.id); else if (!target.checked) selected.delete(item.id); }
+    renderResults(); return;
+  }
+  if (['auto-sync', 'sync-interval'].includes(target.id)) {
+    try {
+      library = await post('/api/actions', { action: 'settings', value: target.id === 'auto-sync' ? { autoSync: target.checked } : { intervalMinutes: Number(target.value) } });
+      renderSync(); toast(T('settingsSaved'));
+    } catch { syncCardSignature = ''; renderSync(); toast(T('requestFailed')); }
   }
 });
-$('#search').addEventListener('input', event => { state.query = event.target.value; if (content) renderResults(); });
-$('#collection').addEventListener('change', event => { state.collection = event.target.value; if (content) renderResults(); });
-$('#sort').addEventListener('change', event => { state.sort = event.target.value; if (content) renderResults(); });
-$('#code-only').addEventListener('change', event => { state.codeOnly = event.target.checked; if (content) renderResults(); });
-$('#saved-nav').onclick = $('#open-saved').onclick = () => { location.hash = 'saved'; };
-$('#about-button').onclick = $('#source-button').onclick = () => { if (content) about(); };
-$('#close-dialog').onclick = () => $('#detail-dialog').close();
-$('#detail-dialog').addEventListener('click', event => {
-  if (event.target !== $('#detail-dialog')) return;
-  const box = $('#detail-dialog').getBoundingClientRect();
-  if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) $('#detail-dialog').close();
+
+document.addEventListener('click', async event => {
+  const target = event.target.closest('button, a');
+  if (!target || target.disabled) return;
+  if (target.dataset.blogSection) {
+    const heading = document.getElementById(target.dataset.blogSection);
+    heading?.focus({ preventScroll: true });
+    heading?.scrollIntoView({ block: 'start' });
+    return;
+  }
+  if (target.matches('a[href="#results"]')) {
+    event.preventDefault();
+    $(state.view === 'blog' ? '#blog-content' : '#results')?.focus();
+    return;
+  }
+  if (target.hasAttribute('data-command')) {
+    const search = $(state.view === 'blog' ? '#blog-search' : '#search');
+    if (search) {
+      search.focus({ preventScroll: true });
+      search.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }
+    return;
+  }
+  if (target.hasAttribute('data-theme-toggle')) {
+    theme = theme === 'light' ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('lingua-theme', theme); } catch { /* The active theme still changes. */ }
+    target.innerHTML = `${icon(theme === 'light' ? 'moon' : 'sun')}<span>${theme === 'light' ? (locale === 'zh' ? '暗色' : 'Dark') : (locale === 'zh' ? '浅色' : 'Light')}</span>`;
+    target.setAttribute('aria-label', theme === 'light' ? (locale === 'zh' ? '切换到暗色主题' : 'Switch to dark theme') : (locale === 'zh' ? '切换到浅色主题' : 'Switch to light theme'));
+    atmosphereThemeChanged();
+    return;
+  }
+  if (target.dataset.category) {
+    state.category = target.dataset.category;
+    state.page = 1;
+    selected.clear();
+    render();
+    writeRoute();
+    if (state.view === 'overview') {
+      const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+      requestAnimationFrame(() => {
+        if (state.category === 'all') window.scrollTo({ top: 0, behavior });
+        else $('.technology-map')?.scrollIntoView({ block: 'start', behavior });
+      });
+    }
+    return;
+  }
+  if (target.dataset.type) { state.type = target.dataset.type; filterChanged(); return; }
+  if (target.dataset.detail) { showDetail(target.dataset.detail); return; }
+  if (target.dataset.cite) { await cite(target.dataset.cite); return; }
+  if (target.dataset.save) { await mutate('save', [target.dataset.save], !library.saved.includes(target.dataset.save)); return; }
+  if (target.dataset.read) { await mutate('read', [target.dataset.read], !library.read.includes(target.dataset.read)); return; }
+  if (target.dataset.trash) { await mutate('trash', [target.dataset.trash]); return; }
+  if (target.dataset.restore) { await mutate('restore', [target.dataset.restore]); return; }
+  if (target.dataset.batch) { await mutate(target.dataset.batch, [...selected], true); return; }
+  if (target.hasAttribute('data-undo')) { await mutate('restore', undoIds); undoIds = []; return; }
+  if (target.hasAttribute('data-clear-selection')) { selected.clear(); renderResults(); return; }
+  if (target.dataset.saveNote) { await mutate('note', [target.dataset.saveNote], $('#reading-note').value); return; }
+  if (target.hasAttribute('data-close')) { $('#detail-dialog').close(); openItemId = null; return; }
+  if (target.hasAttribute('data-about')) { about(); return; }
+  if (target.hasAttribute('data-sync-details')) { showSyncDetails(); return; }
+  if (target.hasAttribute('data-reset')) {
+    Object.assign(state, { category: 'all', query: '', collection: 'all', type: 'all', sort: 'newest', codeOnly: false, unreadOnly: false, page: 1 });
+    selected.clear(); render(); writeRoute(); return;
+  }
+  if (target.dataset.page) { state.page = Number(target.dataset.page); renderResults(); $('#results').scrollIntoView({ block: 'start' }); return; }
+  if (target.id === 'menu-toggle') { const open = $('#sidebar').classList.toggle('open'); target.setAttribute('aria-expanded', String(open)); return; }
+  if (target.id === 'export-button') {
+    download(JSON.stringify({ source: content.source, exportedAt: new Date().toISOString(), items: matches }, null, 2), `multilingual-foresight-${state.view}.json`, 'application/json'); toast(T('exported', { n: matches.length })); return;
+  }
+  if (target.id === 'sync-now') {
+    try { sync = await post('/api/sync', {}); renderSync(); } catch { toast(T('requestFailed')); }
+  }
 });
-$('#menu-toggle').onclick = () => {
-  const open = $('#sidebar').classList.toggle('open');
-  $('#menu-toggle').setAttribute('aria-expanded', String(open));
-};
-$('#export-button').onclick = () => {
-  download(JSON.stringify({ source: content.source, sourceUrl: content.sourceUrl, archiveThrough: content.archiveThrough, exportedAt: new Date().toISOString(), items: currentItems }, null, 2), `lingua-${state.view}.json`, 'application/json');
-  toast(`已导出 ${currentItems.length} 条结果`);
-};
 document.addEventListener('keydown', event => {
-  if (event.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName) && !$('#detail-dialog').open) { event.preventDefault(); $('#search').focus(); }
-  if (event.key === 'Escape') { $('#sidebar').classList.remove('open'); $('#menu-toggle').setAttribute('aria-expanded', 'false'); }
+  const search = $(state.view === 'blog' ? '#blog-search' : '#search');
+  if (search && event.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName) && !$('#detail-dialog')?.open) { event.preventDefault(); search.focus(); }
+  if (event.key === 'Escape') { $('#sidebar')?.classList.remove('open'); $('#menu-toggle')?.setAttribute('aria-expanded', 'false'); openItemId = null; }
 });
-window.addEventListener('hashchange', navigate);
-$('#search-icon').innerHTML = icon('search');
-$('#reading-icon').innerHTML = icon('book');
-$('#menu-toggle').innerHTML = icon('menu');
-$('#close-dialog').innerHTML = icon('close');
-$('#wave-line').innerHTML = Array.from({ length: 47 }, (_, index) => `<i style="--height:${8 + Math.round(Math.abs(Math.sin(index * 1.2) * Math.cos(index * .38)) * 32)}px"></i>`).join('');
+window.addEventListener('hashchange', () => {
+  if (location.hash === '#results') return;
+  const wasBlog = state.view === 'blog';
+  readRoute();
+  selected.clear();
+  render();
+  if (wasBlog || state.view === 'blog') {
+    $('#blog-content')?.focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }
+});
 
-try {
-  const response = await fetch('./data/content.json');
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  content = await response.json();
-  if (!Array.isArray(content.items)) throw new Error('归档结构无效');
-  $('#snapshot').innerHTML = `本地资料库<b>${esc((content.generatedAt || content.archiveThrough).slice(0, 10))} 更新 · ${content.localImport?.importedPapers || 0} 篇本地论文</b>`;
-  const max = Math.max(1, ...categories.map(category => counts(category.id)));
-  $('#coverage').innerHTML = categories.map(category => `<div class="coverage-row"><div class="coverage-label"><span>${category.id === 'omni' ? '全双工 OMNI' : category.name}</span><strong>${counts(category.id)}</strong></div><div class="coverage-bar" style="--category-color:${category.color}"><i style="width:${counts(category.id) / max * 100}%"></i></div></div>`).join('');
-  navigate();
-} catch (error) {
-  $('#item-list').innerHTML = `<div class="empty-state"><h3>无法读取本地归档</h3><p>请通过项目目录中的 npm start 启动网站，再访问终端显示的本地地址。若数据文件缺失，运行 npm run import:data。</p></div>`;
-  $('#snapshot').textContent = '归档读取失败';
-  $('#export-button').disabled = true;
-  console.error('归档加载失败', error);
+async function refresh(initial = false) {
+  if (polling) {
+    refreshQueued = true;
+    return;
+  }
+  polling = true;
+  try {
+    const response = await fetch('/api/library', { signal: AbortSignal.timeout(10000) });
+    if (!response.ok) throw new Error('api_unavailable');
+    const payload = await response.json();
+    if (!Array.isArray(payload.content?.items) || !payload.library) throw new Error('invalid_library');
+    const nextRevision = typeof payload.contentRevision === 'string' ? payload.contentRevision : contentRevision;
+    const changed = content.generatedAt !== payload.content.generatedAt
+      || contentRevision !== nextRevision
+      || library.version !== payload.library.version;
+    contentRevision = nextRevision;
+    document.documentElement.dataset.contentRevision = contentRevision;
+    content = payload.content; library = payload.library; sync = payload.sync; writable = true; loading = false;
+    if (changed && $('#detail-dialog')?.open) pendingRender = true;
+    if (initial || ((changed || pendingRender) && !$('#detail-dialog')?.open)) { pendingRender = false; render(); if (!initial) toast(T('libraryChanged')); }
+    else renderSync();
+    if (initial) {
+      try {
+        if (!localStorage.getItem('lingua-saved-migrated')) {
+          const ids = JSON.parse(localStorage.getItem('lingua-saved-v1') || '[]').filter(id => content.items.some(item => item.id === id));
+          for (let offset = 0; offset < ids.length; offset += 100) library = await post('/api/actions', { action: 'save', ids: ids.slice(offset, offset + 100), value: true });
+          localStorage.setItem('lingua-saved-migrated', '1');
+          if (ids.length) render();
+        }
+      } catch { /* Existing browser-only saved data is retained if migration cannot finish. */ }
+    }
+  } catch {
+    if (initial) {
+      try { const response = await fetch('/data/content.json'); if (!response.ok) throw new Error(); content = await response.json(); loading = false; render(); }
+      catch { loading = false; render(); $('#item-list').innerHTML = `<div class="empty-state">${T('loadFailed')}</div>`; }
+    }
+  } finally {
+    polling = false;
+    if (refreshQueued) {
+      refreshQueued = false;
+      refresh();
+    }
+  }
 }
 
+function updateLiveRefresh() {
+  const element = $('#live-refresh');
+  if (!element) return;
+  element.className = `live-refresh ${liveStatus}`;
+  element.querySelector('span').textContent = liveStatus === 'live'
+    ? (locale === 'zh' ? '实时归档同步' : 'LIVE ARCHIVE SYNC')
+    : liveStatus === 'reconnecting'
+      ? (locale === 'zh' ? '正在重连归档' : 'RECONNECTING')
+      : (locale === 'zh' ? '正在连接归档' : 'CONNECTING');
+}
 
+let atmosphereNodes = [];
+let atmospherePointer = null;
+const reducedAtmosphereMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function paintAtmosphere() {
+  const canvas = $('#atmosphere-canvas');
+  if (!canvas) return;
+  const context = atmospherePointer || (atmospherePointer = canvas.getContext('2d'));
+  if (!context) return;
+  const light = document.documentElement.dataset.theme === 'light';
+  context.clearRect(0, 0, canvas.width, canvas.height);
+  for (let first = 0; first < atmosphereNodes.length; first++) {
+    const a = atmosphereNodes[first];
+    for (let second = first + 1; second < atmosphereNodes.length; second++) {
+      const b = atmosphereNodes[second];
+      const distance = Math.hypot(a.x - b.x, a.y - b.y);
+      if (distance > 148) continue;
+      context.beginPath();
+      context.moveTo(a.x, a.y);
+      context.lineTo(b.x, b.y);
+      context.strokeStyle = light ? `rgba(92, 139, 223, ${(1 - distance / 148) * 0.13})` : `rgba(62, 216, 196, ${(1 - distance / 148) * 0.09})`;
+      context.lineWidth = 1;
+      context.stroke();
+    }
+  }
+  for (const node of atmosphereNodes) {
+    context.beginPath();
+    context.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+    context.fillStyle = light
+      ? `rgba(87, 134, 224, ${node.alpha})`
+      : `rgba(62, 216, 196, ${node.alpha * 0.8})`;
+    context.fill();
+  }
+}
+
+function resizeAtmosphere() {
+  const canvas = $('#atmosphere-canvas');
+  if (!canvas) return;
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  const width = innerWidth;
+  const height = innerHeight;
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  canvas.style.width = `${width}px`;
+  canvas.style.height = `${height}px`;
+  atmospherePointer = canvas.getContext('2d');
+  atmospherePointer.setTransform(ratio, 0, 0, ratio, 0, 0);
+  const count = Math.max(26, Math.min(68, Math.round((width * height) / 21000)));
+  atmosphereNodes = Array.from({ length: count }, (_, index) => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    vx: ((index % 3) - 1 || 0.35) * (0.07 + Math.random() * 0.06),
+    vy: ((index % 2) - 0.5 || 0.3) * (0.06 + Math.random() * 0.05),
+    radius: 1.1 + Math.random() * 1.8,
+    alpha: 0.16 + Math.random() * 0.28
+  }));
+  paintAtmosphere();
+}
+
+function atmosphereThemeChanged() {
+  paintAtmosphere();
+}
+
+function initAtmosphere() {
+  const canvas = $('#atmosphere-canvas');
+  if (!canvas) return;
+  resizeAtmosphere();
+  window.addEventListener('resize', () => {
+    resizeAtmosphere();
+  });
+  if (reducedAtmosphereMotion.matches) return;
+  let previous = performance.now();
+  const animate = now => {
+    const scale = Math.min(32, now - previous) / 16.67;
+    previous = now;
+    for (const node of atmosphereNodes) {
+      node.x += node.vx * scale;
+      node.y += node.vy * scale;
+      if (node.x < -4) node.x = innerWidth + 4;
+      if (node.x > innerWidth + 4) node.x = -4;
+      if (node.y < -4) node.y = innerHeight + 4;
+      if (node.y > innerHeight + 4) node.y = -4;
+    }
+    paintAtmosphere();
+    requestAnimationFrame(animate);
+  };
+  requestAnimationFrame(animate);
+  document.addEventListener('pointermove', event => {
+    const orbit = $('#orbit-instrument');
+    if (!orbit) return;
+    const rect = orbit.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const x = Math.max(-1, Math.min(1, ((event.clientX - rect.left) / rect.width - 0.5) * 2));
+    const y = Math.max(-1, Math.min(1, ((event.clientY - rect.top) / rect.height - 0.5) * 2));
+    orbit.style.setProperty('--tilt-y', `${(x * 4.2).toFixed(2)}deg`);
+    orbit.style.setProperty('--tilt-x', `${(-y * 3.6).toFixed(2)}deg`);
+  }, { passive: true });
+}
+
+initAtmosphere();
+try {
+  const response = await fetch('/data/blog-posts.json');
+  if (response.ok) blogPosts = (await response.json()).posts || [];
+} catch { /* The blog remains available with an empty state if its archive is offline. */ }
+readRoute(); render(); await refresh(true);
+const closeLiveRevisions = subscribeToContentRevisions({
+  getRevision: () => contentRevision,
+  onChange: () => refresh(),
+  onStatus: status => {
+    liveStatus = status;
+    updateLiveRefresh();
+  }
+});
+window.addEventListener('beforeunload', closeLiveRevisions, { once: true });
+setInterval(() => { if (!document.hidden) refresh(); }, 30000);
+setInterval(async () => {
+  if (!writable || sync.state !== 'running' || document.hidden) return;
+  try { const previous = sync.state; const response = await fetch('/api/sync'); if (!response.ok) return; sync = await response.json(); renderSync(); if (previous === 'running' && sync.state !== 'running') await refresh(); } catch { /* The next poll retries without losing current content. */ }
+}, 2000);

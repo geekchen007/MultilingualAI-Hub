@@ -1,0 +1,2162 @@
+{
+  "HengtaoWu/xlive": {
+    "stars": 51,
+    "forks": 0,
+    "openIssues": 0,
+    "archived": false,
+    "pushedAt": "2026-12-14T02:51:24Z",
+    "createdAt": "2026-11-20T11:30:45Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/HengtaoWu/xlive/blob/main/LICENSE",
+    "descriptionEn": "X-Live: Concurrent Speaking and Acting in Real-Time Voice Agents",
+    "language": "Python",
+    "owner": "HengtaoWu",
+    "ownerName": "Hengtao Wu",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/HengtaoWu",
+    "ownerProfileSource": "https://github.com/HengtaoWu",
+    "homepage": "https://hengtaowu.github.io/xlive/",
+    "observedAt": "2026-12-19T00:05:06.407Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:05:06.407Z",
+        "stars": 51
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/HengtaoWu/xlive"
+  },
+  "Aratako/Irodori-TTS": {
+    "stars": 1962,
+    "forks": 212,
+    "openIssues": 23,
+    "archived": false,
+    "pushedAt": "2026-12-17T13:20:47Z",
+    "createdAt": "2026-02-25T14:16:22Z",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/Aratako/Irodori-TTS/blob/main/LICENSE",
+    "descriptionEn": "A Flow Matching-based Text-to-Speech Model with Emoji-driven Style Control",
+    "language": "Python",
+    "owner": "Aratako",
+    "ownerName": "Aratako",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/Aratako",
+    "ownerProfileSource": "https://github.com/Aratako",
+    "homepage": "https://huggingface.co/collections/Aratako/irodori-tts",
+    "observedAt": "2026-12-19T00:05:07.349Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:05:07.349Z",
+        "stars": 1962
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/Aratako/Irodori-TTS"
+  },
+  "MM-Speech/WaveRL": {
+    "stars": 11,
+    "forks": 1,
+    "openIssues": 1,
+    "archived": false,
+    "pushedAt": "2026-12-14T06:25:14Z",
+    "createdAt": "2026-12-11T03:20:01Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/MM-Speech/WaveRL/blob/main/LICENSE",
+    "descriptionEn": "WaveRL: Reinforcement Learning for Expressive Speech Distillation in Large Audio Language Models.",
+    "language": "Python",
+    "owner": "MM-Speech",
+    "ownerName": "MM-Speech",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/MM-Speech",
+    "ownerProfileSource": "https://github.com/MM-Speech",
+    "homepage": "https://mm-speech.github.io/WaveRL/",
+    "observedAt": "2026-12-19T00:05:08.298Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:05:08.298Z",
+        "stars": 11
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/MM-Speech/WaveRL"
+  },
+  "InternLM/Sage-Interaction": {
+    "stars": 141,
+    "forks": 5,
+    "openIssues": 7,
+    "archived": false,
+    "pushedAt": "2026-12-02T07:38:03Z",
+    "createdAt": "2026-11-19T04:03:46Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/InternLM/Sage-Interaction/blob/main/LICENSE",
+    "descriptionEn": null,
+    "language": "Python",
+    "owner": "InternLM",
+    "ownerName": "InternLM",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/InternLM",
+    "ownerProfileSource": "https://github.com/InternLM",
+    "homepage": null,
+    "observedAt": "2026-12-19T00:05:09.187Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:05:09.187Z",
+        "stars": 141
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/InternLM/Sage-Interaction"
+  },
+  "abhinavgulisetty/tamil-dialect-asr": {
+    "stars": 0,
+    "forks": 0,
+    "openIssues": 0,
+    "archived": false,
+    "pushedAt": "2026-03-01T07:12:08Z",
+    "createdAt": "2026-02-03T06:53:50Z",
+    "license": null,
+    "licenseUrl": null,
+    "descriptionEn": null,
+    "language": "Python",
+    "owner": "abhinavgulisetty",
+    "ownerName": "Gulisetty Abhinav",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/abhinavgulisetty",
+    "ownerProfileSource": "https://github.com/abhinavgulisetty",
+    "homepage": null,
+    "observedAt": "2026-12-19T00:05:10.083Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:05:10.083Z",
+        "stars": 0
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/abhinavgulisetty/tamil-dialect-asr"
+  },
+  "MirelleB/InclusionVLM": {
+    "stars": 0,
+    "forks": 0,
+    "openIssues": 0,
+    "archived": false,
+    "pushedAt": "2026-10-14T12:42:55Z",
+    "createdAt": "2026-05-17T02:41:56Z",
+    "license": null,
+    "licenseUrl": null,
+    "descriptionEn": "AmericasNLP 2026 Shared task submission",
+    "language": "Jupyter Notebook",
+    "owner": "MirelleB",
+    "ownerName": "MirelleB",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/MirelleB",
+    "ownerProfileSource": "https://github.com/MirelleB",
+    "homepage": null,
+    "observedAt": "2026-12-19T00:05:11.038Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:05:11.038Z",
+        "stars": 0
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/MirelleB/InclusionVLM"
+  },
+  "kkcc-1/Alicization": {
+    "stars": 127,
+    "forks": 18,
+    "openIssues": 0,
+    "archived": false,
+    "pushedAt": "2026-12-17T11:44:47Z",
+    "createdAt": "2026-12-13T04:19:58Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/kkcc-1/Alicization/blob/main/LICENSE",
+    "descriptionEn": "Modular full-duplex spoken dialogue and proactive voice companion system",
+    "language": "Python",
+    "owner": "kkcc-1",
+    "ownerName": "kkcc",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/kkcc-1",
+    "ownerProfileSource": "https://github.com/kkcc-1",
+    "homepage": "https://huggingface.co/kkcc-x/Alice-Live",
+    "observedAt": "2026-12-19T00:07:12.617Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:07:12.617Z",
+        "stars": 127
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/kkcc-1/Alicization"
+  },
+  "Hailong-Zou/llama.cpp-omni-smartphone": {
+    "stars": 6,
+    "forks": 1,
+    "openIssues": 0,
+    "archived": false,
+    "pushedAt": "2026-12-16T00:19:39Z",
+    "createdAt": "2026-12-11T12:03:50Z",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/Hailong-Zou/llama.cpp-omni-smartphone/blob/main/LICENSE",
+    "descriptionEn": "llama.cpp-omni for Snapdragon SM8750",
+    "language": "C++",
+    "owner": "Hailong-Zou",
+    "ownerName": "Hailong Zou",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/Hailong-Zou",
+    "ownerProfileSource": "https://github.com/Hailong-Zou",
+    "homepage": null,
+    "observedAt": "2026-12-19T00:07:13.970Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:07:13.970Z",
+        "stars": 6
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/Hailong-Zou/llama.cpp-omni-smartphone"
+  },
+  "threegold116/Awesome-Omni-MLLMs": {
+    "stars": 105,
+    "forks": 6,
+    "openIssues": 2,
+    "archived": false,
+    "pushedAt": "2026-10-13T10:58:31Z",
+    "createdAt": "2024-09-18T04:13:45Z",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/threegold116/Awesome-Omni-MLLMs/blob/main/LICENSE",
+    "descriptionEn": "This is for ACL 2025 Findings Paper: From Specific-MLLMs to Omni-MLLMs: A Survey on MLLMs Aligned with Multi-modalitiesModels",
+    "language": null,
+    "owner": "threegold116",
+    "ownerName": "Shixin Jiang",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/threegold116",
+    "ownerProfileSource": "https://github.com/threegold116",
+    "homepage": null,
+    "observedAt": "2026-12-19T00:07:14.917Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:07:14.917Z",
+        "stars": 105
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/threegold116/Awesome-Omni-MLLMs"
+  },
+  "FreedomIntelligence/Soundwave": {
+    "stars": 226,
+    "forks": 20,
+    "openIssues": 3,
+    "archived": false,
+    "pushedAt": "2025-03-16T14:04:54Z",
+    "createdAt": "2025-02-18T06:09:31Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/FreedomIntelligence/Soundwave/blob/main/LICENSE",
+    "descriptionEn": "The official Soundwave repository",
+    "language": "Python",
+    "owner": "FreedomIntelligence",
+    "ownerName": "Freedom AI",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/FreedomIntelligence",
+    "ownerProfileSource": "https://github.com/FreedomIntelligence",
+    "homepage": null,
+    "observedAt": "2026-12-19T00:07:15.853Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:07:15.853Z",
+        "stars": 226
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/FreedomIntelligence/Soundwave"
+  },
+  "zwhe99/MAPS-mt": {
+    "stars": 148,
+    "forks": 7,
+    "openIssues": 0,
+    "archived": false,
+    "pushedAt": "2024-06-07T06:11:52Z",
+    "createdAt": "2023-05-05T10:05:59Z",
+    "license": null,
+    "licenseUrl": null,
+    "descriptionEn": "[TACL 2024] MAPS enables LLMs🤖 to mimic the human😁 translation process.",
+    "language": "Python",
+    "owner": "zwhe99",
+    "ownerName": "Zhiwei He",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/zwhe99",
+    "ownerProfileSource": "https://github.com/zwhe99",
+    "homepage": "https://arxiv.org/abs/2305.04118",
+    "observedAt": "2026-12-19T00:07:16.752Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:07:16.752Z",
+        "stars": 148
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/zwhe99/MAPS-mt"
+  },
+  "EurekaForNLP/SimulPL": {
+    "stars": 7,
+    "forks": 0,
+    "openIssues": 1,
+    "archived": false,
+    "pushedAt": "2025-06-30T06:51:04Z",
+    "createdAt": "2025-02-01T08:57:37Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/EurekaForNLP/SimulPL/blob/main/LICENSE",
+    "descriptionEn": "This is the data and code of the paper SimulPL: Aligning Human Preferences in Simultaneous Machine Translation.",
+    "language": null,
+    "owner": "EurekaForNLP",
+    "ownerName": "eureka_for_nlp",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/EurekaForNLP",
+    "ownerProfileSource": "https://github.com/EurekaForNLP",
+    "homepage": null,
+    "observedAt": "2026-12-19T00:07:17.686Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:07:17.686Z",
+        "stars": 7
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/EurekaForNLP/SimulPL"
+  },
+  "YutongWang1216/DocMTAgent": {
+    "stars": 64,
+    "forks": 9,
+    "openIssues": 2,
+    "archived": false,
+    "pushedAt": "2025-02-10T09:26:57Z",
+    "createdAt": "2024-10-09T10:57:44Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/YutongWang1216/DocMTAgent/blob/main/LICENSE",
+    "descriptionEn": "Code and data releases for the paper -- DelTA: An Online Document-Level Translation Agent Based on Multi-Level Memory",
+    "language": "Roff",
+    "owner": "YutongWang1216",
+    "ownerName": "YutongWang1216",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/YutongWang1216",
+    "ownerProfileSource": "https://github.com/YutongWang1216",
+    "homepage": null,
+    "observedAt": "2026-12-19T00:07:18.620Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:07:18.620Z",
+        "stars": 64
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/YutongWang1216/DocMTAgent"
+  },
+  "krystalan/DRT": {
+    "stars": 242,
+    "forks": 10,
+    "openIssues": 4,
+    "archived": false,
+    "pushedAt": "2025-09-01T13:53:58Z",
+    "createdAt": "2024-12-23T10:35:42Z",
+    "license": null,
+    "licenseUrl": null,
+    "descriptionEn": "Deep Reasoning Translation (DRT) Project",
+    "language": null,
+    "owner": "krystalan",
+    "ownerName": "Jiaan Wang",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/krystalan",
+    "ownerProfileSource": "https://github.com/krystalan",
+    "homepage": null,
+    "observedAt": "2026-12-19T00:07:19.555Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:07:19.555Z",
+        "stars": 242
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/krystalan/DRT"
+  },
+  "SpeechColab/Leaderboard": {
+    "stars": 558,
+    "forks": 74,
+    "openIssues": 14,
+    "archived": false,
+    "pushedAt": "2025-03-29T11:59:55Z",
+    "createdAt": "2021-02-07T11:02:11Z",
+    "license": null,
+    "licenseUrl": null,
+    "descriptionEn": "SpeechIO Leaderboard: a large, robust, comprehensive, benchmarking platform for Automatic Speech Recognition.",
+    "language": "Python",
+    "owner": "SpeechColab",
+    "ownerName": "SpeechColab",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/SpeechColab",
+    "ownerProfileSource": "https://github.com/SpeechColab",
+    "homepage": null,
+    "observedAt": "2026-12-19T00:07:20.484Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:07:20.484Z",
+        "stars": 558
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/SpeechColab/Leaderboard"
+  },
+  "zwhe99/FeedbackMT": {
+    "stars": 22,
+    "forks": 1,
+    "openIssues": 0,
+    "archived": false,
+    "pushedAt": "2024-06-28T04:57:07Z",
+    "createdAt": "2023-08-01T05:40:57Z",
+    "license": null,
+    "licenseUrl": null,
+    "descriptionEn": "Code of \"Improving Machine Translation with Human Feedback: An Exploration of Quality Estimation as a Reward Model\"",
+    "language": "Python",
+    "owner": "zwhe99",
+    "ownerName": "Zhiwei He",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/zwhe99",
+    "ownerProfileSource": null,
+    "homepage": "https://arxiv.org/abs/2401.12873",
+    "observedAt": "2026-12-19T00:07:21.421Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:07:21.421Z",
+        "stars": 22
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/zwhe99/FeedbackMT"
+  },
+  "hemingkx/SpecDec": {
+    "stars": 47,
+    "forks": 2,
+    "openIssues": 1,
+    "archived": false,
+    "pushedAt": "2023-12-09T14:23:00Z",
+    "createdAt": "2022-03-31T05:29:17Z",
+    "license": null,
+    "licenseUrl": null,
+    "descriptionEn": "Codes for our paper \"Speculative Decoding: Exploiting Speculative Execution for Accelerating Seq2seq Generation\" (EMNLP 2023 Findings)",
+    "language": "Python",
+    "owner": "hemingkx",
+    "ownerName": "Heming Xia",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/hemingkx",
+    "ownerProfileSource": "https://github.com/hemingkx",
+    "homepage": null,
+    "observedAt": "2026-12-19T00:07:22.602Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:07:22.602Z",
+        "stars": 47
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/hemingkx/SpecDec"
+  },
+  "funstory-ai/BabelDOC": {
+    "stars": 10001,
+    "forks": 840,
+    "openIssues": 90,
+    "archived": false,
+    "pushedAt": "2026-12-14T21:42:53Z",
+    "createdAt": "2024-11-13T13:57:29Z",
+    "license": "AGPL-3.0",
+    "licenseUrl": "https://github.com/funstory-ai/BabelDOC/blob/main/LICENSE",
+    "descriptionEn": "Yet Another Document Translator",
+    "language": "Rust",
+    "owner": "funstory-ai",
+    "ownerName": "funstory.ai",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/funstory-ai",
+    "ownerProfileSource": "https://github.com/funstory-ai",
+    "homepage": "https://funstory-ai.github.io/BabelDOC/",
+    "observedAt": "2026-12-19T00:23:14.319Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:23:14.319Z",
+        "stars": 10001
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/funstory-ai/BabelDOC"
+  },
+  "byaidu/pdfmathtranslate": {
+    "stars": 39129,
+    "forks": 3511,
+    "openIssues": 176,
+    "archived": false,
+    "pushedAt": "2026-12-19T00:01:46Z",
+    "createdAt": "2024-09-06T06:56:03Z",
+    "license": "AGPL-3.0",
+    "licenseUrl": "https://github.com/PDFMathTranslate/PDFMathTranslate/blob/main/LICENSE",
+    "descriptionEn": "[EMNLP 2025 Demo] PDF scientific paper translation with preserved formats - 基于 AI 完整保留排版的 PDF 文档全文双语翻译，支持 Google/DeepL/Ollama/OpenAI 等服务，提供 CLI/GUI/MCP/Docker/Zotero",
+    "language": "Python",
+    "owner": "PDFMathTranslate",
+    "ownerName": "PDF Math Translate",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/PDFMathTranslate",
+    "ownerProfileSource": "https://github.com/PDFMathTranslate",
+    "homepage": "https://pdf2zh.com",
+    "observedAt": "2026-12-19T00:23:15.625Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:23:15.625Z",
+        "stars": 39129
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/byaidu/pdfmathtranslate"
+  },
+  "longyuewangdcu/Document-MT-LLM": {
+    "stars": 101,
+    "forks": 3,
+    "openIssues": 3,
+    "archived": false,
+    "pushedAt": "2023-05-02T03:30:37Z",
+    "createdAt": "2023-04-03T10:53:25Z",
+    "license": null,
+    "licenseUrl": null,
+    "descriptionEn": null,
+    "language": null,
+    "owner": "longyuewangdcu",
+    "ownerName": "Longyue Wang",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/longyuewangdcu",
+    "ownerProfileSource": "https://github.com/longyuewangdcu",
+    "homepage": null,
+    "observedAt": "2026-12-19T00:23:16.521Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:23:16.521Z",
+        "stars": 101
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/longyuewangdcu/Document-MT-LLM"
+  },
+  "facebookresearch/fairseq": {
+    "stars": 32199,
+    "forks": 6656,
+    "openIssues": 1351,
+    "archived": true,
+    "pushedAt": "2025-09-30T11:16:06Z",
+    "createdAt": "2017-08-29T16:26:12Z",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/facebookresearch/fairseq/blob/main/LICENSE",
+    "descriptionEn": "Facebook AI Research Sequence-to-Sequence Toolkit written in Python.",
+    "language": "Python",
+    "owner": "facebookresearch",
+    "ownerName": "Meta Research",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/facebookresearch",
+    "ownerProfileSource": "https://github.com/facebookresearch",
+    "homepage": null,
+    "observedAt": "2026-12-19T00:23:17.470Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:23:17.470Z",
+        "stars": 32199
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/facebookresearch/fairseq"
+  },
+  "YoungSeng/PolySpeech-100": {
+    "stars": 9,
+    "forks": 0,
+    "openIssues": 0,
+    "archived": false,
+    "pushedAt": "2026-12-15T10:02:34Z",
+    "createdAt": "2026-05-23T09:13:51Z",
+    "license": null,
+    "licenseUrl": null,
+    "descriptionEn": "PolySpeech-100: A Large-Scale Benchmark for Speech Understanding Across 100+ Languages and Dialects (KDD 2026)",
+    "language": "JavaScript",
+    "owner": "YoungSeng",
+    "ownerName": "YoungSeng",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/YoungSeng",
+    "ownerProfileSource": "https://github.com/YoungSeng",
+    "homepage": null,
+    "observedAt": "2026-12-19T00:23:18.376Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:23:18.376Z",
+        "stars": 9
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/YoungSeng/PolySpeech-100"
+  },
+  "salute-developers/gigaam": {
+    "stars": 1118,
+    "forks": 127,
+    "openIssues": 32,
+    "archived": false,
+    "pushedAt": "2026-12-07T09:46:09Z",
+    "createdAt": "2024-04-01T18:56:50Z",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/salute-developers/GigaAM/blob/main/LICENSE",
+    "descriptionEn": "Foundational Model for Speech Recognition Tasks",
+    "language": "Python",
+    "owner": "salute-developers",
+    "ownerName": "Salute Developers",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/salute-developers",
+    "ownerProfileSource": "https://github.com/salute-developers",
+    "homepage": null,
+    "observedAt": "2026-12-19T00:23:19.322Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:23:19.322Z",
+        "stars": 1118
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/salute-developers/gigaam"
+  },
+  "UBC-NLP/uDistilWhisper": {
+    "stars": 2,
+    "forks": 0,
+    "openIssues": 1,
+    "archived": false,
+    "pushedAt": "2025-02-11T07:54:22Z",
+    "createdAt": "2025-01-28T17:16:37Z",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/UBC-NLP/uDistilWhisper/blob/main/LICENSE",
+    "descriptionEn": "uDistil-Whisper: Label-Free Data Filtering for Knowledge Distillation in Low-Data Regimes ( NAACL'2025 )",
+    "language": "Python",
+    "owner": "UBC-NLP",
+    "ownerName": "UBC Deep Learning & NLP Group",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/UBC-NLP",
+    "ownerProfileSource": "https://github.com/UBC-NLP",
+    "homepage": null,
+    "observedAt": "2026-12-19T00:23:20.225Z",
+    "observations": [
+      {
+        "at": "2026-12-19T00:23:20.225Z",
+        "stars": 2
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/UBC-NLP/uDistilWhisper"
+  },
+  "Lingxi-mental-health/Lyncia-o1": {
+    "stars": 0,
+    "forks": 0,
+    "openIssues": 0,
+    "archived": false,
+    "pushedAt": "2026-12-19T01:37:09Z",
+    "createdAt": "2026-12-08T19:54:35Z",
+    "license": null,
+    "licenseUrl": "https://github.com/Lingxi-mental-health/Lyncia-o1/blob/main/LICENSE",
+    "descriptionEn": null,
+    "language": "Python",
+    "owner": "Lingxi-mental-health",
+    "ownerName": "Lyncia",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/Lingxi-mental-health",
+    "ownerProfileSource": "https://github.com/Lingxi-mental-health",
+    "homepage": null,
+    "observedAt": "2026-12-19T02:45:49.189Z",
+    "observations": [
+      {
+        "at": "2026-12-19T02:45:49.189Z",
+        "stars": 0
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/Lingxi-mental-health/Lyncia-o1"
+  },
+  "PKU-VaLuE-Lab/OmniEcho": {
+    "stars": 26,
+    "forks": 0,
+    "openIssues": 2,
+    "archived": false,
+    "pushedAt": "2026-11-09T12:46:07Z",
+    "createdAt": "2026-09-23T03:36:56Z",
+    "license": null,
+    "licenseUrl": null,
+    "descriptionEn": "Official code for OmniEcho: Audio-Visual Spatial Understanding for Omni-Modal Embodied Agents.",
+    "language": "Python",
+    "owner": "PKU-VaLuE-Lab",
+    "ownerName": "PKU-VaLuE-Lab",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/PKU-VaLuE-Lab",
+    "ownerProfileSource": "https://github.com/PKU-VaLuE-Lab",
+    "homepage": null,
+    "observedAt": "2026-12-19T02:45:50.903Z",
+    "observations": [
+      {
+        "at": "2026-12-19T02:45:50.903Z",
+        "stars": 26
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/PKU-VaLuE-Lab/OmniEcho"
+  },
+  "facebookresearch/seamless_communication": {
+    "stars": 11924,
+    "forks": 1185,
+    "openIssues": 256,
+    "archived": false,
+    "pushedAt": "2026-12-07T22:33:21Z",
+    "createdAt": "2023-08-01T20:36:21Z",
+    "license": null,
+    "licenseUrl": "https://github.com/facebookresearch/seamless_communication/blob/main/LICENSE",
+    "descriptionEn": "Foundational Models for State-of-the-Art Speech and Text Translation",
+    "language": "Jupyter Notebook",
+    "owner": "facebookresearch",
+    "ownerName": "Meta Research",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/facebookresearch",
+    "ownerProfileSource": "https://github.com/facebookresearch",
+    "homepage": null,
+    "observedAt": "2026-12-19T02:45:51.801Z",
+    "observations": [
+      {
+        "at": "2026-12-19T02:45:51.801Z",
+        "stars": 11924
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/facebookresearch/seamless_communication"
+  },
+  "formiel/speech-translation": {
+    "stars": 42,
+    "forks": 4,
+    "openIssues": 1,
+    "archived": false,
+    "pushedAt": "2021-04-15T09:32:17Z",
+    "createdAt": "2020-05-18T13:58:37Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/formiel/speech-translation/blob/main/LICENSE",
+    "descriptionEn": "Multilingual speech translation",
+    "language": "Shell",
+    "owner": "formiel",
+    "ownerName": "formiel",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/formiel",
+    "ownerProfileSource": "https://github.com/formiel",
+    "homepage": null,
+    "observedAt": "2026-12-19T02:45:52.699Z",
+    "observations": [
+      {
+        "at": "2026-12-19T02:45:52.699Z",
+        "stars": 42
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/formiel/speech-translation"
+  },
+  "linanjie0820/LCMA-SRT": {
+    "stars": 4,
+    "forks": 0,
+    "openIssues": 0,
+    "archived": false,
+    "pushedAt": "2026-07-17T04:00:20Z",
+    "createdAt": "2026-07-09T08:49:37Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/linanjie0820/LCMA-SRT/blob/lcma-srt/LICENSE",
+    "descriptionEn": "LCMA-SRT: Language-Conditional Mixture-of-Experts Adapters for Joint Multilingual Speech Recognition and Translation (ACL 2026)",
+    "language": "Python",
+    "owner": "linanjie0820",
+    "ownerName": "NanJie Li",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/linanjie0820",
+    "ownerProfileSource": "https://github.com/linanjie0820",
+    "homepage": "https://aclanthology.org/2026.acl-long.1634/",
+    "observedAt": "2026-12-19T02:45:53.657Z",
+    "observations": [
+      {
+        "at": "2026-12-19T02:45:53.657Z",
+        "stars": 4
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/linanjie0820/LCMA-SRT"
+  },
+  "facebookresearch/omnilingual-asr": {
+    "stars": 2997,
+    "forks": 281,
+    "openIssues": 49,
+    "archived": false,
+    "pushedAt": "2025-12-30T20:48:26Z",
+    "createdAt": "2025-11-06T22:38:00Z",
+    "license": null,
+    "licenseUrl": "https://github.com/facebookresearch/omnilingual-asr/blob/main/LICENSE",
+    "descriptionEn": "Omnilingual ASR Open-Source Multilingual SpeechRecognition for 1600+ Languages",
+    "language": "Python",
+    "owner": "facebookresearch",
+    "ownerName": "Meta Research",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/facebookresearch",
+    "ownerProfileSource": null,
+    "homepage": null,
+    "observedAt": "2026-12-19T02:45:54.595Z",
+    "observations": [
+      {
+        "at": "2026-12-19T02:45:54.595Z",
+        "stars": 2997
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/facebookresearch/omnilingual-asr"
+  },
+  "facebookresearch/voxpopuli": {
+    "stars": 574,
+    "forks": 71,
+    "openIssues": 13,
+    "archived": true,
+    "pushedAt": "2023-04-02T02:52:59Z",
+    "createdAt": "2021-01-08T18:47:36Z",
+    "license": null,
+    "licenseUrl": "https://github.com/facebookresearch/voxpopuli/blob/main/LICENSE",
+    "descriptionEn": "A large-scale multilingual speech corpus for representation learning, semi-supervised learning and interpretation",
+    "language": "Python",
+    "owner": "facebookresearch",
+    "ownerName": "Meta Research",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/facebookresearch",
+    "ownerProfileSource": null,
+    "homepage": null,
+    "observedAt": "2026-12-19T02:45:55.066Z",
+    "observations": [
+      {
+        "at": "2026-12-19T02:45:55.066Z",
+        "stars": 574
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/facebookresearch/voxpopuli"
+  },
+  "pe-trik/OmniSTEval": {
+    "stars": 12,
+    "forks": 5,
+    "openIssues": 0,
+    "archived": false,
+    "pushedAt": "2026-06-02T11:36:56Z",
+    "createdAt": "2026-02-28T23:20:12Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/pe-trik/OmniSTEval/blob/main/LICENSE",
+    "descriptionEn": null,
+    "language": "Python",
+    "owner": "pe-trik",
+    "ownerName": "Peter Polák",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/pe-trik",
+    "ownerProfileSource": "https://github.com/pe-trik",
+    "homepage": null,
+    "observedAt": "2026-12-19T02:45:55.537Z",
+    "observations": [
+      {
+        "at": "2026-12-19T02:45:55.537Z",
+        "stars": 12
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/pe-trik/OmniSTEval"
+  },
+  "Ola-Omni/Ola": {
+    "stars": 396,
+    "forks": 16,
+    "openIssues": 30,
+    "archived": false,
+    "pushedAt": "2025-06-13T04:04:18Z",
+    "createdAt": "2025-02-03T18:24:57Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/Ola-Omni/Ola/blob/main/LICENSE",
+    "descriptionEn": "Ola: Pushing the Frontiers of Omni-Modal Language Model",
+    "language": "Python",
+    "owner": "Ola-Omni",
+    "ownerName": "Ola-Omni",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/Ola-Omni",
+    "ownerProfileSource": "https://github.com/Ola-Omni",
+    "homepage": "https://ola-omni.github.io",
+    "observedAt": "2026-12-19T02:45:56.469Z",
+    "observations": [
+      {
+        "at": "2026-12-19T02:45:56.469Z",
+        "stars": 396
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/Ola-Omni/Ola"
+  },
+  "DuplexLM/DuplexSurvey": {
+    "stars": 128,
+    "forks": 5,
+    "openIssues": 2,
+    "archived": false,
+    "pushedAt": "2026-10-20T03:06:59Z",
+    "createdAt": "2026-05-25T07:02:35Z",
+    "license": null,
+    "licenseUrl": null,
+    "descriptionEn": "[EMNLP 2026 Main] Speaking While Listening: a survey and empirical audit of full-duplex spoken dialogue systems — L0–L3 architectural hierarchy, T×I×R interaction ontology, and a five-state decision machine, with a curated list of models, datasets, and benchmarks.",
+    "language": null,
+    "owner": "MM-Speech",
+    "ownerName": "MM-Speech",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/MM-Speech",
+    "ownerProfileSource": "https://github.com/MM-Speech",
+    "homepage": "https://arxiv.org/abs/2606.19453",
+    "observedAt": "2026-12-19T02:45:58.067Z",
+    "observations": [
+      {
+        "at": "2026-12-19T02:45:58.067Z",
+        "stars": 128
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/DuplexLM/DuplexSurvey"
+  },
+  "kyutai-labs/moshi": {
+    "stars": 11716,
+    "forks": 1089,
+    "openIssues": 103,
+    "archived": false,
+    "pushedAt": "2026-09-09T14:37:00Z",
+    "createdAt": "2024-08-07T08:09:08Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/kyutai-labs/moshi/blob/main/LICENSE",
+    "descriptionEn": "Moshi is a speech-text foundation model and full-duplex spoken dialogue framework. It uses Mimi, a state-of-the-art streaming neural audio codec.",
+    "language": "Python",
+    "owner": "kyutai-labs",
+    "ownerName": "kyutai",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/kyutai-labs",
+    "ownerProfileSource": "https://github.com/kyutai-labs",
+    "homepage": null,
+    "observedAt": "2026-12-19T02:45:59.028Z",
+    "observations": [
+      {
+        "at": "2026-12-19T02:45:59.028Z",
+        "stars": 11716
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/kyutai-labs/moshi"
+  },
+  "bytedance/SALMONN": {
+    "stars": 1588,
+    "forks": 130,
+    "openIssues": 28,
+    "archived": false,
+    "pushedAt": "2026-12-13T13:23:44Z",
+    "createdAt": "2023-08-11T07:28:25Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/bytedance/SALMONN/blob/main/LICENSE",
+    "descriptionEn": "SALMONN family: A suite of advanced multi-modal LLMs",
+    "language": null,
+    "owner": "bytedance",
+    "ownerName": "Bytedance Inc.",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/bytedance",
+    "ownerProfileSource": "https://github.com/bytedance",
+    "homepage": "https://bytedance.github.io/SALMONN/",
+    "observedAt": "2026-12-19T02:45:59.912Z",
+    "observations": [
+      {
+        "at": "2026-12-19T02:45:59.912Z",
+        "stars": 1588
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/bytedance/SALMONN"
+  },
+  "hyzhang24/DuplexSLA": {
+    "stars": 155,
+    "forks": 0,
+    "openIssues": 3,
+    "archived": false,
+    "pushedAt": "2026-05-20T07:06:56Z",
+    "createdAt": "2026-05-11T04:07:21Z",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/hyzhang24/DuplexSLA/blob/main/LICENSE",
+    "descriptionEn": "DuplexSLA: A Full-Duplex Spoken Language Model with Synchronized Speech, Language, and Action",
+    "language": null,
+    "owner": "hyzhang24",
+    "ownerName": "Alex Young",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/hyzhang24",
+    "ownerProfileSource": "https://github.com/hyzhang24",
+    "homepage": null,
+    "observedAt": "2026-12-19T02:46:00.801Z",
+    "observations": [
+      {
+        "at": "2026-12-19T02:46:00.801Z",
+        "stars": 155
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/hyzhang24/DuplexSLA"
+  },
+  "Lingxi-mental-health/Omni-PsyBench": {
+    "stars": 0,
+    "forks": 0,
+    "openIssues": 0,
+    "archived": false,
+    "pushedAt": "2026-12-19T02:05:20Z",
+    "createdAt": "2026-12-15T06:12:53Z",
+    "license": null,
+    "licenseUrl": "https://github.com/Lingxi-mental-health/Omni-PsyBench/blob/main/LICENSE",
+    "descriptionEn": null,
+    "language": "Python",
+    "owner": "Lingxi-mental-health",
+    "ownerName": "Lyncia",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/Lingxi-mental-health",
+    "ownerProfileSource": "https://github.com/Lingxi-mental-health",
+    "homepage": null,
+    "observedAt": "2026-12-19T03:13:22.613Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:13:22.613Z",
+        "stars": 0
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/Lingxi-mental-health/Omni-PsyBench"
+  },
+  "herimor/voxtream": {
+    "stars": 318,
+    "forks": 41,
+    "openIssues": 6,
+    "archived": false,
+    "pushedAt": "2026-12-11T14:05:55Z",
+    "createdAt": "2025-09-18T09:39:16Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/herimor/voxtream/blob/main/LICENSE",
+    "descriptionEn": "VoXtream is a Multilingual Full-Stream Zero-shot TTS model with Extremely Low Latency and Speaking rate Control",
+    "language": "Python",
+    "owner": "herimor",
+    "ownerName": "Nikita Torgashov",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/herimor",
+    "ownerProfileSource": "https://github.com/herimor",
+    "homepage": null,
+    "observedAt": "2026-12-19T03:29:34.844Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:29:34.844Z",
+        "stars": 318
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/herimor/voxtream"
+  },
+  "AmphionTeam/AmphionLive": {
+    "stars": 390,
+    "forks": 30,
+    "openIssues": 3,
+    "archived": false,
+    "pushedAt": "2026-12-19T03:14:41Z",
+    "createdAt": "2026-11-12T12:28:13Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/AmphionTeam/AmphionLive/blob/main/LICENSE",
+    "descriptionEn": "AmphionLive: An open-source full-duplex voice interaction agent. Open models, data, and harness. Research preview for full-duplex voice features in SkyDive.",
+    "language": "Python",
+    "owner": "AmphionTeam",
+    "ownerName": "Amphion Team",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/AmphionTeam",
+    "ownerProfileSource": "https://github.com/AmphionTeam",
+    "homepage": "https://amphionlive.github.io",
+    "observedAt": "2026-12-19T03:29:35.839Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:29:35.839Z",
+        "stars": 390
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/AmphionTeam/AmphionLive"
+  },
+  "vllm-project/vllm-omni": {
+    "stars": 8378,
+    "forks": 2413,
+    "openIssues": 2342,
+    "archived": false,
+    "pushedAt": "2026-12-19T02:54:00Z",
+    "createdAt": "2025-09-11T00:34:43Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/vllm-project/vllm-omni/blob/main/LICENSE",
+    "descriptionEn": "A framework for efficient model inference with omni-modality models",
+    "language": "Python",
+    "owner": "vllm-project",
+    "ownerName": "vLLM",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/vllm-project",
+    "ownerProfileSource": "https://github.com/vllm-project",
+    "homepage": "https://docs.vllm.ai/projects/vllm-omni",
+    "observedAt": "2026-12-19T03:29:36.759Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:29:36.759Z",
+        "stars": 8378
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/vllm-project/vllm-omni"
+  },
+  "jitsi/jiwer": {
+    "stars": 955,
+    "forks": 118,
+    "openIssues": 28,
+    "archived": false,
+    "pushedAt": "2026-09-03T22:31:39Z",
+    "createdAt": "2018-06-19T00:38:38Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/jitsi/jiwer/blob/master/LICENSE",
+    "descriptionEn": "Evaluate your speech-to-text system with similarity measures such as word error rate (WER)",
+    "language": "Python",
+    "owner": "jitsi",
+    "ownerName": "Jitsi",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/jitsi",
+    "ownerProfileSource": "https://github.com/jitsi",
+    "homepage": null,
+    "observedAt": "2026-12-19T03:29:37.669Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:29:37.669Z",
+        "stars": 955
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/jitsi/jiwer"
+  },
+  "zwycl/qwen2-audio-code-switch-asr": {
+    "stars": 0,
+    "forks": 0,
+    "openIssues": 0,
+    "archived": false,
+    "pushedAt": "2026-06-29T19:41:42Z",
+    "createdAt": "2026-06-19T18:32:25Z",
+    "license": null,
+    "licenseUrl": null,
+    "descriptionEn": null,
+    "language": "Python",
+    "owner": "zwycl",
+    "ownerName": "Ziwei Ye",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/zwycl",
+    "ownerProfileSource": "https://github.com/zwycl",
+    "homepage": null,
+    "observedAt": "2026-12-19T03:29:38.624Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:29:38.624Z",
+        "stars": 0
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/zwycl/qwen2-audio-code-switch-asr"
+  },
+  "QwenLM/Qwen3-ASR": {
+    "stars": 4049,
+    "forks": 375,
+    "openIssues": 27,
+    "archived": false,
+    "pushedAt": "2026-06-26T08:20:17Z",
+    "createdAt": "2026-01-28T05:44:59Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/QwenLM/Qwen3-ASR/blob/main/LICENSE",
+    "descriptionEn": "Qwen3-ASR is an open-source series of ASR models developed by the Qwen team at Alibaba Cloud, supporting stable multilingual speech/music/song recognition, language detection and timestamp prediction.",
+    "language": "Python",
+    "owner": "QwenLM",
+    "ownerName": "Qwen",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/QwenLM",
+    "ownerProfileSource": "https://github.com/QwenLM",
+    "homepage": null,
+    "observedAt": "2026-12-19T03:29:39.567Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:29:39.567Z",
+        "stars": 4049
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/QwenLM/Qwen3-ASR"
+  },
+  "Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard": {
+    "stars": 73,
+    "forks": 12,
+    "openIssues": 17,
+    "archived": false,
+    "pushedAt": "2026-10-25T15:14:08Z",
+    "createdAt": "2024-12-10T15:37:27Z",
+    "license": null,
+    "licenseUrl": null,
+    "descriptionEn": null,
+    "language": "Python",
+    "owner": "Natural-Language-Processing-Elm",
+    "ownerName": "Natural Language Processing at Elm",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/Natural-Language-Processing-Elm",
+    "ownerProfileSource": "https://github.com/Natural-Language-Processing-Elm",
+    "homepage": null,
+    "observedAt": "2026-12-19T03:29:40.478Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:29:40.478Z",
+        "stars": 73
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/Natural-Language-Processing-Elm/open_universal_arabic_asr_leaderboard"
+  },
+  "QwenAudio/Fun-ASR": {
+    "stars": 1639,
+    "forks": 167,
+    "openIssues": 4,
+    "archived": false,
+    "pushedAt": "2026-12-16T11:54:45Z",
+    "createdAt": "2025-12-15T01:46:48Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/QwenAudio/Fun-ASR/blob/main/LICENSE",
+    "descriptionEn": "Fun-ASR speech recognition models, with native Hugging Face Transformers support for Fun-ASR-Nano and separate FunASR, vLLM and llama.cpp deployment paths.",
+    "language": "C",
+    "owner": "QwenAudio",
+    "ownerName": "QwenAudio",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/QwenAudio",
+    "ownerProfileSource": "https://github.com/QwenAudio",
+    "homepage": "https://huggingface.co/spaces/FunAudioLLM/Fun-ASR-Nano",
+    "observedAt": "2026-12-19T03:29:41.378Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:29:41.378Z",
+        "stars": 1639
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/QwenAudio/Fun-ASR"
+  },
+  "Tencent-Hunyuan/HY-MT": {
+    "stars": 854,
+    "forks": 73,
+    "openIssues": 26,
+    "archived": false,
+    "pushedAt": "2026-06-01T11:38:04Z",
+    "createdAt": "2025-12-26T08:28:42Z",
+    "license": null,
+    "licenseUrl": "https://github.com/Tencent-Hunyuan/Hy-MT/blob/main/LICENSE",
+    "descriptionEn": null,
+    "language": "Python",
+    "owner": "Tencent-Hunyuan",
+    "ownerName": "Tencent-Hunyuan",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/Tencent-Hunyuan",
+    "ownerProfileSource": "https://github.com/Tencent-Hunyuan",
+    "homepage": null,
+    "observedAt": "2026-12-19T03:29:42.283Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:29:42.283Z",
+        "stars": 854
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/Tencent-Hunyuan/HY-MT"
+  },
+  "bilibili/Index-Translate": {
+    "stars": 2299,
+    "forks": 81,
+    "openIssues": 16,
+    "archived": false,
+    "pushedAt": "2026-12-18T02:24:52Z",
+    "createdAt": "2026-09-15T13:03:42Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/bilibili/Index-Translate/blob/main/LICENSE",
+    "descriptionEn": "A Multilingual, Multimodal Translation Model Family",
+    "language": "Python",
+    "owner": "bilibili",
+    "ownerName": "bilibili",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/bilibili",
+    "ownerProfileSource": "https://github.com/bilibili",
+    "homepage": "https://index-translate.bilibili.com",
+    "observedAt": "2026-12-19T03:29:43.237Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:29:43.237Z",
+        "stars": 2299
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/bilibili/Index-Translate"
+  },
+  "snakers4/silero-vad": {
+    "stars": 10931,
+    "forks": 933,
+    "openIssues": 26,
+    "archived": false,
+    "pushedAt": "2026-11-26T15:44:16Z",
+    "createdAt": "2020-11-23T09:54:16Z",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/snakers4/silero-vad/blob/master/LICENSE",
+    "descriptionEn": "Silero VAD: pre-trained enterprise-grade Voice Activity Detector",
+    "language": "Python",
+    "owner": "snakers4",
+    "ownerName": "Alexander Veysov",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/snakers4",
+    "ownerProfileSource": "https://github.com/snakers4",
+    "homepage": null,
+    "observedAt": "2026-12-19T03:29:44.141Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:29:44.141Z",
+        "stars": 10931
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/snakers4/silero-vad"
+  },
+  "Tencent-Hunyuan/Hunyuan-MT": {
+    "stars": 727,
+    "forks": 70,
+    "openIssues": 47,
+    "archived": false,
+    "pushedAt": "2025-12-30T09:12:46Z",
+    "createdAt": "2025-08-28T09:54:40Z",
+    "license": null,
+    "licenseUrl": "https://github.com/Tencent-Hunyuan/Hunyuan-MT/blob/main/LICENSE",
+    "descriptionEn": null,
+    "language": "Python",
+    "owner": "Tencent-Hunyuan",
+    "ownerName": "Tencent-Hunyuan",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/Tencent-Hunyuan",
+    "ownerProfileSource": null,
+    "homepage": null,
+    "observedAt": "2026-12-19T03:29:45.087Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:29:45.087Z",
+        "stars": 727
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/Tencent-Hunyuan/Hunyuan-MT"
+  },
+  "ufal/SimulStreaming": {
+    "stars": 702,
+    "forks": 102,
+    "openIssues": 12,
+    "archived": false,
+    "pushedAt": "2026-11-29T18:18:21Z",
+    "createdAt": "2025-05-07T10:13:33Z",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/ufal/SimulStreaming/blob/main/LICENSE",
+    "descriptionEn": null,
+    "language": "Python",
+    "owner": "ufal",
+    "ownerName": "ÚFAL",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/ufal",
+    "ownerProfileSource": "https://github.com/ufal",
+    "homepage": null,
+    "observedAt": "2026-12-19T03:29:45.572Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:29:45.572Z",
+        "stars": 702
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/ufal/SimulStreaming"
+  },
+  "DanielLin94144/Full-Duplex-Bench": {
+    "stars": 383,
+    "forks": 41,
+    "openIssues": 16,
+    "archived": false,
+    "pushedAt": "2026-11-21T10:43:55Z",
+    "createdAt": "2025-02-17T21:06:52Z",
+    "license": null,
+    "licenseUrl": "https://github.com/DanielLin94144/Full-Duplex-Bench/blob/main/LICENSE",
+    "descriptionEn": "A Benchmark for Evaluating Turn-Taking and Overlap Handling in Full-Duplex Spoken Dialogue Models",
+    "language": "Python",
+    "owner": "DanielLin94144",
+    "ownerName": "Guan-Ting Lin",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/DanielLin94144",
+    "ownerProfileSource": "https://github.com/DanielLin94144",
+    "homepage": "https://arxiv.org/abs/2503.04721",
+    "observedAt": "2026-12-19T03:29:46.481Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:29:46.481Z",
+        "stars": 383
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/DanielLin94144/Full-Duplex-Bench"
+  },
+  "facebookresearch/SimulEval": {
+    "stars": 126,
+    "forks": 41,
+    "openIssues": 26,
+    "archived": true,
+    "pushedAt": "2024-09-13T14:11:46Z",
+    "createdAt": "2020-08-11T17:42:10Z",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://github.com/facebookresearch/SimulEval/blob/main/LICENSE",
+    "descriptionEn": "SimulEval: A General Evaluation Toolkit for Simultaneous Translation",
+    "language": "Python",
+    "owner": "facebookresearch",
+    "ownerName": "Meta Research",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/facebookresearch",
+    "ownerProfileSource": "https://github.com/facebookresearch",
+    "homepage": null,
+    "observedAt": "2026-12-19T03:29:47.447Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:29:47.447Z",
+        "stars": 126
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/facebookresearch/SimulEval"
+  },
+  "fgnt/mms_msg": {
+    "stars": 48,
+    "forks": 9,
+    "openIssues": 0,
+    "archived": false,
+    "pushedAt": "2025-02-06T08:59:59Z",
+    "createdAt": "2022-01-13T09:29:20Z",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/fgnt/mms_msg/blob/main/LICENSE",
+    "descriptionEn": "Multipurpose Multi Speaker Mixture Signal Generator",
+    "language": "Python",
+    "owner": "fgnt",
+    "ownerName": "Department of Communications Engineering University of Paderborn",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/fgnt",
+    "ownerProfileSource": "https://github.com/fgnt",
+    "homepage": null,
+    "observedAt": "2026-12-19T03:29:48.383Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:29:48.383Z",
+        "stars": 48
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/fgnt/mms_msg"
+  },
+  "hlt-mt/FBK-fairseq": {
+    "stars": 60,
+    "forks": 6,
+    "openIssues": 1,
+    "archived": false,
+    "pushedAt": "2026-03-19T14:04:34Z",
+    "createdAt": "2022-04-02T01:27:59Z",
+    "license": null,
+    "licenseUrl": "https://github.com/hlt-mt/FBK-fairseq/blob/master/LICENSE",
+    "descriptionEn": "Repository containing the open source code of works published at the FBK MT unit.",
+    "language": "Python",
+    "owner": "hlt-mt",
+    "ownerName": "HLT-MT",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/hlt-mt",
+    "ownerProfileSource": "https://github.com/hlt-mt",
+    "homepage": null,
+    "observedAt": "2026-12-19T03:29:49.295Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:29:49.295Z",
+        "stars": 60
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/hlt-mt/FBK-fairseq"
+  },
+  "pipecat-ai/smart-turn": {
+    "stars": 1723,
+    "forks": 115,
+    "openIssues": 24,
+    "archived": false,
+    "pushedAt": "2026-11-09T15:31:19Z",
+    "createdAt": "2025-03-05T18:51:40Z",
+    "license": "BSD-2-Clause",
+    "licenseUrl": "https://github.com/pipecat-ai/smart-turn/blob/main/LICENSE",
+    "descriptionEn": null,
+    "language": "Python",
+    "owner": "pipecat-ai",
+    "ownerName": "Pipecat",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/pipecat-ai",
+    "ownerProfileSource": "https://github.com/pipecat-ai",
+    "homepage": null,
+    "observedAt": "2026-12-19T03:29:50.210Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:29:50.210Z",
+        "stars": 1723
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/pipecat-ai/smart-turn"
+  },
+  "OpenBMB/MiniCPM-o-Demo": {
+    "stars": 452,
+    "forks": 88,
+    "openIssues": 31,
+    "archived": false,
+    "pushedAt": "2026-09-15T07:16:26Z",
+    "createdAt": "2026-02-15T03:18:07Z",
+    "license": null,
+    "licenseUrl": null,
+    "descriptionEn": "Official PyTorch+CUDA Full-functional Web Demo for MiniCPM-o 4.5",
+    "language": "Python",
+    "owner": "OpenBMB",
+    "ownerName": "OpenBMB",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/OpenBMB",
+    "ownerProfileSource": "https://github.com/OpenBMB",
+    "homepage": "https://minicpmo45.modelbest.cn/",
+    "observedAt": "2026-12-19T03:31:23.022Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:31:23.022Z",
+        "stars": 452
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/OpenBMB/MiniCPM-o-Demo"
+  },
+  "OpenBMB/MiniCPM-V": {
+    "stars": 27274,
+    "forks": 2144,
+    "openIssues": 72,
+    "archived": false,
+    "pushedAt": "2026-11-27T14:49:39Z",
+    "createdAt": "2024-01-29T05:30:33Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/OpenBMB/MiniCPM-V/blob/main/LICENSE",
+    "descriptionEn": "See, hear, and interact on your local devices.",
+    "language": "Python",
+    "owner": "OpenBMB",
+    "ownerName": "OpenBMB",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/OpenBMB",
+    "ownerProfileSource": null,
+    "homepage": null,
+    "observedAt": "2026-12-19T03:31:23.920Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:31:23.920Z",
+        "stars": 27274
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/OpenBMB/MiniCPM-V"
+  },
+  "HITsz-TMG/Lychee-FD": {
+    "stars": 183,
+    "forks": 13,
+    "openIssues": 2,
+    "archived": false,
+    "pushedAt": "2026-11-21T07:07:21Z",
+    "createdAt": "2026-04-16T10:42:21Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/HITsz-TMG/Lychee-FD/blob/main/LICENSE",
+    "descriptionEn": "Native End-to-End Full-Duplex Spoken Language Model",
+    "language": "Python",
+    "owner": "HITsz-TMG",
+    "ownerName": "Lychee Team",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/HITsz-TMG",
+    "ownerProfileSource": "https://github.com/HITsz-TMG",
+    "homepage": null,
+    "observedAt": "2026-12-19T03:31:24.386Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:31:24.386Z",
+        "stars": 183
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/HITsz-TMG/Lychee-FD"
+  },
+  "penguinfish1688/D2-dialogue-to-duplex": {
+    "stars": 28,
+    "forks": 1,
+    "openIssues": 1,
+    "archived": false,
+    "pushedAt": "2026-10-16T21:24:42Z",
+    "createdAt": "2026-10-03T22:30:56Z",
+    "license": null,
+    "licenseUrl": null,
+    "descriptionEn": "An awesome half-duplex to full duplex spoken language model conversion framework.",
+    "language": "Python",
+    "owner": "penguinfish1688",
+    "ownerName": "Cheng Kuang Chang",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/penguinfish1688",
+    "ownerProfileSource": "https://github.com/penguinfish1688",
+    "homepage": null,
+    "observedAt": "2026-12-19T03:31:25.280Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:31:25.280Z",
+        "stars": 28
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/penguinfish1688/D2-dialogue-to-duplex"
+  },
+  "MatthieuFP/CoMMuTE": {
+    "stars": 5,
+    "forks": 1,
+    "openIssues": 1,
+    "archived": false,
+    "pushedAt": "2024-07-19T09:48:26Z",
+    "createdAt": "2022-12-19T16:32:38Z",
+    "license": "CC-BY-SA-4.0",
+    "licenseUrl": "https://github.com/MatthieuFP/CoMMuTE/blob/main/LICENSE",
+    "descriptionEn": null,
+    "language": "Ruby",
+    "owner": "MatthieuFP",
+    "ownerName": "MatthieuFP",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/MatthieuFP",
+    "ownerProfileSource": "https://github.com/MatthieuFP",
+    "homepage": null,
+    "observedAt": "2026-12-19T03:31:26.226Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:31:26.226Z",
+        "stars": 5
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/MatthieuFP/CoMMuTE"
+  },
+  "NVIDIA/personaplex": {
+    "stars": 12473,
+    "forks": 1680,
+    "openIssues": 74,
+    "archived": false,
+    "pushedAt": "2026-11-30T02:03:01Z",
+    "createdAt": "2026-01-05T19:10:35Z",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/NVIDIA/personaplex/blob/main/LICENSE",
+    "descriptionEn": "PersonaPlex code.",
+    "language": "Python",
+    "owner": "NVIDIA",
+    "ownerName": "NVIDIA Corporation",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/NVIDIA",
+    "ownerProfileSource": "https://github.com/NVIDIA",
+    "homepage": null,
+    "observedAt": "2026-12-19T03:31:27.171Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:31:27.171Z",
+        "stars": 12473
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/NVIDIA/personaplex"
+  },
+  "inclusionAI/Realtime-Venus": {
+    "stars": 330,
+    "forks": 24,
+    "openIssues": 10,
+    "archived": false,
+    "pushedAt": "2026-11-17T03:59:58Z",
+    "createdAt": "2026-09-16T07:57:55Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/inclusionAI/Realtime-Venus/blob/main/LICENSE",
+    "descriptionEn": null,
+    "language": "Python",
+    "owner": "inclusionAI",
+    "ownerName": "inclusionAI",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/inclusionAI",
+    "ownerProfileSource": "https://github.com/inclusionAI",
+    "homepage": null,
+    "observedAt": "2026-12-19T03:31:28.082Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:31:28.082Z",
+        "stars": 330
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/inclusionAI/Realtime-Venus"
+  },
+  "ictnlp/StreamSpeech": {
+    "stars": 1294,
+    "forks": 105,
+    "openIssues": 14,
+    "archived": false,
+    "pushedAt": "2025-06-29T02:06:27Z",
+    "createdAt": "2024-06-04T08:25:10Z",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/ictnlp/StreamSpeech/blob/main/LICENSE",
+    "descriptionEn": "StreamSpeech is an “All in One” seamless model for offline and simultaneous speech recognition, speech translation and speech synthesis.",
+    "language": "Python",
+    "owner": "ictnlp",
+    "ownerName": "ICTNLP",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/ictnlp",
+    "ownerProfileSource": "https://github.com/ictnlp",
+    "homepage": "https://ictnlp.github.io/StreamSpeech-site/",
+    "observedAt": "2026-12-19T03:31:28.964Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:31:28.964Z",
+        "stars": 1294
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/ictnlp/StreamSpeech"
+  },
+  "facebookresearch/covost": {
+    "stars": 401,
+    "forks": 46,
+    "openIssues": 2,
+    "archived": true,
+    "pushedAt": "2021-09-14T21:59:06Z",
+    "createdAt": "2020-01-29T00:59:45Z",
+    "license": null,
+    "licenseUrl": "https://github.com/facebookresearch/covost/blob/main/LICENSE",
+    "descriptionEn": "CoVoST: A Large-Scale Multilingual Speech-To-Text Translation Corpus (CC0 Licensed)",
+    "language": "Python",
+    "owner": "facebookresearch",
+    "ownerName": "Meta Research",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/facebookresearch",
+    "ownerProfileSource": "https://github.com/facebookresearch",
+    "homepage": null,
+    "observedAt": "2026-12-19T03:31:29.888Z",
+    "observations": [
+      {
+        "at": "2026-12-19T03:31:29.888Z",
+        "stars": 401
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/facebookresearch/covost"
+  },
+  "cisnlp/GlotLID": {
+    "stars": 229,
+    "forks": 13,
+    "openIssues": 1,
+    "archived": false,
+    "pushedAt": "2026-12-17T20:49:37Z",
+    "createdAt": "2023-09-26T18:49:47Z",
+    "license": null,
+    "licenseUrl": "https://github.com/cisnlp/GlotLID/blob/main/LICENSE",
+    "descriptionEn": "[EMNLP 2023] 💬 Language Identification with Support for More Than 2000 Labels ",
+    "language": "Python",
+    "owner": "cisnlp",
+    "ownerName": "Deep NLP @ CIS - LMU",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/cisnlp",
+    "ownerProfileSource": "https://github.com/cisnlp",
+    "homepage": "https://arxiv.org/abs/2310.16248",
+    "observedAt": "2026-12-19T04:46:50.709Z",
+    "observations": [
+      {
+        "at": "2026-12-19T04:46:50.709Z",
+        "stars": 229
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/cisnlp/GlotLID"
+  },
+  "zkyuan-scir/CanMT-a-Culture-Aware-Novel-Driven-Parallel-Dataset-for-Machine-Translation": {
+    "stars": 3,
+    "forks": 0,
+    "openIssues": 1,
+    "archived": false,
+    "pushedAt": "2026-07-30T15:10:35Z",
+    "createdAt": "2026-04-08T14:10:29Z",
+    "license": null,
+    "licenseUrl": null,
+    "descriptionEn": "Code and dataset will come soon",
+    "language": "Python",
+    "owner": "zkyuan-scir",
+    "ownerName": "Zekun Yuan",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/zkyuan-scir",
+    "ownerProfileSource": "https://github.com/zkyuan-scir",
+    "homepage": null,
+    "observedAt": "2026-12-19T04:46:51.668Z",
+    "observations": [
+      {
+        "at": "2026-12-19T04:46:51.668Z",
+        "stars": 3
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/zkyuan-scir/CanMT-a-Culture-Aware-Novel-Driven-Parallel-Dataset-for-Machine-Translation"
+  },
+  "DeepL/api-docs": {
+    "stars": 9,
+    "forks": 13,
+    "openIssues": 25,
+    "archived": false,
+    "pushedAt": "2026-12-18T12:52:32Z",
+    "createdAt": "2025-05-05T15:51:08Z",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/DeepL/api-docs/blob/main/LICENSE",
+    "descriptionEn": "Source code of the DeepL API documentation",
+    "language": "Python",
+    "owner": "DeepL",
+    "ownerName": "DeepL",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/DeepL",
+    "ownerProfileSource": "https://github.com/DeepL",
+    "homepage": "https://developers.deepl.com/docs",
+    "observedAt": "2026-12-19T04:46:52.620Z",
+    "observations": [
+      {
+        "at": "2026-12-19T04:46:52.620Z",
+        "stars": 9
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/DeepL/api-docs"
+  },
+  "GML-FMGroup/open-creative-agent": {
+    "stars": 272,
+    "forks": 19,
+    "openIssues": 0,
+    "archived": false,
+    "pushedAt": "2026-09-19T11:12:56Z",
+    "createdAt": "2026-07-12T07:43:58Z",
+    "license": null,
+    "licenseUrl": "https://github.com/pipixia-labs/open-creative-agent/blob/main/LICENSE",
+    "descriptionEn": null,
+    "language": "Python",
+    "owner": "pipixia-labs",
+    "ownerName": "Pipixia Labs",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/pipixia-labs",
+    "ownerProfileSource": "https://github.com/pipixia-labs",
+    "homepage": null,
+    "observedAt": "2026-12-19T04:46:53.972Z",
+    "observations": [
+      {
+        "at": "2026-12-19T04:46:53.972Z",
+        "stars": 272
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/GML-FMGroup/open-creative-agent"
+  },
+  "QwenLM/Qwen-Image-Layered": {
+    "stars": 2246,
+    "forks": 181,
+    "openIssues": 23,
+    "archived": false,
+    "pushedAt": "2026-12-14T07:22:35Z",
+    "createdAt": "2025-12-18T08:54:50Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/QwenLM/Qwen-Image-Layered/blob/main/LICENSE",
+    "descriptionEn": "Qwen-Image-Layered: Layered Decomposition for Inherent Editablity",
+    "language": "Python",
+    "owner": "QwenLM",
+    "ownerName": "Qwen",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/QwenLM",
+    "ownerProfileSource": "https://github.com/QwenLM",
+    "homepage": null,
+    "observedAt": "2026-12-19T04:46:54.875Z",
+    "observations": [
+      {
+        "at": "2026-12-19T04:46:54.875Z",
+        "stars": 2246
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/QwenLM/Qwen-Image-Layered"
+  },
+  "chatdoc-com/OCRFlux": {
+    "stars": 2535,
+    "forks": 153,
+    "openIssues": 68,
+    "archived": false,
+    "pushedAt": "2026-04-14T08:28:45Z",
+    "createdAt": "2025-06-04T03:36:43Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/chatdoc-com/OCRFlux/blob/main/LICENSE",
+    "descriptionEn": "OCRFlux is a lightweight yet powerful multimodal toolkit that significantly advances PDF-to-Markdown conversion, excelling in complex layout handling, complicated table parsing and cross-page content merging.",
+    "language": "Python",
+    "owner": "chatdoc-com",
+    "ownerName": "ChatDOC.com",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/chatdoc-com",
+    "ownerProfileSource": "https://github.com/chatdoc-com",
+    "homepage": null,
+    "observedAt": "2026-12-19T04:46:55.794Z",
+    "observations": [
+      {
+        "at": "2026-12-19T04:46:55.794Z",
+        "stars": 2535
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/chatdoc-com/OCRFlux"
+  },
+  "VirtualLUOUCAS/MMTIT_Bench": {
+    "stars": 3,
+    "forks": 0,
+    "openIssues": 0,
+    "archived": false,
+    "pushedAt": "2026-04-13T09:27:50Z",
+    "createdAt": "2026-04-13T08:59:38Z",
+    "license": null,
+    "licenseUrl": null,
+    "descriptionEn": "A Multilingual and Multi-Scenario Benchmark for Text-Image Machine Translation",
+    "language": "Python",
+    "owner": "VirtualLUOUCAS",
+    "ownerName": "Gengluo Li",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/VirtualLUOUCAS",
+    "ownerProfileSource": "https://github.com/VirtualLUOUCAS",
+    "homepage": null,
+    "observedAt": "2026-12-19T04:46:56.709Z",
+    "observations": [
+      {
+        "at": "2026-12-19T04:46:56.709Z",
+        "stars": 3
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/VirtualLUOUCAS/MMTIT_Bench"
+  },
+  "DeepL/deepl-api-prompts": {
+    "stars": 9,
+    "forks": 3,
+    "openIssues": 0,
+    "archived": false,
+    "pushedAt": "2026-03-06T15:48:16Z",
+    "createdAt": "2026-03-04T21:55:34Z",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/DeepL/deepl-api-prompts/blob/main/LICENSE",
+    "descriptionEn": "A curated collection of prompts, runnable code examples, and schemas for working with the DeepL API using AI assistants, automation tools, and your own applications.",
+    "language": "JavaScript",
+    "owner": "DeepL",
+    "ownerName": "DeepL",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/DeepL",
+    "ownerProfileSource": null,
+    "homepage": "https://developers.deepl.com",
+    "observedAt": "2026-12-19T04:46:57.643Z",
+    "observations": [
+      {
+        "at": "2026-12-19T04:46:57.643Z",
+        "stars": 9
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/DeepL/deepl-api-prompts"
+  },
+  "ouroboros-phy/SA-Edit": {
+    "stars": 2,
+    "forks": 0,
+    "openIssues": 1,
+    "archived": false,
+    "pushedAt": "2026-04-20T08:10:18Z",
+    "createdAt": "2026-04-20T08:10:18Z",
+    "license": null,
+    "licenseUrl": null,
+    "descriptionEn": "The official implementation of \"SA-Edit: Accelerating Editing Models via Test-Time Spatial Acceleration\" (ICMR 2026).",
+    "language": null,
+    "owner": "ouroboros-phy",
+    "ownerName": "Yihao Song",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/ouroboros-phy",
+    "ownerProfileSource": "https://github.com/ouroboros-phy",
+    "homepage": null,
+    "observedAt": "2026-12-19T04:46:58.157Z",
+    "observations": [
+      {
+        "at": "2026-12-19T04:46:58.157Z",
+        "stars": 2
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/ouroboros-phy/SA-Edit"
+  },
+  "m-bain/whisperX": {
+    "stars": 26933,
+    "forks": 2792,
+    "openIssues": 246,
+    "archived": false,
+    "pushedAt": "2026-11-21T12:32:21Z",
+    "createdAt": "2022-12-09T02:34:23Z",
+    "license": "BSD-2-Clause",
+    "licenseUrl": "https://github.com/m-bain/whisperX/blob/main/LICENSE",
+    "descriptionEn": "WhisperX:  Automatic Speech Recognition with Word-level Timestamps (& Diarization)",
+    "language": "Python",
+    "owner": "m-bain",
+    "ownerName": "Max Bain",
+    "ownerType": "User",
+    "ownerUrl": "https://github.com/m-bain",
+    "ownerProfileSource": "https://github.com/m-bain",
+    "homepage": null,
+    "observedAt": "2026-12-19T04:46:59.082Z",
+    "observations": [
+      {
+        "at": "2026-12-19T04:46:59.082Z",
+        "stars": 26933
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/m-bain/whisperX"
+  },
+  "timekettle/Babelfish-SimulST": {
+    "stars": 22,
+    "forks": 7,
+    "openIssues": 0,
+    "archived": false,
+    "pushedAt": "2026-12-14T03:33:05Z",
+    "createdAt": "2026-11-23T06:11:18Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/timekettle/Babelfish-SimulST/blob/main/LICENSE",
+    "descriptionEn": "An E2E model for SimulMT",
+    "language": "Python",
+    "owner": "timekettle",
+    "ownerName": "Timekettle",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/timekettle",
+    "ownerProfileSource": "https://github.com/timekettle",
+    "homepage": null,
+    "observedAt": "2026-12-19T04:47:00.037Z",
+    "observations": [
+      {
+        "at": "2026-12-19T04:47:00.037Z",
+        "stars": 22
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/timekettle/Babelfish-SimulST"
+  },
+  "hlt-mt/simulstream": {
+    "stars": 35,
+    "forks": 12,
+    "openIssues": 3,
+    "archived": false,
+    "pushedAt": "2026-09-30T09:14:01Z",
+    "createdAt": "2025-12-10T14:18:32Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/hlt-mt/simulstream/blob/main/LICENSE",
+    "descriptionEn": "simulstream is a Python library for simultaneous/streaming speech recognition and translation. It enables both the simulation with existing files to score systems, like in the SimulEval project, and the possibility to run demos on a browser.",
+    "language": "Python",
+    "owner": "hlt-mt",
+    "ownerName": "HLT-MT",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/hlt-mt",
+    "ownerProfileSource": "https://github.com/hlt-mt",
+    "homepage": "https://simulstream.readthedocs.io/en/latest/",
+    "observedAt": "2026-12-19T04:47:01.022Z",
+    "observations": [
+      {
+        "at": "2026-12-19T04:47:01.022Z",
+        "stars": 35
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/hlt-mt/simulstream"
+  },
+  "SYSTRAN/faster-whisper": {
+    "stars": 27606,
+    "forks": 2417,
+    "openIssues": 47,
+    "archived": false,
+    "pushedAt": "2026-12-17T17:09:13Z",
+    "createdAt": "2023-02-11T09:17:27Z",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/SYSTRAN/faster-whisper/blob/master/LICENSE",
+    "descriptionEn": "Faster Whisper transcription with CTranslate2",
+    "language": "Python",
+    "owner": "SYSTRAN",
+    "ownerName": "SYSTRAN",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/SYSTRAN",
+    "ownerProfileSource": "https://github.com/SYSTRAN",
+    "homepage": null,
+    "observedAt": "2026-12-19T04:47:01.915Z",
+    "observations": [
+      {
+        "at": "2026-12-19T04:47:01.915Z",
+        "stars": 27606
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/SYSTRAN/faster-whisper"
+  },
+  "NVIDIA/NeMo-text-processing": {
+    "stars": 525,
+    "forks": 208,
+    "openIssues": 27,
+    "archived": false,
+    "pushedAt": "2026-12-18T04:50:44Z",
+    "createdAt": "2022-11-04T20:38:24Z",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/NVIDIA/NeMo-text-processing/blob/main/LICENSE",
+    "descriptionEn": "NeMo text processing for ASR and TTS",
+    "language": "Python",
+    "owner": "NVIDIA",
+    "ownerName": "NVIDIA Corporation",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/NVIDIA",
+    "ownerProfileSource": "https://github.com/NVIDIA",
+    "homepage": "https://docs.nvidia.com/deeplearning/nemo/user-guide/docs/en/stable/nlp/text_normalization/wfst/wfst_text_normalization.html",
+    "observedAt": "2026-12-19T04:47:02.816Z",
+    "observations": [
+      {
+        "at": "2026-12-19T04:47:02.816Z",
+        "stars": 525
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/NVIDIA/NeMo-text-processing"
+  },
+  "facebookresearch/stopes": {
+    "stars": 316,
+    "forks": 47,
+    "openIssues": 90,
+    "archived": false,
+    "pushedAt": "2026-08-16T05:06:26Z",
+    "createdAt": "2022-06-02T12:46:22Z",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/facebookresearch/stopes/blob/main/LICENSE",
+    "descriptionEn": " A library for preparing data for machine translation research (monolingual preprocessing, bitext mining, etc.) built by the FAIR NLLB team.",
+    "language": "Python",
+    "owner": "facebookresearch",
+    "ownerName": "Meta Research",
+    "ownerType": "Organization",
+    "ownerUrl": "https://github.com/facebookresearch",
+    "ownerProfileSource": "https://github.com/facebookresearch",
+    "homepage": "https://facebookresearch.github.io/stopes/",
+    "observedAt": "2026-12-19T04:47:03.738Z",
+    "observations": [
+      {
+        "at": "2026-12-19T04:47:03.738Z",
+        "stars": 316
+      }
+    ],
+    "stars7d": null,
+    "sourceUrl": "https://api.github.com/repos/facebookresearch/stopes"
+  }
+}

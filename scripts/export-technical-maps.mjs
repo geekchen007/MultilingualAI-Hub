@@ -1,0 +1,239 @@
+import { mkdir, writeFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { technicalMaps } from '../technical-maps.mjs';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const outputDirectory = path.join(root, 'docs', 'technical-maps');
+const colors = {
+  title: '#1e40af',
+  accent: '#3b82f6',
+  body: '#374151',
+  line: '#94a3b8',
+  panels: ['#dbe4ff', '#e5dbff', '#d3f9d8', '#ffd8a8'],
+  nodes: ['#a5d8ff', '#d3f9d8', '#e5dbff', '#fff3bf'],
+  note: '#fff3bf'
+};
+
+let seed = 7101;
+const nextSeed = () => {
+  seed = (seed * 48271) % 2147483647;
+  return seed;
+};
+
+function visualLength(value) {
+  return [...value].reduce((total, char) => total + (/[\u0000-\u00ff]/u.test(char) ? 0.56 : 1), 0);
+}
+
+function wrapText(value, maximumUnits) {
+  const lines = [];
+  let line = '';
+  let units = 0;
+  for (const char of value) {
+    const next = /[\u0000-\u00ff]/u.test(char) ? 0.56 : 1;
+    if (unitBreak(char) && units + next > maximumUnits && line) {
+      lines.push(line.trimEnd());
+      line = '';
+      units = 0;
+    }
+    line += char;
+    units += next;
+  }
+  if (line) lines.push(line.trimEnd());
+  return lines.join('\n');
+}
+
+function unitBreak(char) {
+  return !/\s/u.test(char);
+}
+
+function common(id, type, x, y, width, height, options = {}) {
+  return {
+    id,
+    type,
+    x,
+    y,
+    width,
+    height,
+    angle: 0,
+    strokeColor: options.strokeColor || colors.body,
+    backgroundColor: options.backgroundColor || 'transparent',
+    fillStyle: 'solid',
+    strokeWidth: options.strokeWidth || 2,
+    strokeStyle: 'solid',
+    roughness: 1,
+    opacity: options.opacity ?? 100,
+    groupIds: [],
+    roundness: type === 'rectangle' ? { type: 3 } : null,
+    seed: nextSeed(),
+    version: 1,
+    isDeleted: false,
+    boundElements: null,
+    updated: 1,
+    link: null,
+    locked: false
+  };
+}
+
+function rectangle(id, x, y, width, height, options = {}) {
+  return common(id, 'rectangle', x, y, width, height, options);
+}
+
+function text(id, x, y, width, height, value, fontSize, options = {}) {
+  return {
+    ...common(id, 'text', x, y, width, height, options),
+    text: value,
+    fontSize,
+    fontFamily: 5,
+    textAlign: options.textAlign || 'left',
+    verticalAlign: options.verticalAlign || 'middle',
+    containerId: null,
+    originalText: value,
+    autoResize: true,
+    lineHeight: 1.25
+  };
+}
+
+function arrow(id, x, y, dx, dy = 0) {
+  return {
+    ...common(id, 'arrow', x, y, Math.abs(dx), Math.abs(dy), { strokeColor: colors.accent, strokeWidth: 2 }),
+    points: [[0, 0], [dx, dy]],
+    startArrowhead: null,
+    endArrowhead: 'arrow'
+  };
+}
+
+function centeredText(id, x, y, width, height, value, fontSize, options = {}) {
+  const lines = String(value).split('\n').length;
+  const textWidth = Math.max(80, visualLength(value) * fontSize);
+  const textHeight = lines * fontSize * 1.25;
+  return text(
+    id,
+    x + (width - textWidth) / 2,
+    y + (height - textHeight) / 2,
+    textWidth,
+    textHeight,
+    value,
+    fontSize,
+    { ...options, textAlign: 'center', verticalAlign: 'middle' }
+  );
+}
+
+function buildElements(id, map) {
+  const elements = [];
+  const summary = wrapText(map.summary[0], 76);
+  const summaryHeight = summary.split('\n').length * 18 * 1.25;
+  elements.push(text(`${id}-title`, 50, 35, 780, 38, map.title[0], 28, { strokeColor: colors.title }));
+  elements.push(text(`${id}-summary`, 50, 82, 1100, summaryHeight, summary, 18, { strokeColor: colors.body }));
+  elements.push(arrow(`${id}-rule`, 50, 143, 1100, 0));
+
+  const panelWidth = 250;
+  const panelGap = 40;
+  const panelX = index => 50 + index * (panelWidth + panelGap);
+  map.stages.forEach((stage, stageIndex) => {
+    const x = panelX(stageIndex);
+    const panelId = `${id}-stage-${stageIndex + 1}`;
+    elements.push(rectangle(`${panelId}-panel`, x, 163, panelWidth, 418, {
+      backgroundColor: colors.panels[stageIndex],
+      strokeColor: colors.line,
+      opacity: 42
+    }));
+    elements.push(text(`${panelId}-index`, x + 17, 181, 50, 24, `0${stageIndex + 1}`, 16, {
+      strokeColor: colors.accent
+    }));
+    elements.push(text(`${panelId}-label`, x + 17, 207, 210, 30, stage.label[0], 20, {
+      strokeColor: colors.title
+    }));
+    elements.push(text(`${panelId}-english`, x + 17, 239, 210, 22, stage.label[1], 15, {
+      strokeColor: colors.accent
+    }));
+    stage.nodes.forEach((node, nodeIndex) => {
+      const y = 276 + nodeIndex * 72;
+      const nodeId = `${panelId}-node-${nodeIndex + 1}`;
+      elements.push(rectangle(nodeId, x + 17, y, 216, 56, {
+        backgroundColor: colors.nodes[(stageIndex + nodeIndex) % colors.nodes.length],
+        strokeColor: colors.accent,
+        strokeWidth: 1.5
+      }));
+      elements.push(centeredText(`${nodeId}-text`, x + 17, y, 216, 56, node[0], 16, {
+        strokeColor: colors.body
+      }));
+    });
+    if (stageIndex < map.stages.length - 1) {
+      elements.push(arrow(`${panelId}-arrow`, x + panelWidth - 4, 193, panelGap - 4));
+    }
+  });
+
+  elements.push(text(`${id}-notes-title`, 50, 604, 380, 28, '选型与验证关注', 20, {
+    strokeColor: colors.title
+  }));
+  map.checks.forEach((check, index) => {
+    const x = 50 + index * 370;
+    const noteId = `${id}-note-${index + 1}`;
+    elements.push(rectangle(noteId, x, 642, 346, 128, {
+      backgroundColor: colors.note,
+      strokeColor: '#d6a84b',
+      strokeWidth: 1.5
+    }));
+    const noteText = wrapText(`0${index + 1}  ${check[0]}`, 24);
+    elements.push(text(`${noteId}-text`, x + 13, 654, 320, 102, noteText, 14, {
+      strokeColor: colors.body
+    }));
+  });
+  return elements;
+}
+
+function escapeXml(value) {
+  return String(value).replace(/[&<>"']/gu, char => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&apos;'
+  })[char]);
+}
+
+function renderSvg(elements) {
+  const shapes = elements.map(element => {
+    if (element.type === 'rectangle') {
+      return `<rect x="${element.x}" y="${element.y}" width="${element.width}" height="${element.height}" rx="16" fill="${element.backgroundColor}" fill-opacity="${element.opacity / 100}" stroke="${element.strokeColor}" stroke-width="${element.strokeWidth}"/>`;
+    }
+    if (element.type === 'arrow') {
+      const [[startX, startY], [endX, endY]] = element.points;
+      return `<line x1="${element.x + startX}" y1="${element.y + startY}" x2="${element.x + endX}" y2="${element.y + endY}" stroke="${element.strokeColor}" stroke-width="${element.strokeWidth}" marker-end="url(#arrowhead)"/>`;
+    }
+    if (element.type === 'text') {
+      const lines = element.text.split('\n');
+      const anchor = element.textAlign === 'center' ? 'middle' : 'start';
+      const x = element.textAlign === 'center' ? element.x + element.width / 2 : element.x;
+      const firstY = element.y + element.fontSize;
+      const spans = lines.map((line, index) => `<tspan x="${x}" dy="${index ? element.fontSize * element.lineHeight : 0}">${escapeXml(line)}</tspan>`).join('');
+      return `<text x="${x}" y="${firstY}" fill="${element.strokeColor}" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="${element.fontSize}" font-weight="${element.fontSize >= 20 ? 650 : 500}" text-anchor="${anchor}">${spans}</text>`;
+    }
+    return '';
+  }).join('\n');
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+  <defs><marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="${colors.accent}"/></marker></defs>
+  <rect width="1200" height="820" fill="#ffffff"/>
+  ${shapes}
+  </svg>`;
+}
+
+await mkdir(outputDirectory, { recursive: true });
+for (const [id, map] of Object.entries(technicalMaps)) {
+  const elements = buildElements(id, map);
+  const document = {
+    type: 'excalidraw',
+    version: 2,
+    source: 'https://excalidraw.com',
+    elements,
+    appState: {
+      gridSize: null,
+      viewBackgroundColor: '#ffffff'
+    },
+    files: {}
+  };
+  await writeFile(path.join(outputDirectory, `${id}.excalidraw`), `${JSON.stringify(document, null, 2)}\n`, 'utf8');
+  await writeFile(path.join(outputDirectory, `${id}.svg`), renderSvg(elements), 'utf8');
+  console.log(`${id}: ${elements.length} elements`);
+}
