@@ -1,4 +1,6 @@
-﻿const repo = 'https://github.com/geekchen007/MultilingualAI-Hub';
+import { icon } from './icons.mjs';
+
+const repo = 'https://github.com/geekchen007/MultilingualAI-Hub';
 const main = document.querySelector('main');
 const english = new URLSearchParams(location.search).get('lang') === 'en';
 const t = (zh, en) => english ? en : zh;
@@ -16,12 +18,12 @@ const sections = [
 document.documentElement.lang = t('zh-CN', 'en');
 document.title = t('社区 · 多语言智能先知系统', 'Community · Multilingual Intelligence Foresight System');
 main.insertAdjacentHTML('beforebegin', `<header class="subpage-bar">
-  <a class="subpage-brand" href="./?v=ui3#overview"><span class="subpage-mark" aria-hidden="true">MIFS</span>
+  <a class="subpage-brand" href="./?v=ui4#overview"><span class="subpage-mark" aria-hidden="true">MIFS</span>
     ${t('多语言智能先知系统', 'Multilingual Intelligence Foresight System')}</a>
   <div class="subpage-actions">
-    <label class="subpage-setting">${t('主题', 'Theme')}
-      <select data-subpage-theme><option value="light">${t('浅色', 'Light')}</option><option value="dark">${t('深色', 'Dark')}</option></select>
-    </label>
+    <button type="button" class="theme-toggle" data-subpage-theme>
+      <span class="theme-moon">${icon('moon')}</span><span class="theme-sun">${icon('sun')}</span><span data-theme-label>${t('暗色', 'Dark')}</span>
+    </button>
     <label class="subpage-setting">${t('字号', 'Text size')}
       <select data-reading-size><option value="small">${t('小', 'Small')}</option><option value="default" selected>${t('标准', 'Standard')}</option><option value="large">${t('大', 'Large')}</option></select>
     </label>
@@ -58,7 +60,7 @@ main.innerHTML = `<header>
 </section>`;
 
 function updateLanguageLink() {
-  document.getElementById('community-language').href = '?lang=' + t('en','zh') + '&v=ui3' + location.hash;
+  document.getElementById('community-language').href = '?lang=' + t('en','zh') + '&v=ui4' + location.hash;
 }
 updateLanguageLink();
 window.addEventListener('hashchange', updateLanguageLink);

@@ -2,12 +2,13 @@ import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { Marked, Renderer } from '../vendor/marked.mjs';
 import { safeUrl } from '../core.mjs';
+import { icon } from '../icons.mjs';
 
 const root = new URL('../', import.meta.url);
 const output = new URL('.local/public-site/blog/', root);
-const readingControls = `<label class="subpage-setting">主题
-      <select data-subpage-theme><option value="light">浅色</option><option value="dark">深色</option></select>
-    </label>
+const readingControls = `<button type="button" class="theme-toggle" data-subpage-theme>
+      <span class="theme-moon">${icon('moon')}</span><span class="theme-sun">${icon('sun')}</span><span data-theme-label>暗色</span>
+    </button>
     <label class="subpage-setting">字号
       <select data-reading-size><option value="small">小</option><option value="default" selected>标准</option><option value="large">大</option></select>
     </label>`;
@@ -78,7 +79,7 @@ function renderShelf({ id, title, posts }, entries) {
   const rows = posts.map(postId => {
     const post = entries.get(postId);
     return `<li><article class="blog-index-card">
-      <h3><a href="./${escape(post.id)}.html?v=ui3">${escape(post.titleZh)} <span aria-hidden="true">↗</span></a></h3>
+      <h3><a href="./${escape(post.id)}.html?v=ui4">${escape(post.titleZh)} <span aria-hidden="true">↗</span></a></h3>
       <p class="blog-index-description">${escape(post.summaryZh)}</p>
       <ul class="blog-row-meta" aria-label="文章信息">
         ${post.topics.map(topic => `<li>${escape(topic)}</li>`).join('')}
@@ -112,18 +113,18 @@ export async function exportPublicBlog() {
   <meta name="description" content="${escape(post.summaryZh)}">
   <title>${escape(post.titleZh)} · 多语言智能先知系统</title>
   <link rel="icon" href="../favicon.svg?v=owl1" type="image/svg+xml" sizes="any">
-  <script src="../subpage-theme.js?v=ui3"></script>
-  <link rel="stylesheet" href="../site-palette.css">
-  <link rel="stylesheet" href="../subpage.css?v=ui3">
-  <link rel="stylesheet" href="./article.css?v=ui3">
+  <script src="../subpage-theme.js?v=ui4"></script>
+  <link rel="stylesheet" href="../site-palette.css?v=ui4">
+  <link rel="stylesheet" href="../subpage.css?v=ui4">
+  <link rel="stylesheet" href="./article.css?v=ui4">
 </head>
 <body>
   <a class="skip" href="#article-body">跳至正文</a>
   <header class="subpage-bar">
-    <a href="../?v=ui3#overview" class="subpage-brand"><span class="subpage-mark" aria-hidden="true">MIFS</span>多语言智能先知系统</a>
+    <a href="../?v=ui4#overview" class="subpage-brand"><span class="subpage-mark" aria-hidden="true">MIFS</span>多语言智能先知系统</a>
     <div class="subpage-actions">
       ${readingControls}
-      <a href="./?v=ui3">← 返回技术博客</a>
+      <a href="./?v=ui4">← 返回技术博客</a>
     </div>
   </header>
   <main class="article-frame">
@@ -139,7 +140,7 @@ export async function exportPublicBlog() {
       <ol>${sections.map(({ id, title }) => `<li><a href="#${id}">${title.replace(/<[^>]+>/gu, '')}</a></li>`).join('')}</ol>
     </nav>
     <article class="article-body" id="article-body">${html}</article>
-    <footer class="article-footer"><a href="./?v=ui3">← 返回技术博客</a><a href="#top">回到开头 ↑</a></footer>
+    <footer class="article-footer"><a href="./?v=ui4">← 返回技术博客</a><a href="#top">回到开头 ↑</a></footer>
   </main>
 </body>
 </html>
@@ -148,7 +149,7 @@ export async function exportPublicBlog() {
     await writeFile(fileURLToPath(new URL(filename, output)), page);
     const { id, titleZh, titleEn, summaryZh, summaryEn, categoryZh, categoryEn, topics } = post;
     return { id, titleZh, titleEn, summaryZh, summaryEn, categoryZh, categoryEn, topics, wordCount,
-      languageLabel: '中文原文 · Chinese original', page: `./blog/${filename}?v=ui3` };
+      languageLabel: '中文原文 · Chinese original', page: `./blog/${filename}?v=ui4` };
   }));
   const publishedById = new Map(published.map(post => [post.id, post]));
   const index = `<!doctype html>
@@ -159,17 +160,17 @@ export async function exportPublicBlog() {
   <meta name="description" content="多语言语音、机器翻译与多模态智能的技术综述与专题文章。">
   <title>技术博客 · 多语言智能先知系统</title>
   <link rel="icon" href="../favicon.svg?v=owl1" type="image/svg+xml" sizes="any">
-  <script src="../subpage-theme.js?v=ui3"></script>
-  <link rel="stylesheet" href="../site-palette.css">
-  <link rel="stylesheet" href="../subpage.css?v=ui3">
-  <link rel="stylesheet" href="./article.css?v=ui3">
+  <script src="../subpage-theme.js?v=ui4"></script>
+  <link rel="stylesheet" href="../site-palette.css?v=ui4">
+  <link rel="stylesheet" href="../subpage.css?v=ui4">
+  <link rel="stylesheet" href="./article.css?v=ui4">
 </head>
 <body>
   <header class="subpage-bar">
-    <a href="../?v=ui3#overview" class="subpage-brand"><span class="subpage-mark" aria-hidden="true">MIFS</span>多语言智能先知系统</a>
+    <a href="../?v=ui4#overview" class="subpage-brand"><span class="subpage-mark" aria-hidden="true">MIFS</span>多语言智能先知系统</a>
     <div class="subpage-actions">
       ${readingControls}
-      <a href="../?v=ui3#overview">← 返回首页</a>
+      <a href="../?v=ui4#overview">← 返回首页</a>
     </div>
   </header>
   <main class="blog-index">

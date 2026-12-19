@@ -91,6 +91,9 @@ body {
 }
 .subpage-setting select:hover { border-color: var(--accent); }
 .subpage-setting option { background: var(--atm-bg); color: var(--ink); }
+.theme-toggle :is(.theme-moon, .theme-sun) { display: inline-flex; }
+[data-theme="light"] .theme-toggle .theme-sun,
+[data-theme="dark"] .theme-toggle .theme-moon { display: none; }
 .subpage-bar :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 @media (max-width: 570px) {

@@ -21,7 +21,7 @@ const date = value => value ? new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' 
 const title = item => locale === 'zh' ? item.titleZh || item.title : item.titleEn || item.title;
 const summary = item => locale === 'zh' ? item.insight?.summaryZh || item.summaryZh || item.summary : item.insight?.summaryEn || item.summaryEn || item.github?.descriptionEn || T('synopsisPending');
 const publicSite = document.documentElement.dataset.publicSite === 'true';
-const blogHref = publicSite ? './blog/?v=ui3' : '#blog';
+const blogHref = publicSite ? './blog/?v=ui4' : '#blog';
 const extraViews = ['trends', 'keywords'];
 const moreLinks = [
   ['github', 'GitHub', 'GitHub', 'code'],
@@ -504,7 +504,7 @@ function sidebarExtras() {
     <nav class="sidebar-extras" aria-label="${zh ? '更多功能' : 'More features'}">
       <h2>${zh ? '更多功能' : 'More features'}</h2>
       ${moreLinks.map(([id, titleZh, titleEn, glyph]) => {
-        const href = id === 'github' ? 'https://github.com/geekchen007/MultilingualAI-Hub' : './community.html?lang=' + locale + '&v=ui3#' + id;
+        const href = id === 'github' ? 'https://github.com/geekchen007/MultilingualAI-Hub' : './community.html?lang=' + locale + '&v=ui4#' + id;
         return `<a href="${href}">${icon(glyph)}<span>${zh ? titleZh : titleEn}</span></a>`;
       }).join('')}
     </nav>`;

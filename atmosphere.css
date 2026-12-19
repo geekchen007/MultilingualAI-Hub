@@ -53,31 +53,6 @@
   z-index: 1;
 }
 
-.theme-toggle {
-  display: inline-flex;
-  align-items: center;
-  height: 38px;
-  padding: 0 10px;
-  gap: 6px;
-  border: 1px solid var(--atm-line);
-  border-radius: 8px;
-  background: var(--atm-surface);
-  color: var(--atm-soft);
-  font-size: 11px;
-  transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
-}
-
-.theme-toggle:hover {
-  border-color: color-mix(in srgb, var(--atm-blue) 42%, transparent);
-  color: var(--atm-ink);
-}
-
-.theme-toggle svg {
-  width: 16px;
-  height: 16px;
-  color: var(--atm-blue);
-}
-
 /* Light atmosphere surface system */
 [data-theme="light"] body {
   background:
