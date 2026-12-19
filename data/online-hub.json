@@ -1,5 +1,65 @@
 {
-  "fetchedAt": "2026-12-19T06:48:11.033Z",
+  "fetchedAt": "2026-12-19T09:49:43.799Z",
   "date": "2026-12-19",
-  "entries": []
+  "entries": [
+    {
+      "id": "title:22c2f89083481a2214871444f7c5dad6b2a4ca635bc7616c00aafcb2f031bb49",
+      "kind": "conference",
+      "title": "Accelerated Image Editing via Consistency-Aware Source Token Pruning",
+      "titleZh": "基于一致性感知源Token剪枝的加速图像编辑",
+      "line": "TokenDrop将源图像token影响转为闭式采样更新并自适应剪枝冗余token，在保持编辑一致性的同时加速文本图像编辑推理。",
+      "topics": [
+        {
+          "slug": "generation",
+          "name": "多模态生成&3D建模"
+        }
+      ],
+      "venue": "NeurIPS 2026",
+      "date": "2026-09-24",
+      "dateType": "accepted",
+      "acceptance": {
+        "date": "2026-09-24",
+        "url": "https://neurips.cc/Conferences/2026/CallForPapers"
+      },
+      "presentation": null,
+      "discoveredAt": "2026-12-04T01:31:36.39606+00:00",
+      "url": "https://openreview.net/pdf?id=mrTRzrrt4V",
+      "site": "https://mmaihot.com/papers/title%3A22c2f89083481a2214871444f7c5dad6b2a4ca635bc7616c00aafcb2f031bb49",
+      "authors": [
+        "Jeongsol Kim",
+        "Jong Chul Ye",
+        "Yufei Wang",
+        "Jian Wang"
+      ],
+      "arxivId": null,
+      "conferenceUrl": "https://openreview.net/pdf?id=mrTRzrrt4V",
+      "domains": [],
+      "scenarios": [
+        {
+          "id": "research-generation",
+          "zh": "生成技术研究",
+          "en": "Generative Research"
+        }
+      ],
+      "subtopics": [
+        {
+          "id": "editing",
+          "zh": "编辑控制",
+          "en": "Editing & Control"
+        }
+      ],
+      "metrics": {
+        "paperLinks": {
+          "matched": false,
+          "portalUrl": "https://hongsong-wang.github.io/NeurIPS2026/"
+        },
+        "conferenceAuthority": "official",
+        "portal": {
+          "url": "https://github.com/hongsong-wang/CV_Paper_Portal",
+          "editionUrl": "https://hongsong-wang.github.io/NeurIPS2026/"
+        }
+      },
+      "huggingFaceTrending": false
+    }
+  ]
 }
