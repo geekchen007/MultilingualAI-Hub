@@ -1,0 +1,31 @@
+:root[data-theme="light"] {
+  color-scheme: light;
+  --atm-bg: #f2f8ff;
+  --atm-surface: rgba(255, 255, 255, 0.78);
+  --atm-surface-strong: rgba(255, 255, 255, 0.94);
+  --atm-ink: #142844;
+  --atm-soft: #4d6484;
+  --atm-muted: #7186a2;
+  --atm-line: rgba(59, 103, 166, 0.14);
+  --atm-line-strong: rgba(59, 103, 166, 0.25);
+  --atm-blue: #2778e8;
+  --atm-aqua: #13b8b0;
+  --atm-violet: #7157d9;
+  --atm-shadow: 0 18px 55px rgba(67, 112, 181, 0.12);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --atm-bg: #061219;
+  --atm-surface: rgba(12, 35, 45, 0.86);
+  --atm-surface-strong: rgba(15, 42, 53, 0.96);
+  --atm-ink: #dcebed;
+  --atm-soft: #9bb1b7;
+  --atm-muted: #728b94;
+  --atm-line: rgba(155, 189, 197, 0.16);
+  --atm-line-strong: rgba(155, 189, 197, 0.28);
+  --atm-blue: #3ed8c4;
+  --atm-aqua: #3ed8c4;
+  --atm-violet: #a99af2;
+  --atm-shadow: 0 18px 55px rgba(0, 0, 0, 0.3);
+}

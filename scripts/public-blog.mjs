@@ -99,20 +99,26 @@ export async function exportPublicBlog() {
     const wordCount = [...body.replace(/\s/gu, '')].length;
     const { html, sections } = renderArticleBody(body);
     const page = `<!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(post.summaryZh)}">
   <title>${escape(post.titleZh)} · 多语言智能先知系统</title>
   <link rel="icon" href="../favicon.svg?v=owl1" type="image/svg+xml" sizes="any">
-  <link rel="stylesheet" href="./article.css">
+  <script src="../subpage-theme.js"></script>
+  <link rel="stylesheet" href="../site-palette.css">
+  <link rel="stylesheet" href="../subpage.css">
+  <link rel="stylesheet" href="./article.css?v=theme2">
 </head>
 <body>
   <a class="skip" href="#article-body">跳至正文</a>
-  <header class="article-bar">
-    <a href="../#overview" class="article-brand"><img src="../favicon.svg" alt="" width="30" height="30">多语言智能先知系统</a>
-    <a href="./">← 返回技术博客</a>
+  <header class="subpage-bar">
+    <a href="../#overview" class="subpage-brand"><span class="subpage-mark" aria-hidden="true">MIFS</span>?????????</a>
+    <div class="subpage-actions">
+      <button type="button" class="subpage-theme-toggle" data-subpage-theme hidden>??</button>
+      <a href="./">? ??????</a>
+    </div>
   </header>
   <main class="article-frame">
     <header class="article-hero" id="top">
@@ -140,19 +146,25 @@ export async function exportPublicBlog() {
   }));
   const publishedById = new Map(published.map(post => [post.id, post]));
   const index = `<!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="多语言语音、机器翻译与多模态智能的技术综述与专题文章。">
   <title>技术博客 · 多语言智能先知系统</title>
   <link rel="icon" href="../favicon.svg?v=owl1" type="image/svg+xml" sizes="any">
-  <link rel="stylesheet" href="./article.css?v=edition2">
+  <script src="../subpage-theme.js"></script>
+  <link rel="stylesheet" href="../site-palette.css">
+  <link rel="stylesheet" href="../subpage.css">
+  <link rel="stylesheet" href="./article.css?v=theme2">
 </head>
 <body>
-  <header class="article-bar">
-    <a href="../" class="article-brand"><img src="../favicon.svg" alt="" width="30" height="30">多语言智能先知系统</a>
-    <a href="../">← 返回站点首页</a>
+  <header class="subpage-bar">
+    <a href="../#overview" class="subpage-brand"><span class="subpage-mark" aria-hidden="true">MIFS</span>?????????</a>
+    <div class="subpage-actions">
+      <button type="button" class="subpage-theme-toggle" data-subpage-theme hidden>??</button>
+      <a href="../">? ??????</a>
+    </div>
   </header>
   <main class="blog-index">
     <header class="blog-index-head">

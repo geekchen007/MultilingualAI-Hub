@@ -748,12 +748,8 @@ document.addEventListener('click', async event => {
     return;
   }
   if (target.hasAttribute('data-theme-toggle')) {
-    theme = theme === 'light' ? 'dark' : 'light';
-    document.documentElement.dataset.theme = theme;
+    applyTheme(theme === 'light' ? 'dark' : 'light');
     try { localStorage.setItem('lingua-theme', theme); } catch { /* The active theme still changes. */ }
-    target.innerHTML = `${icon(theme === 'light' ? 'moon' : 'sun')}<span>${theme === 'light' ? (locale === 'zh' ? '暗色' : 'Dark') : (locale === 'zh' ? '浅色' : 'Light')}</span>`;
-    target.setAttribute('aria-label', theme === 'light' ? (locale === 'zh' ? '切换到暗色主题' : 'Switch to dark theme') : (locale === 'zh' ? '切换到浅色主题' : 'Switch to light theme'));
-    atmosphereThemeChanged();
     return;
   }
   if (target.dataset.category) {
@@ -802,6 +798,32 @@ document.addEventListener('keydown', event => {
   const search = $(state.view === 'blog' ? '#blog-search' : '#search');
   if (search && event.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName) && !$('#detail-dialog')?.open) { event.preventDefault(); search.focus(); }
   if (event.key === 'Escape') { $('#sidebar')?.classList.remove('open'); $('#menu-toggle')?.setAttribute('aria-expanded', 'false'); openItemId = null; }
+});
+function applyTheme(nextTheme) {
+  theme = nextTheme;
+  document.documentElement.dataset.theme = theme;
+  const toggle = $('[data-theme-toggle]');
+  if (toggle) {
+    const light = theme === 'light';
+    const label = light ? (locale === 'zh' ? '暗色' : 'Dark') : (locale === 'zh' ? '浅色' : 'Light');
+    toggle.innerHTML = `${icon(light ? 'moon' : 'sun')}<span>${label}</span>`;
+    toggle.setAttribute('aria-label', light
+      ? (locale === 'zh' ? '切换到暗色主题' : 'Switch to dark theme')
+      : (locale === 'zh' ? '切换到浅色主题' : 'Switch to light theme'));
+  }
+  atmosphereThemeChanged();
+}
+
+function syncStoredTheme() {
+  try {
+    const stored = localStorage.getItem('lingua-theme') === 'dark' ? 'dark' : 'light';
+    if (stored !== theme) applyTheme(stored);
+  } catch { /* Keep the active theme when browser storage is unavailable. */ }
+}
+
+window.addEventListener('pageshow', syncStoredTheme);
+window.addEventListener('storage', event => {
+  if (event.key === 'lingua-theme' || event.key === null) syncStoredTheme();
 });
 window.addEventListener('hashchange', () => {
   if (location.hash === '#results') return;

@@ -15,13 +15,16 @@ const sections = [
 ];
 document.documentElement.lang = t('zh-CN', 'en');
 document.title = t('社区 · 多语言智能先知系统', 'Community · Multilingual Intelligence Foresight System');
-try {
-  document.documentElement.dataset.theme = localStorage.getItem('lingua-theme') || 'light';
-} catch { /* Use the default theme when storage is disabled. */ }
+main.insertAdjacentHTML('beforebegin', `<header class="subpage-bar">
+  <a class="subpage-brand" href="./#overview"><span class="subpage-mark" aria-hidden="true">MIFS</span>
+    ${t('?????????', 'Multilingual Intelligence Foresight System')}</a>
+  <div class="subpage-actions">
+    <button type="button" class="subpage-theme-toggle" data-subpage-theme hidden>${t('??', 'Dark')}</button>
+    <a id="community-language" href="?lang=${t('en','zh')}">${t('English','??')}</a>
+  </div>
+</header>`);
 
 main.innerHTML = `<header>
-  <div class="community-top">${link('./',t('← 返回网站','← Back to the site'))}
-  <a id="community-language" href="?lang=${t('en','zh')}">${t('English','中文')}</a></div>
   <h1>${t('社区与站点动态','Community and site updates')}</h1>
   <nav aria-label="${t('社区栏目','Community sections')}">${sections.map(([id, name]) => link('#'+id, name)).join('')}</nav>
 </header>
