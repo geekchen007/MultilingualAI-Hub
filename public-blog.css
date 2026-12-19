@@ -76,6 +76,16 @@ a { color: var(--accent); text-underline-offset: .22em; }
 .article-toc a { display: block; color: var(--muted); text-decoration: none; font-size: .86rem; line-height: 1.5; padding: 5px 0; }
 .article-toc a:hover { color: var(--accent); text-decoration: underline; }
 .article-footer { grid-column: 1; display: flex; justify-content: space-between; gap: 12px; padding: 10px 4px; font-size: .9rem; }
+.blog-index { max-width: 960px; margin: 32px auto; padding-inline: clamp(14px, 4vw, 32px); }
+.blog-index-head { border-block-end: 1px solid var(--line); margin-bottom: 16px; padding-bottom: 14px; }
+.blog-index-head h1 { margin: 0 0 6px; font-size: clamp(1.75rem, 4vw, 2.35rem); }
+.blog-index-head p, .blog-index-description { margin: 0; color: var(--muted); line-height: 1.7; }
+.blog-index-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.blog-index-card { padding: 16px 20px; border: 1px solid var(--line); border-radius: 9px; background: var(--paper); }
+.blog-index-card h2 { margin: 5px 0 4px; font-size: 1.18rem; line-height: 1.45; }
+.blog-index-card h2 a { color: var(--ink); text-decoration: none; }
+.blog-index-card h2 a:hover { color: var(--accent); text-decoration: underline; }
+.blog-index-description { margin-top: 8px; font-size: .93rem; }
 @media (max-width: 820px) {
   .article-frame { grid-template-columns: minmax(0,1fr); gap: 12px; margin-top: 16px; padding-inline: 12px; }
   .article-toc { grid-column: 1; grid-row: 2; position: static; max-height: none; background: var(--paper); border: 1px solid var(--line); border-radius: 10px; }

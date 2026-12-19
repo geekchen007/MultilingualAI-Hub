@@ -6,6 +6,7 @@
 [data-public-site] .code-check:has(#unread-only) { display: none; }
 
 .startup-header { display: flex; }
+.startup-blog-link { order: 1; margin-inline-start: auto; color: var(--atm-blue); font-size: 14px; }
 [data-public-site] .startup-content[aria-hidden="true"] { display: none; }
 .startup-research h2 { margin: 18px 0 10px; color: var(--atm-soft); font-size: 16px; }
 .startup-research ul { display: grid; gap: 10px; list-style: none; padding: 0; }

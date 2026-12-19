@@ -69,7 +69,7 @@ export async function exportPublicBlog() {
   if (posts.length !== Object.keys(editions).length) throw new Error('Public blog editions are incomplete.');
   await mkdir(output, { recursive: true });
   await copyFile(new URL('public-blog.css', root), new URL('article.css', output));
-  return Promise.all(posts.map(async post => {
+  const published = await Promise.all(posts.map(async post => {
     const body = prepareBody(post.body);
     const wordCount = [...body.replace(/\s/gu, '')].length;
     const { html, sections } = renderArticleBody(body);
@@ -87,7 +87,7 @@ export async function exportPublicBlog() {
   <a class="skip" href="#article-body">跳至正文</a>
   <header class="article-bar">
     <a href="../#overview" class="article-brand"><img src="../favicon.svg" alt="" width="30" height="30">多语言智能先知系统</a>
-    <a href="../#blog">← 返回技术博客</a>
+    <a href="./">← 返回技术博客</a>
   </header>
   <main class="article-frame">
     <header class="article-hero" id="top">
@@ -102,7 +102,7 @@ export async function exportPublicBlog() {
       <ol>${sections.map(({ id, title }) => `<li><a href="#${id}">${title.replace(/<[^>]+>/gu, '')}</a></li>`).join('')}</ol>
     </nav>
     <article class="article-body" id="article-body">${html}</article>
-    <footer class="article-footer"><a href="../#blog">← 返回技术博客</a><a href="#top">回到开头 ↑</a></footer>
+    <footer class="article-footer"><a href="./">← 返回技术博客</a><a href="#top">回到开头 ↑</a></footer>
   </main>
 </body>
 </html>
@@ -113,4 +113,38 @@ export async function exportPublicBlog() {
     return { id, titleZh, titleEn, summaryZh, summaryEn, categoryZh, categoryEn, topics, wordCount,
       languageLabel: '中文原文 · Chinese original', page: `./blog/${filename}` };
   }));
+  const index = `<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="多语言语音、机器翻译与多模态智能的技术综述与专题文章。">
+  <title>技术博客 · 多语言智能先知系统</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./article.css">
+</head>
+<body>
+  <header class="article-bar">
+    <a href="../" class="article-brand"><img src="../favicon.svg" alt="" width="30" height="30">多语言智能先知系统</a>
+    <a href="../">← 返回站点首页</a>
+  </header>
+  <main class="blog-index">
+    <header class="blog-index-head">
+      <h1>技术博客</h1>
+      <p>多语言语音、机器翻译与多模态智能的综述和专题。</p>
+    </header>
+    <ul class="blog-index-list">
+      ${published.map(post => `<li><article class="blog-index-card">
+        <p class="article-meta"><span>${escape(post.categoryZh)}</span><span>约 ${Math.ceil(post.wordCount / 400)} 分钟</span></p>
+        <h2><a href="./${escape(post.id)}.html">${escape(post.titleZh)}</a></h2>
+        <p class="article-alternate" lang="en">${escape(post.titleEn)}</p>
+        <p class="blog-index-description">${escape(post.summaryZh)}</p>
+      </article></li>`).join('\n')}
+    </ul>
+  </main>
+</body>
+</html>
+`;
+  await writeFile(new URL('index.html', output), index);
+  return published;
 }
