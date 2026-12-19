@@ -80,7 +80,7 @@ export async function exportPublicBlog() {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(post.summaryZh)}">
   <title>${escape(post.titleZh)} · 多语言智能先知系统</title>
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.svg?v=globe2" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="./article.css">
 </head>
 <body>
@@ -120,7 +120,7 @@ export async function exportPublicBlog() {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="多语言语音、机器翻译与多模态智能的技术综述与专题文章。">
   <title>技术博客 · 多语言智能先知系统</title>
-  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../favicon.svg?v=globe2" type="image/svg+xml" sizes="any">
   <link rel="stylesheet" href="./article.css">
 </head>
 <body>
