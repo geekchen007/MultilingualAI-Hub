@@ -1,0 +1,186 @@
+export const technicalMaps = {
+  asr: {
+    title: ['多语言 ASR 技术地图', 'Multilingual ASR technology map'],
+    summary: [
+      '把连续语音转换为可定位、可校正、可检索的文字。核心难点是跨语言共享表征、语码切换与低资源稳定性。',
+      'Turn continuous speech into locatable, correctable, searchable text across languages, accents, and code-switching.'
+    ],
+    stages: [
+      {
+        label: ['输入', 'INPUT'],
+        nodes: [['多语种语音', 'Multilingual speech'], ['方言与口音', 'Dialects and accents'], ['语码切换', 'Code-switching'], ['噪声与远场', 'Noise and far-field']]
+      },
+      {
+        label: ['建模', 'MODEL'],
+        nodes: [['音频前端', 'Audio frontend'], ['声学编码器', 'Acoustic encoder'], ['CTC / Attention', 'CTC / attention'], ['多语共享表征', 'Shared representation']]
+      },
+      {
+        label: ['识别', 'DECODE'],
+        nodes: [['语言识别', 'Language ID'], ['序列解码', 'Sequence decoding'], ['时间戳对齐', 'Timestamp alignment'], ['标点与 ITN', 'Punctuation and ITN']]
+      },
+      {
+        label: ['验证', 'EVALUATE'],
+        nodes: [['WER / CER', 'WER / CER'], ['语码切换误差', 'Code-switch error'], ['延迟 / RTF', 'Latency / RTF'], ['低资源鲁棒性', 'Low-resource robustness']]
+      }
+    ],
+    checks: [
+      ['先区分语音识别与说话人分离，两者可串联但评价指标不同。', 'Separate recognition from diarization; they can be combined but are evaluated differently.'],
+      ['共享多语表征能减少数据孤岛，低资源语种仍需独立验证。', 'Shared multilingual representations reduce silos, but low-resource languages still need independent validation.'],
+      ['生产选型要同时看准确率、时间戳、流式延迟和术语纠错。', 'Production selection depends on accuracy, timestamps, streaming latency, and terminology correction.']
+    ]
+  },
+  tts: {
+    title: ['多语言 TTS 技术地图', 'Multilingual TTS technology map'],
+    summary: [
+      '把文字转为自然、可控、可扩展的多语言语音。真正拉开差距的不只是声码器，而是文本理解、韵律和音色控制。',
+      'Turn text into natural, controllable multilingual speech. Differentiation comes from text understanding, prosody, and voice control, not only the vocoder.'
+    ],
+    stages: [
+      {
+        label: ['输入', 'INPUT'],
+        nodes: [['文本 / 音素', 'Text / phonemes'], ['说话人与风格', 'Speaker and style'], ['语言 / 方言', 'Language / dialect'], ['情感与韵律', 'Emotion and prosody']]
+      },
+      {
+        label: ['建模', 'MODEL'],
+        nodes: [['文本前端', 'Text frontend'], ['声学模型', 'Acoustic model'], ['声码器', 'Vocoder'], ['流匹配 / 扩散', 'Flow matching / diffusion']]
+      },
+      {
+        label: ['合成', 'SYNTHESIZE'],
+        nodes: [['时长与音高', 'Duration and pitch'], ['音色克隆', 'Voice cloning'], ['跨语种韵律', 'Cross-lingual prosody'], ['流式合成', 'Streaming synthesis']]
+      },
+      {
+        label: ['验证', 'EVALUATE'],
+        nodes: [['MOS / CMOS', 'MOS / CMOS'], ['可懂度', 'Intelligibility'], ['音色相似度', 'Speaker similarity'], ['实时率与稳定性', 'RTF and stability']]
+      }
+    ],
+    checks: [
+      ['自然度、音色相似度和可懂度应分别评估，避免只看单一 MOS。', 'Assess naturalness, speaker similarity, and intelligibility separately instead of relying on one MOS score.'],
+      ['零样本克隆需要同时验证跨语种发音、稳定性与授权边界。', 'Zero-shot cloning needs cross-lingual pronunciation, stability, and consent checks.'],
+      ['实时合成关注首包延迟、长文本稳定性和异常文本恢复。', 'Streaming synthesis depends on first-packet latency, long-form stability, and recovery from abnormal text.']
+    ]
+  },
+  omni: {
+    title: ['全双工 OMNI 技术地图', 'Full-duplex OMNI technology map'],
+    summary: [
+      '让模型边听边说，并持续处理语音、文本与视觉事件。难点从单轮生成转向时间同步、状态记忆与打断决策。',
+      'Let a model listen and speak at once while tracking speech, text, and visual events. The hard problem is timing, state, and interruption handling.'
+    ],
+    stages: [
+      {
+        label: ['输入', 'INPUT'],
+        nodes: [['流式音频', 'Streaming audio'], ['视频 / 视觉', 'Video / vision'], ['文本上下文', 'Text context'], ['双向用户事件', 'Bidirectional events']]
+      },
+      {
+        label: ['建模', 'MODEL'],
+        nodes: [['共享骨干', 'Shared backbone'], ['音频 Token', 'Audio tokens'], ['视觉编码', 'Vision encoding'], ['状态与记忆', 'State and memory']]
+      },
+      {
+        label: ['交互', 'INTERACT'],
+        nodes: [['轮流检测', 'Turn detection'], ['打断处理', 'Interruption handling'], ['工具调用', 'Tool use'], ['流式语音生成', 'Streaming speech output']]
+      },
+      {
+        label: ['验证', 'EVALUATE'],
+        nodes: [['首响延迟', 'Response latency'], ['打断恢复', 'Interruption recovery'], ['全双工基准', 'Full-duplex benchmarks'], ['长时稳定性', 'Long-session stability']]
+      }
+    ],
+    checks: [
+      ['全双工不是把 ASR、LLM、TTS 简单串联，而是共享时间轴上的联合决策。', 'Full duplex is not a simple ASR–LLM–TTS chain; it is joint decision-making on a shared timeline.'],
+      ['轮流检测与打断恢复通常比离线识别准确率更影响真实体验。', 'Turn detection and interruption recovery often shape user experience more than offline accuracy.'],
+      ['端到端延迟应拆分为感知、决策和首包输出，避免只报平均耗时。', 'Break end-to-end latency into perception, decision, and first-packet output instead of reporting an average.']
+    ]
+  },
+  speech: {
+    title: ['live translate 技术地图', 'live translate technology map'],
+    summary: [
+      '跨越源语语音到目标语文本或语音。核心选择是级联还是端到端，以及如何在延迟、准确率和自然度之间取舍。',
+      'Translate source speech into target text or speech. The central choice is cascaded versus end-to-end, balanced against latency, accuracy, and naturalness.'
+    ],
+    stages: [
+      {
+        label: ['输入', 'INPUT'],
+        nodes: [['源语语音', 'Source speech'], ['噪声与口音', 'Noise and accents'], ['领域术语', 'Domain terms'], ['流式片段', 'Streaming segments']]
+      },
+      {
+        label: ['建模', 'MODEL'],
+        nodes: [['级联 ASR → MT', 'Cascaded ASR → MT'], ['端到端语音翻译', 'End-to-end speech translation'], ['共享语音编码器', 'Shared speech encoder'], ['同传策略', 'Simultaneous strategy']]
+      },
+      {
+        label: ['生成', 'GENERATE'],
+        nodes: [['目标语文本', 'Target text'], ['目标语语音', 'Target speech'], ['双语字幕', 'Bilingual subtitles'], ['流式同传', 'Streaming interpretation']]
+      },
+      {
+        label: ['验证', 'EVALUATE'],
+        nodes: [['BLEU / COMET', 'BLEU / COMET'], ['ASR-BLEU', 'ASR-BLEU'], ['延迟与改写率', 'Latency and rewrite rate'], ['语音自然度', 'Speech naturalness']]
+      }
+    ],
+    checks: [
+      ['级联方案可解释、易替换；端到端减少误差传播但训练和诊断更难。', 'Cascades are modular and explainable; end-to-end models reduce propagation but are harder to train and diagnose.'],
+      ['同传不能只追求句子翻译质量，还要控制等待、回退和改写。', 'Simultaneous translation must control waiting, rollback, and rewriting as well as sentence quality.'],
+      ['术语、数字和时间表达应采用独立检查，不藏在总体分数里。', 'Inspect terminology, numbers, and time expressions separately instead of hiding them in aggregate scores.']
+    ]
+  },
+  text: {
+    title: ['文本翻译技术地图', 'Text translation technology map'],
+    summary: [
+      '在句子与文档层面保持语义、术语、结构和风格。评价重点从流畅句子转向上下文一致性与可验证质量。',
+      'Preserve meaning, terminology, structure, and style across sentences and documents. Evaluation shifts from fluent sentences to context and verifiable quality.'
+    ],
+    stages: [
+      {
+        label: ['输入', 'INPUT'],
+        nodes: [['文本语种', 'Source language'], ['领域术语', 'Domain terminology'], ['文档结构', 'Document structure'], ['上下文长度', 'Context length']]
+      },
+      {
+        label: ['建模', 'MODEL'],
+        nodes: [['分词 / 子词', 'Tokenization'], ['编码器–解码器', 'Encoder–decoder'], ['多语大模型', 'Multilingual LLM'], ['参数高效微调', 'Parameter-efficient tuning']]
+      },
+      {
+        label: ['控制', 'CONTROL'],
+        nodes: [['术语约束', 'Terminology constraints'], ['文档级上下文', 'Document context'], ['译后编辑', 'Post-editing'], ['质量估计', 'Quality estimation']]
+      },
+      {
+        label: ['验证', 'EVALUATE'],
+        nodes: [['BLEU / ChrF', 'BLEU / ChrF'], ['COMET', 'COMET'], ['术语命中率', 'Terminology recall'], ['人评与领域一致性', 'Human and domain review']]
+      }
+    ],
+    checks: [
+      ['句子级指标不应替代文档级检查，指代、术语和文体需要跨段验证。', 'Sentence metrics do not replace document review; references, terminology, and style must be checked across segments.'],
+      ['自动指标用于回归和筛选，高风险文本仍需领域母语者复核。', 'Automatic metrics support regression and triage; high-risk text still needs expert review.'],
+      ['模型规模、上下文、术语表与译后编辑成本应放在同一张选型表中。', 'Evaluate model size, context, glossaries, and post-editing cost together.']
+    ]
+  },
+  image: {
+    title: ['图像翻译技术地图', 'Image translation technology map'],
+    summary: [
+      '理解图像或文档中的文字、版面和阅读顺序，再完成翻译与视觉重建。它与图像风格迁移和普通生成任务是不同问题。',
+      'Understand text, layout, and reading order in images or documents, then translate and reconstruct them. This differs from style transfer and generic generation.'
+    ],
+    stages: [
+      {
+        label: ['输入', 'INPUT'],
+        nodes: [['图片 / 扫描件', 'Image / scan'], ['文档版面', 'Document layout'], ['手写 / 印刷', 'Handwriting / print'], ['小字与低清', 'Small or low-res text']]
+      },
+      {
+        label: ['理解', 'UNDERSTAND'],
+        nodes: [['文本检测', 'Text detection'], ['OCR', 'OCR'], ['区域与语种', 'Region and language'], ['版面结构', 'Layout structure']]
+      },
+      {
+        label: ['翻译与重建', 'TRANSLATE + RENDER'],
+        nodes: [['上下文翻译', 'Contextual translation'], ['术语约束', 'Terminology constraints'], ['背景修复', 'Background reconstruction'], ['字体与排版', 'Font and typesetting']]
+      },
+      {
+        label: ['验收', 'VERIFY'],
+        nodes: [['漏译 / 错译', 'Omission / mistranslation'], ['溢出与错位', 'Overflow and alignment'], ['可读性', 'Readability'], ['像素级复核', 'Pixel-level review']]
+      }
+    ],
+    checks: [
+      ['先确认任务是否需要保留原图结构；普通图像生成或风格迁移不等于图像翻译。', 'First decide whether source layout must be preserved; generic generation or style transfer is not image translation.'],
+      ['阅读顺序、遮挡、表格和公式错误往往比 OCR 字面准确率更致命。', 'Reading order, occlusion, tables, and formulas often matter more than raw OCR accuracy.'],
+      ['自动指标只能初筛，最终要逐区域检查漏译、错位、字体和背景。', 'Use automated metrics for triage, then inspect omissions, alignment, fonts, and background by region.']
+    ]
+  }
+};
+
+export function getTechnicalMap(id) {
+  return technicalMaps[id] || null;
+}

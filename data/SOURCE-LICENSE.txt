@@ -1,0 +1,10 @@
+本仓库由 Multimodal AI HOT 新增并持有权利的文字内容（每日推荐、论文导读、索引与文档）采用知识共享 署名-非商业性使用 4.0 国际许可协议（CC BY-NC 4.0）许可。
+Original text created for and owned by Multimodal AI HOT in this repository (daily picks, paper summaries, indexes, and documentation) is licensed under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0).
+
+署名：Multimodal AI HOT（https://mmaihot.com）
+Attribution: Multimodal AI HOT (https://mmaihot.com)
+
+协议全文 / Full legal code: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
+本许可只覆盖本站有权许可的新增内容。原始论文、文章、图片和第三方代码或资料仍归各自权利人所有，按其原有许可使用；详见 NOTICE.md。
+This license covers only new material that Multimodal AI HOT has the right to license. Original papers, articles, images, and third-party code or materials remain subject to their owners’ rights and original licenses; see NOTICE.md.
