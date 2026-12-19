@@ -31,7 +31,7 @@ main.innerHTML = `<header>
   <nav aria-label="${t('社区栏目','Community sections')}">${sections.map(([id, name]) => link('#'+id, name)).join('')}</nav>
 </header>
 <section id="visitors"><h2>${sections[0][1]}</h2>
-  <p>${t('选择一个地区，用 GitHub 公开签到。每个账号计一次。地区由访客自行填写。','Choose a region and leave a public check-in on GitHub. Each account is counted once. Regions are self-reported.')}</p>
+  <p>${t('选择一个地区，用 GitHub 公开签到。每个账号计一位访客，地区由访客自行填写。此数字是自愿签到人数，不是网页浏览次数；本站不记录个人访问轨迹。','Choose a region and leave a public check-in on GitHub. Each account counts as one visitor; regions are self-reported. This is a voluntary check-in count, not page views. The site does not track individual browsing activity.')}</p>
   <div class="planet"><ul id="visitor-counts" class="visitor-counts"></ul></div>
   <form id="check-in">
     <label for="region">${t('签到地区','Your region')}</label>
