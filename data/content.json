@@ -2,7 +2,7 @@
   "source": "多语言智能先知系统 · 本地阅读与 Hub 归档",
   "sourceUrl": "https://mmaihot.com",
   "archiveThrough": "2026-12-18",
-  "generatedAt": "2026-12-19T04:57:54.281Z",
+  "generatedAt": "2026-12-19T07:31:28.548Z",
   "localImport": {
     "generatedAt": "2026-12-19T03:38:02.060Z",
     "scanned": {
@@ -31,404 +31,6 @@
   },
   "note": "合并本地阅读论文与 Hub 归档；本地导入论文已核对官方元数据，Hub 条目保留其原有状态。分类由关键词生成，需结合原文判断。",
   "items": [
-    {
-      "id": "overseas:apple-live-translation",
-      "kind": "news",
-      "title": "Apple Live Translation：把多语翻译嵌入系统通信场景",
-      "titleEn": "Apple Live Translation: multilingual translation inside system communication",
-      "summaryZh": "Apple 将 Live Translation 放进 Messages、FaceTime、Phone 与 AirPods 等系统场景，优势是多语言切换自然；公开资料对东南亚句内混语仍缺少专项承诺。",
-      "summaryEn": "Apple brings Live Translation into Messages, FaceTime, Phone, and AirPods. The strength is seamless language switching, while explicit Southeast Asian code-switching support is not publicly emphasized.",
-      "categories": [
-        "speech",
-        "omni",
-        "text",
-        "asr"
-      ],
-      "url": "https://support.apple.com/en-euro/guide/iphone/iph22b72984d/ios",
-      "venue": "ChatGPT 出海调研 · Apple 官方",
-      "date": "2026-12-19",
-      "dateType": "research-update",
-      "archivedOn": "2026-12-19",
-      "addedAt": "2026-12-19T04:57:16.574Z",
-      "updatedAt": "2026-12-19T04:57:54.281Z",
-      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
-      "sourceFile": "local-research/overseas-products.json",
-      "collection": "local",
-      "authors": [],
-      "metadataStatus": "verified",
-      "occurrenceCount": 1,
-      "metadataUrl": "https://support.apple.com/en-euro/guide/iphone/iph22b72984d/ios",
-      "localSourceRefs": [
-        {
-          "id": "bcf8e2efc18ca31c",
-          "type": "chatgpt-research"
-        }
-      ]
-    },
-    {
-      "id": "overseas:samsung-galaxy-ai-live-translate",
-      "kind": "news",
-      "title": "Samsung Galaxy AI：区域语言包与端侧翻译转写组合",
-      "titleEn": "Samsung Galaxy AI: regional language packs with on-device translation and transcription",
-      "summaryZh": "Galaxy AI 的 Live Translate、Interpreter、Transcript Assist 与 Chat Assist 已覆盖 Indonesian、Thai、Vietnamese、Filipino，路线接近区域语言包加端侧翻译与转写。",
-      "summaryEn": "Galaxy AI combines Live Translate, Interpreter, Transcript Assist, and Chat Assist with Indonesian, Thai, Vietnamese, and Filipino coverage, following a regional-language-pack plus on-device translation strategy.",
-      "categories": [
-        "speech",
-        "omni",
-        "asr",
-        "text"
-      ],
-      "url": "https://www.samsungmobilepress.com/press-releases/galaxy-ai-now-supports-more-languages-with-latest-update/",
-      "venue": "ChatGPT 出海调研 · Samsung 官方",
-      "date": "2026-12-19",
-      "dateType": "research-update",
-      "archivedOn": "2026-12-19",
-      "addedAt": "2026-12-19T04:57:16.574Z",
-      "updatedAt": "2026-12-19T04:57:54.281Z",
-      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
-      "sourceFile": "local-research/overseas-products.json",
-      "collection": "local",
-      "authors": [],
-      "metadataStatus": "verified",
-      "occurrenceCount": 1,
-      "metadataUrl": "https://www.samsungmobilepress.com/press-releases/galaxy-ai-now-supports-more-languages-with-latest-update/",
-      "localSourceRefs": [
-        {
-          "id": "bcf8e2efc18ca31c",
-          "type": "chatgpt-research"
-        }
-      ]
-    },
-    {
-      "id": "overseas:oppo-coloros-ai-translation",
-      "kind": "news",
-      "title": "OPPO ColorOS AI 翻译：把多语言能力放进系统与服务链路",
-      "titleEn": "OPPO ColorOS AI translation across the system and service workflow",
-      "summaryZh": "OPPO 与 Microsoft AI 合作，把翻译和语音能力放进 ColorOS、文档与售后客服链路；海外用户价值更多来自完整服务覆盖，而不只是单点模型。",
-      "summaryEn": "OPPO works with Microsoft AI to bring translation and voice capabilities into ColorOS, documents, support, and service workflows. Overseas value comes from end-to-end coverage rather than a single model.",
-      "categories": [
-        "speech",
-        "text",
-        "image"
-      ],
-      "url": "https://www.oppo.com/en/newsroom/press/oppo-coloros-15-launch-microsoft-ai/",
-      "venue": "ChatGPT 出海调研 · OPPO 官方",
-      "date": "2026-12-19",
-      "dateType": "research-update",
-      "archivedOn": "2026-12-19",
-      "addedAt": "2026-12-19T04:57:16.574Z",
-      "updatedAt": "2026-12-19T04:57:54.281Z",
-      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
-      "sourceFile": "local-research/overseas-products.json",
-      "collection": "local",
-      "authors": [],
-      "metadataStatus": "verified",
-      "occurrenceCount": 1,
-      "metadataUrl": "https://www.oppo.com/en/newsroom/press/oppo-coloros-15-launch-microsoft-ai/",
-      "localSourceRefs": [
-        {
-          "id": "bcf8e2efc18ca31c",
-          "type": "chatgpt-research"
-        }
-      ]
-    },
-    {
-      "id": "overseas:xiaomi-ai-subtitles",
-      "kind": "news",
-      "title": "Xiaomi AI Subtitles：东南亚多语字幕与系统级 AI 能力",
-      "titleEn": "Xiaomi AI Subtitles: Southeast Asian multilingual captions and system AI",
-      "summaryZh": "Xiaomi AI subtitles 与 HyperAI 覆盖 Malay、Indonesian、Vietnamese、Thai、Filipino 等语言，适合观察系统字幕、转写与翻译在东南亚机型上的落地。",
-      "summaryEn": "Xiaomi AI subtitles and HyperAI cover Malay, Indonesian, Vietnamese, Thai, Filipino, and more, making them useful examples of system captions, transcription, and translation in Southeast Asia.",
-      "categories": [
-        "asr",
-        "speech",
-        "text"
-      ],
-      "url": "https://www.mi.com/ph/support/faq/details/KA-536505/",
-      "venue": "ChatGPT 出海调研 · Xiaomi 官方",
-      "date": "2026-12-19",
-      "dateType": "research-update",
-      "archivedOn": "2026-12-19",
-      "addedAt": "2026-12-19T04:57:16.574Z",
-      "updatedAt": "2026-12-19T04:57:54.281Z",
-      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
-      "sourceFile": "local-research/overseas-products.json",
-      "collection": "local",
-      "authors": [],
-      "metadataStatus": "verified",
-      "occurrenceCount": 1,
-      "metadataUrl": "https://www.mi.com/ph/support/faq/details/KA-536505/",
-      "localSourceRefs": [
-        {
-          "id": "bcf8e2efc18ca31c",
-          "type": "chatgpt-research"
-        }
-      ]
-    },
-    {
-      "id": "overseas:vivo-ai-captions",
-      "kind": "news",
-      "title": "vivo AI Captions：会议、通话与视频的多语转写",
-      "titleEn": "vivo AI Captions: multilingual transcription for meetings, calls, and video",
-      "summaryZh": "vivo 的 AI Captions 面向会议、通话和视频，公开资料强调多语转写、摘录与翻译；区域适配重点是常见应用、语言覆盖和不同机型的开放范围。",
-      "summaryEn": "vivo AI Captions targets meetings, calls, and video with multilingual transcription, notes, and translation. Regional readiness depends on app coverage, supported languages, and device availability.",
-      "categories": [
-        "asr",
-        "speech",
-        "text"
-      ],
-      "url": "https://www.vivo.com/in/products/y31t-5g",
-      "venue": "ChatGPT 出海调研 · vivo 官方",
-      "date": "2026-12-19",
-      "dateType": "research-update",
-      "archivedOn": "2026-12-19",
-      "addedAt": "2026-12-19T04:57:16.574Z",
-      "updatedAt": "2026-12-19T04:57:54.281Z",
-      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
-      "sourceFile": "local-research/overseas-products.json",
-      "collection": "local",
-      "authors": [],
-      "metadataStatus": "verified",
-      "occurrenceCount": 1,
-      "metadataUrl": "https://www.vivo.com/in/products/y31t-5g",
-      "localSourceRefs": [
-        {
-          "id": "bcf8e2efc18ca31c",
-          "type": "chatgpt-research"
-        }
-      ]
-    },
-    {
-      "id": "overseas:azure-speech",
-      "kind": "news",
-      "title": "Microsoft Azure Speech：通用云端语音底座仍需要区域混语适配",
-      "titleEn": "Microsoft Azure Speech: a broad cloud base that still needs regional code-switching adaptation",
-      "summaryZh": "Azure Speech 语言覆盖广，适合做云端语音底座；真实 Taglish、Manglish、Singlish 等混语场景仍需补充语料、口音测试和业务评测。",
-      "summaryEn": "Azure Speech has broad language coverage and fits as a cloud speech foundation, but realistic Taglish, Manglish, and Singlish use still benefits from extra data, accent testing, and domain evaluation.",
-      "categories": [
-        "asr",
-        "tts",
-        "speech"
-      ],
-      "url": "https://learn.microsoft.com/en-us/azure/ai-services/Speech-Service/language-support",
-      "venue": "ChatGPT 出海调研 · Microsoft 官方",
-      "date": "2026-12-19",
-      "dateType": "research-update",
-      "archivedOn": "2026-12-19",
-      "addedAt": "2026-12-19T04:57:16.574Z",
-      "updatedAt": "2026-12-19T04:57:54.281Z",
-      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
-      "sourceFile": "local-research/overseas-products.json",
-      "collection": "local",
-      "authors": [],
-      "metadataStatus": "verified",
-      "occurrenceCount": 1,
-      "metadataUrl": "https://learn.microsoft.com/en-us/azure/ai-services/Speech-Service/language-support",
-      "localSourceRefs": [
-        {
-          "id": "bcf8e2efc18ca31c",
-          "type": "chatgpt-research"
-        }
-      ]
-    },
-    {
-      "id": "overseas:aws-transcribe",
-      "kind": "news",
-      "title": "AWS Transcribe：海外语音应用的通用识别基础设施",
-      "titleEn": "AWS Transcribe: general speech-recognition infrastructure for overseas applications",
-      "summaryZh": "AWS Transcribe 提供多语言流式与批量转写能力，适合作为海外语音应用的基础设施；混语、口音、专名和本地俚语通常需要二次适配。",
-      "summaryEn": "AWS Transcribe provides multilingual streaming and batch transcription for overseas products. Code-switching, accents, proper nouns, and local slang usually require additional adaptation.",
-      "categories": [
-        "asr",
-        "speech"
-      ],
-      "url": "https://docs.aws.amazon.com/transcribe/latest/dg/supported-languages.html",
-      "venue": "ChatGPT 出海调研 · AWS 官方",
-      "date": "2026-12-19",
-      "dateType": "research-update",
-      "archivedOn": "2026-12-19",
-      "addedAt": "2026-12-19T04:57:16.574Z",
-      "updatedAt": "2026-12-19T04:57:54.281Z",
-      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
-      "sourceFile": "local-research/overseas-products.json",
-      "collection": "local",
-      "authors": [],
-      "metadataStatus": "verified",
-      "occurrenceCount": 1,
-      "metadataUrl": "https://docs.aws.amazon.com/transcribe/latest/dg/supported-languages.html",
-      "localSourceRefs": [
-        {
-          "id": "bcf8e2efc18ca31c",
-          "type": "chatgpt-research"
-        }
-      ]
-    },
-    {
-      "id": "overseas:google-cloud-speech",
-      "kind": "news",
-      "title": "Google Cloud Speech-to-Text：广泛语种覆盖后的本地体验竞争",
-      "titleEn": "Google Cloud Speech-to-Text: local experience becomes the differentiator after language coverage",
-      "summaryZh": "Google Cloud Speech-to-Text 具备广泛语言与模型选择，是东南亚产品的通用识别底座；本地混语、口音和专名仍要通过数据与业务评测拉开体验差距。",
-      "summaryEn": "Google Cloud Speech-to-Text offers broad language and model choices, but local code-switching, accents, and named entities still determine the experienced quality gap.",
-      "categories": [
-        "asr",
-        "speech"
-      ],
-      "url": "https://cloud.google.com/speech-to-text/docs/speech-to-text-supported-languages",
-      "venue": "ChatGPT 出海调研 · Google Cloud 官方",
-      "date": "2026-12-19",
-      "dateType": "research-update",
-      "archivedOn": "2026-12-19",
-      "addedAt": "2026-12-19T04:57:16.574Z",
-      "updatedAt": "2026-12-19T04:57:54.281Z",
-      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
-      "sourceFile": "local-research/overseas-products.json",
-      "collection": "local",
-      "authors": [],
-      "metadataStatus": "verified",
-      "occurrenceCount": 1,
-      "metadataUrl": "https://cloud.google.com/speech-to-text/docs/speech-to-text-supported-languages",
-      "localSourceRefs": [
-        {
-          "id": "bcf8e2efc18ca31c",
-          "type": "chatgpt-research"
-        }
-      ]
-    },
-    {
-      "id": "overseas:sea-lion",
-      "kind": "news",
-      "title": "SEA-LION：面向东南亚语言与文化语境的区域模型",
-      "titleEn": "SEA-LION: regional models built for Southeast Asian languages and cultural context",
-      "summaryZh": "SEA-LION 面向东南亚语言与文化语境，价值不在通用榜单，而在区域语种覆盖和本地语境适配，可作为 SEA 产品的区域模型底座。",
-      "summaryEn": "SEA-LION focuses on Southeast Asian languages and cultural context. Its strategic value is regional coverage and localization, making it a candidate regional model base.",
-      "categories": [
-        "text",
-        "speech",
-        "asr"
-      ],
-      "url": "https://sea-lion.ai/about/",
-      "venue": "ChatGPT 出海调研 · SEA-LION 官方",
-      "date": "2026-12-19",
-      "dateType": "research-update",
-      "archivedOn": "2026-12-19",
-      "addedAt": "2026-12-19T04:57:16.574Z",
-      "updatedAt": "2026-12-19T04:57:54.281Z",
-      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
-      "sourceFile": "local-research/overseas-products.json",
-      "collection": "local",
-      "authors": [],
-      "metadataStatus": "verified",
-      "occurrenceCount": 1,
-      "metadataUrl": "https://sea-lion.ai/about/",
-      "localSourceRefs": [
-        {
-          "id": "bcf8e2efc18ca31c",
-          "type": "chatgpt-research"
-        }
-      ]
-    },
-    {
-      "id": "overseas:meralion",
-      "kind": "news",
-      "title": "MERaLiON：新加坡方向的多模态、语音与语言模型平台",
-      "titleEn": "MERaLiON: a Singapore-oriented multimodal speech and language platform",
-      "summaryZh": "MERaLiON 聚焦新加坡与东南亚方向的多模态、语音和语言模型，适合观察区域化语音理解、生成与对话能力的组合方式。",
-      "summaryEn": "MERaLiON works on multimodal, speech, and language models for Singapore and Southeast Asia, offering a regional view of combined speech understanding and generation.",
-      "categories": [
-        "speech",
-        "omni",
-        "asr",
-        "tts"
-      ],
-      "url": "https://www.meralion.ai/",
-      "venue": "ChatGPT 出海调研 · MERaLiON 官方",
-      "date": "2026-12-19",
-      "dateType": "research-update",
-      "archivedOn": "2026-12-19",
-      "addedAt": "2026-12-19T04:57:16.574Z",
-      "updatedAt": "2026-12-19T04:57:54.281Z",
-      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
-      "sourceFile": "local-research/overseas-products.json",
-      "collection": "local",
-      "authors": [],
-      "metadataStatus": "verified",
-      "occurrenceCount": 1,
-      "metadataUrl": "https://www.meralion.ai/",
-      "localSourceRefs": [
-        {
-          "id": "bcf8e2efc18ca31c",
-          "type": "chatgpt-research"
-        }
-      ]
-    },
-    {
-      "id": "overseas:valsea",
-      "kind": "news",
-      "title": "VALSEA：围绕东南亚口音与语言差异的语音能力",
-      "titleEn": "VALSEA: speech capabilities centered on Southeast Asian accents and languages",
-      "summaryZh": "VALSEA 强调 Southeast Asian accents and languages，定位更贴近真实口音与区域语言，而不是只覆盖少数标准语种。",
-      "summaryEn": "VALSEA emphasizes Southeast Asian accents and languages, positioning itself closer to real regional speech than to a small set of standardized languages.",
-      "categories": [
-        "asr",
-        "tts",
-        "speech"
-      ],
-      "url": "https://valsea.ai/",
-      "venue": "ChatGPT 出海调研 · VALSEA 官方",
-      "date": "2026-12-19",
-      "dateType": "research-update",
-      "archivedOn": "2026-12-19",
-      "addedAt": "2026-12-19T04:57:16.574Z",
-      "updatedAt": "2026-12-19T04:57:54.281Z",
-      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
-      "sourceFile": "local-research/overseas-products.json",
-      "collection": "local",
-      "authors": [],
-      "metadataStatus": "verified",
-      "occurrenceCount": 1,
-      "metadataUrl": "https://valsea.ai/",
-      "localSourceRefs": [
-        {
-          "id": "bcf8e2efc18ca31c",
-          "type": "chatgpt-research"
-        }
-      ]
-    },
-    {
-      "id": "overseas:firechat-pyrotechnics",
-      "kind": "news",
-      "title": "Pyrotechnics FireChat：面向东南亚企业的语音优先智能体",
-      "titleEn": "Pyrotechnics FireChat: voice-first agents built for Southeast Asian businesses",
-      "summaryZh": "Pyrotechnics 的 FireChat 面向东南亚企业，强调电话、WhatsApp 与 Telegram 全渠道服务，以及 Singlish、Manglish、区域口音和本地合规。",
-      "summaryEn": "Pyrotechnics FireChat targets Southeast Asian businesses with voice, WhatsApp, and Telegram agents, emphasizing Singlish, Manglish, regional accents, and local compliance.",
-      "categories": [
-        "speech",
-        "omni",
-        "asr",
-        "tts"
-      ],
-      "url": "https://pyrotechnics.io/",
-      "venue": "ChatGPT 出海调研 · Pyrotechnics 官方",
-      "date": "2026-12-19",
-      "dateType": "research-update",
-      "archivedOn": "2026-12-19",
-      "addedAt": "2026-12-19T04:57:16.574Z",
-      "updatedAt": "2026-12-19T04:57:54.281Z",
-      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
-      "sourceFile": "local-research/overseas-products.json",
-      "collection": "local",
-      "authors": [],
-      "metadataStatus": "verified",
-      "occurrenceCount": 1,
-      "metadataUrl": "https://pyrotechnics.io/",
-      "localSourceRefs": [
-        {
-          "id": "bcf8e2efc18ca31c",
-          "type": "chatgpt-research"
-        }
-      ]
-    },
     {
       "id": "arxiv:2612.14829",
       "kind": "paper",
@@ -499,10 +101,14 @@
         "ownerUrl": "https://github.com/HengtaoWu",
         "ownerProfileSource": "https://github.com/HengtaoWu",
         "homepage": "https://hengtaowu.github.io/xlive/",
-        "observedAt": "2026-12-19T00:05:06.407Z",
+        "observedAt": "2026-12-19T06:48:11.917Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:06.407Z",
+            "stars": 51
+          },
+          {
+            "at": "2026-12-19T06:48:11.917Z",
             "stars": 51
           }
         ],
@@ -592,7 +198,7 @@
       "summaryZh": "基于流匹配的语音合成，支持风格控制、参考音色与多种微调方式。",
       "summaryEn": "Flow-matching speech synthesis with style control, voice references, and multiple fine-tuning options.",
       "github": {
-        "stars": 1962,
+        "stars": 1965,
         "forks": 212,
         "openIssues": 23,
         "archived": false,
@@ -608,11 +214,15 @@
         "ownerUrl": "https://github.com/Aratako",
         "ownerProfileSource": "https://github.com/Aratako",
         "homepage": "https://huggingface.co/collections/Aratako/irodori-tts",
-        "observedAt": "2026-12-19T00:05:07.349Z",
+        "observedAt": "2026-12-19T06:48:12.870Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:07.349Z",
             "stars": 1962
+          },
+          {
+            "at": "2026-12-19T06:48:12.870Z",
+            "stars": 1965
           }
         ],
         "stars7d": null,
@@ -716,10 +326,14 @@
         "ownerUrl": "https://github.com/MM-Speech",
         "ownerProfileSource": "https://github.com/MM-Speech",
         "homepage": "https://mm-speech.github.io/WaveRL/",
-        "observedAt": "2026-12-19T00:05:08.298Z",
+        "observedAt": "2026-12-19T06:48:13.794Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:08.298Z",
+            "stars": 11
+          },
+          {
+            "at": "2026-12-19T06:48:13.794Z",
             "stars": 11
           }
         ],
@@ -1185,10 +799,14 @@
         "ownerUrl": "https://github.com/InternLM",
         "ownerProfileSource": "https://github.com/InternLM",
         "homepage": null,
-        "observedAt": "2026-12-19T00:05:09.187Z",
+        "observedAt": "2026-12-19T06:48:14.685Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:09.187Z",
+            "stars": 141
+          },
+          {
+            "at": "2026-12-19T06:48:14.685Z",
             "stars": 141
           }
         ],
@@ -1287,10 +905,14 @@
         "ownerUrl": "https://github.com/abhinavgulisetty",
         "ownerProfileSource": "https://github.com/abhinavgulisetty",
         "homepage": null,
-        "observedAt": "2026-12-19T00:05:10.083Z",
+        "observedAt": "2026-12-19T06:48:15.572Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:10.083Z",
+            "stars": 0
+          },
+          {
+            "at": "2026-12-19T06:48:15.572Z",
             "stars": 0
           }
         ],
@@ -1352,10 +974,14 @@
         "ownerUrl": "https://github.com/MirelleB",
         "ownerProfileSource": "https://github.com/MirelleB",
         "homepage": null,
-        "observedAt": "2026-12-19T00:05:11.038Z",
+        "observedAt": "2026-12-19T06:48:16.514Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:11.038Z",
+            "stars": 0
+          },
+          {
+            "at": "2026-12-19T06:48:16.514Z",
             "stars": 0
           }
         ],
@@ -1422,7 +1048,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.29415",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -1466,7 +1092,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.28948",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "repository": "Lingxi-mental-health/Omni-PsyBench",
       "codeUrl": "https://github.com/Lingxi-mental-health/Omni-PsyBench",
       "codeOrigin": "author-abstract",
@@ -1536,18 +1162,18 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.28911",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "repository": "kkcc-1/Alicization",
       "codeUrl": "https://github.com/kkcc-1/Alicization",
       "codeOrigin": "author-abstract",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": {
-        "stars": 127,
+        "stars": 135,
         "forks": 18,
         "openIssues": 0,
         "archived": false,
-        "pushedAt": "2026-12-17T11:44:47Z",
+        "pushedAt": "2026-12-19T01:56:51Z",
         "createdAt": "2026-12-13T04:19:58Z",
         "license": "Apache-2.0",
         "licenseUrl": "https://github.com/kkcc-1/Alicization/blob/main/LICENSE",
@@ -1559,11 +1185,15 @@
         "ownerUrl": "https://github.com/kkcc-1",
         "ownerProfileSource": "https://github.com/kkcc-1",
         "homepage": "https://huggingface.co/kkcc-x/Alice-Live",
-        "observedAt": "2026-12-19T00:07:12.617Z",
+        "observedAt": "2026-12-19T06:48:17.441Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:12.617Z",
             "stars": 127
+          },
+          {
+            "at": "2026-12-19T06:48:17.441Z",
+            "stars": 135
           }
         ],
         "stars7d": null,
@@ -1603,7 +1233,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.28904",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -1636,7 +1266,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.28729",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -1689,7 +1319,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.27098",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -1731,7 +1361,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.27068",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "repository": "Lingxi-mental-health/Lyncia-o1",
       "codeUrl": "https://github.com/Lingxi-mental-health/Lyncia-o1",
       "codeOrigin": "author-abstract",
@@ -1799,7 +1429,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.26902",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -1835,7 +1465,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.26760",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -1868,7 +1498,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.26525",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -1906,7 +1536,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.26382",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -1980,7 +1610,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.25958",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2015,7 +1645,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.24460",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2057,7 +1687,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.24193",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2094,7 +1724,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.23558",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2131,7 +1761,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.22770",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2171,7 +1801,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.21977",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "repository": "Hailong-Zou/llama.cpp-omni-smartphone",
       "codeUrl": "https://github.com/Hailong-Zou/llama.cpp-omni-smartphone",
       "codeOrigin": "author-abstract",
@@ -2194,10 +1824,14 @@
         "ownerUrl": "https://github.com/Hailong-Zou",
         "ownerProfileSource": "https://github.com/Hailong-Zou",
         "homepage": null,
-        "observedAt": "2026-12-19T00:07:13.970Z",
+        "observedAt": "2026-12-19T06:48:18.381Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:13.970Z",
+            "stars": 6
+          },
+          {
+            "at": "2026-12-19T06:48:18.381Z",
             "stars": 6
           }
         ],
@@ -2237,7 +1871,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.21896",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2275,7 +1909,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.21839",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2324,7 +1958,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.21664",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2359,7 +1993,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.21339",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2396,7 +2030,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20888",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2433,7 +2067,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20795",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2466,7 +2100,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20675",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2507,7 +2141,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20609",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2539,7 +2173,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20469",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2575,7 +2209,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20173",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2608,7 +2242,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20129",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2645,7 +2279,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20019",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2677,7 +2311,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.18764",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2725,7 +2359,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.18131",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2762,7 +2396,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.16276",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2799,7 +2433,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.16022",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -2970,10 +2604,14 @@
         "ownerUrl": "https://github.com/threegold116",
         "ownerProfileSource": "https://github.com/threegold116",
         "homepage": null,
-        "observedAt": "2026-12-19T00:07:14.917Z",
+        "observedAt": "2026-12-19T06:48:19.324Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:14.917Z",
+            "stars": 105
+          },
+          {
+            "at": "2026-12-19T06:48:19.324Z",
             "stars": 105
           }
         ],
@@ -3205,10 +2843,14 @@
         "ownerUrl": "https://github.com/FreedomIntelligence",
         "ownerProfileSource": "https://github.com/FreedomIntelligence",
         "homepage": null,
-        "observedAt": "2026-12-19T00:07:15.853Z",
+        "observedAt": "2026-12-19T06:48:20.269Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:15.853Z",
+            "stars": 226
+          },
+          {
+            "at": "2026-12-19T06:48:20.269Z",
             "stars": 226
           }
         ],
@@ -3326,10 +2968,14 @@
         "ownerUrl": "https://github.com/zwhe99",
         "ownerProfileSource": "https://github.com/zwhe99",
         "homepage": "https://arxiv.org/abs/2305.04118",
-        "observedAt": "2026-12-19T00:07:16.752Z",
+        "observedAt": "2026-12-19T06:48:21.168Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:16.752Z",
+            "stars": 148
+          },
+          {
+            "at": "2026-12-19T06:48:21.168Z",
             "stars": 148
           }
         ],
@@ -3447,10 +3093,14 @@
         "ownerUrl": "https://github.com/EurekaForNLP",
         "ownerProfileSource": "https://github.com/EurekaForNLP",
         "homepage": null,
-        "observedAt": "2026-12-19T00:07:17.686Z",
+        "observedAt": "2026-12-19T06:48:22.121Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:17.686Z",
+            "stars": 7
+          },
+          {
+            "at": "2026-12-19T06:48:22.121Z",
             "stars": 7
           }
         ],
@@ -3522,10 +3172,14 @@
         "ownerUrl": "https://github.com/YutongWang1216",
         "ownerProfileSource": "https://github.com/YutongWang1216",
         "homepage": null,
-        "observedAt": "2026-12-19T00:07:18.620Z",
+        "observedAt": "2026-12-19T06:48:23.065Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:18.620Z",
+            "stars": 64
+          },
+          {
+            "at": "2026-12-19T06:48:23.065Z",
             "stars": 64
           }
         ],
@@ -3594,10 +3248,14 @@
         "ownerUrl": "https://github.com/krystalan",
         "ownerProfileSource": "https://github.com/krystalan",
         "homepage": null,
-        "observedAt": "2026-12-19T00:07:19.555Z",
+        "observedAt": "2026-12-19T06:48:24.004Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:19.555Z",
+            "stars": 242
+          },
+          {
+            "at": "2026-12-19T06:48:24.004Z",
             "stars": 242
           }
         ],
@@ -3763,10 +3421,14 @@
         "ownerUrl": "https://github.com/SpeechColab",
         "ownerProfileSource": "https://github.com/SpeechColab",
         "homepage": null,
-        "observedAt": "2026-12-19T00:07:20.484Z",
+        "observedAt": "2026-12-19T06:48:24.977Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:20.484Z",
+            "stars": 558
+          },
+          {
+            "at": "2026-12-19T06:48:24.977Z",
             "stars": 558
           }
         ],
@@ -3886,10 +3548,14 @@
         "ownerUrl": "https://github.com/zwhe99",
         "ownerProfileSource": null,
         "homepage": "https://arxiv.org/abs/2401.12873",
-        "observedAt": "2026-12-19T00:07:21.421Z",
+        "observedAt": "2026-12-19T06:48:25.910Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:21.421Z",
+            "stars": 22
+          },
+          {
+            "at": "2026-12-19T06:48:25.910Z",
             "stars": 22
           }
         ],
@@ -4276,10 +3942,14 @@
         "ownerUrl": "https://github.com/hemingkx",
         "ownerProfileSource": "https://github.com/hemingkx",
         "homepage": null,
-        "observedAt": "2026-12-19T00:07:22.602Z",
+        "observedAt": "2026-12-19T06:48:27.054Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:22.602Z",
+            "stars": 47
+          },
+          {
+            "at": "2026-12-19T06:48:27.054Z",
             "stars": 47
           }
         ],
@@ -4527,9 +4197,9 @@
       "titleZh": null,
       "summaryZh": "涉及图像翻译方向。题名与作者已从 ACL Anthology 核对；方法、实验与结论请阅读原文。",
       "github": {
-        "stars": 10001,
+        "stars": 9999,
         "forks": 840,
-        "openIssues": 90,
+        "openIssues": 92,
         "archived": false,
         "pushedAt": "2026-12-14T21:42:53Z",
         "createdAt": "2024-11-13T13:57:29Z",
@@ -4543,11 +4213,15 @@
         "ownerUrl": "https://github.com/funstory-ai",
         "ownerProfileSource": "https://github.com/funstory-ai",
         "homepage": "https://funstory-ai.github.io/BabelDOC/",
-        "observedAt": "2026-12-19T00:23:14.319Z",
+        "observedAt": "2026-12-19T06:48:28.035Z",
         "observations": [
           {
             "at": "2026-12-19T00:23:14.319Z",
             "stars": 10001
+          },
+          {
+            "at": "2026-12-19T06:48:28.035Z",
+            "stars": 9999
           }
         ],
         "stars7d": null,
@@ -4599,11 +4273,11 @@
       "titleZh": null,
       "summaryZh": "涉及图像翻译方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
       "github": {
-        "stars": 39129,
-        "forks": 3511,
+        "stars": 39124,
+        "forks": 3513,
         "openIssues": 176,
         "archived": false,
-        "pushedAt": "2026-12-19T00:01:46Z",
+        "pushedAt": "2026-12-19T05:00:47Z",
         "createdAt": "2024-09-06T06:56:03Z",
         "license": "AGPL-3.0",
         "licenseUrl": "https://github.com/PDFMathTranslate/PDFMathTranslate/blob/main/LICENSE",
@@ -4615,11 +4289,15 @@
         "ownerUrl": "https://github.com/PDFMathTranslate",
         "ownerProfileSource": "https://github.com/PDFMathTranslate",
         "homepage": "https://pdf2zh.com",
-        "observedAt": "2026-12-19T00:23:15.625Z",
+        "observedAt": "2026-12-19T06:48:29.332Z",
         "observations": [
           {
             "at": "2026-12-19T00:23:15.625Z",
             "stars": 39129
+          },
+          {
+            "at": "2026-12-19T06:48:29.332Z",
+            "stars": 39124
           }
         ],
         "stars7d": null,
@@ -15145,10 +14823,14 @@
         "ownerUrl": "https://github.com/HengtaoWu",
         "ownerProfileSource": "https://github.com/HengtaoWu",
         "homepage": "https://hengtaowu.github.io/xlive/",
-        "observedAt": "2026-12-19T00:05:06.407Z",
+        "observedAt": "2026-12-19T06:48:11.917Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:06.407Z",
+            "stars": 51
+          },
+          {
+            "at": "2026-12-19T06:48:11.917Z",
             "stars": 51
           }
         ],
@@ -15241,7 +14923,7 @@
       "summaryZh": "基于流匹配的语音合成，支持风格控制、参考音色与多种微调方式。",
       "summaryEn": "Flow-matching speech synthesis with style control, voice references, and multiple fine-tuning options.",
       "github": {
-        "stars": 1962,
+        "stars": 1965,
         "forks": 212,
         "openIssues": 23,
         "archived": false,
@@ -15257,11 +14939,15 @@
         "ownerUrl": "https://github.com/Aratako",
         "ownerProfileSource": "https://github.com/Aratako",
         "homepage": "https://huggingface.co/collections/Aratako/irodori-tts",
-        "observedAt": "2026-12-19T00:05:07.349Z",
+        "observedAt": "2026-12-19T06:48:12.870Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:07.349Z",
             "stars": 1962
+          },
+          {
+            "at": "2026-12-19T06:48:12.870Z",
+            "stars": 1965
           }
         ],
         "stars7d": null,
@@ -15368,10 +15054,14 @@
         "ownerUrl": "https://github.com/MM-Speech",
         "ownerProfileSource": "https://github.com/MM-Speech",
         "homepage": "https://mm-speech.github.io/WaveRL/",
-        "observedAt": "2026-12-19T00:05:08.298Z",
+        "observedAt": "2026-12-19T06:48:13.794Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:08.298Z",
+            "stars": 11
+          },
+          {
+            "at": "2026-12-19T06:48:13.794Z",
             "stars": 11
           }
         ],
@@ -15480,10 +15170,14 @@
         "ownerUrl": "https://github.com/InternLM",
         "ownerProfileSource": "https://github.com/InternLM",
         "homepage": null,
-        "observedAt": "2026-12-19T00:05:09.187Z",
+        "observedAt": "2026-12-19T06:48:14.685Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:09.187Z",
+            "stars": 141
+          },
+          {
+            "at": "2026-12-19T06:48:14.685Z",
             "stars": 141
           }
         ],
@@ -15556,10 +15250,14 @@
         "ownerUrl": "https://github.com/abhinavgulisetty",
         "ownerProfileSource": "https://github.com/abhinavgulisetty",
         "homepage": null,
-        "observedAt": "2026-12-19T00:05:10.083Z",
+        "observedAt": "2026-12-19T06:48:15.572Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:10.083Z",
+            "stars": 0
+          },
+          {
+            "at": "2026-12-19T06:48:15.572Z",
             "stars": 0
           }
         ],
@@ -15624,10 +15322,14 @@
         "ownerUrl": "https://github.com/MirelleB",
         "ownerProfileSource": "https://github.com/MirelleB",
         "homepage": null,
-        "observedAt": "2026-12-19T00:05:11.038Z",
+        "observedAt": "2026-12-19T06:48:16.514Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:11.038Z",
+            "stars": 0
+          },
+          {
+            "at": "2026-12-19T06:48:16.514Z",
             "stars": 0
           }
         ],
@@ -15677,7 +15379,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.28948",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "repository": "Lingxi-mental-health/Omni-PsyBench",
       "codeUrl": "https://github.com/Lingxi-mental-health/Omni-PsyBench",
       "codeOrigin": "author-abstract",
@@ -15750,18 +15452,18 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.28911",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "repository": "kkcc-1/Alicization",
       "codeUrl": "https://github.com/kkcc-1/Alicization",
       "codeOrigin": "author-abstract",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": {
-        "stars": 127,
+        "stars": 135,
         "forks": 18,
         "openIssues": 0,
         "archived": false,
-        "pushedAt": "2026-12-17T11:44:47Z",
+        "pushedAt": "2026-12-19T01:56:51Z",
         "createdAt": "2026-12-13T04:19:58Z",
         "license": "Apache-2.0",
         "licenseUrl": "https://github.com/kkcc-1/Alicization/blob/main/LICENSE",
@@ -15773,11 +15475,15 @@
         "ownerUrl": "https://github.com/kkcc-1",
         "ownerProfileSource": "https://github.com/kkcc-1",
         "homepage": "https://huggingface.co/kkcc-x/Alice-Live",
-        "observedAt": "2026-12-19T00:07:12.617Z",
+        "observedAt": "2026-12-19T06:48:17.441Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:12.617Z",
             "stars": 127
+          },
+          {
+            "at": "2026-12-19T06:48:17.441Z",
+            "stars": 135
           }
         ],
         "stars7d": null,
@@ -15824,7 +15530,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.27068",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "repository": "Lingxi-mental-health/Lyncia-o1",
       "codeUrl": "https://github.com/Lingxi-mental-health/Lyncia-o1",
       "codeOrigin": "author-abstract",
@@ -15896,7 +15602,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.21977",
-      "verifiedAt": "2026-12-19T04:46:47.311Z",
+      "verifiedAt": "2026-12-19T06:48:09.515Z",
       "repository": "Hailong-Zou/llama.cpp-omni-smartphone",
       "codeUrl": "https://github.com/Hailong-Zou/llama.cpp-omni-smartphone",
       "codeOrigin": "author-abstract",
@@ -15919,10 +15625,14 @@
         "ownerUrl": "https://github.com/Hailong-Zou",
         "ownerProfileSource": "https://github.com/Hailong-Zou",
         "homepage": null,
-        "observedAt": "2026-12-19T00:07:13.970Z",
+        "observedAt": "2026-12-19T06:48:18.381Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:13.970Z",
+            "stars": 6
+          },
+          {
+            "at": "2026-12-19T06:48:18.381Z",
             "stars": 6
           }
         ],
@@ -16003,10 +15713,14 @@
         "ownerUrl": "https://github.com/threegold116",
         "ownerProfileSource": "https://github.com/threegold116",
         "homepage": null,
-        "observedAt": "2026-12-19T00:07:14.917Z",
+        "observedAt": "2026-12-19T06:48:19.324Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:14.917Z",
+            "stars": 105
+          },
+          {
+            "at": "2026-12-19T06:48:19.324Z",
             "stars": 105
           }
         ],
@@ -16080,10 +15794,14 @@
         "ownerUrl": "https://github.com/FreedomIntelligence",
         "ownerProfileSource": "https://github.com/FreedomIntelligence",
         "homepage": null,
-        "observedAt": "2026-12-19T00:07:15.853Z",
+        "observedAt": "2026-12-19T06:48:20.269Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:15.853Z",
+            "stars": 226
+          },
+          {
+            "at": "2026-12-19T06:48:20.269Z",
             "stars": 226
           }
         ],
@@ -16160,10 +15878,14 @@
         "ownerUrl": "https://github.com/zwhe99",
         "ownerProfileSource": "https://github.com/zwhe99",
         "homepage": "https://arxiv.org/abs/2305.04118",
-        "observedAt": "2026-12-19T00:07:16.752Z",
+        "observedAt": "2026-12-19T06:48:21.168Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:16.752Z",
+            "stars": 148
+          },
+          {
+            "at": "2026-12-19T06:48:21.168Z",
             "stars": 148
           }
         ],
@@ -16237,10 +15959,14 @@
         "ownerUrl": "https://github.com/EurekaForNLP",
         "ownerProfileSource": "https://github.com/EurekaForNLP",
         "homepage": null,
-        "observedAt": "2026-12-19T00:07:17.686Z",
+        "observedAt": "2026-12-19T06:48:22.121Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:17.686Z",
+            "stars": 7
+          },
+          {
+            "at": "2026-12-19T06:48:22.121Z",
             "stars": 7
           }
         ],
@@ -16315,10 +16041,14 @@
         "ownerUrl": "https://github.com/YutongWang1216",
         "ownerProfileSource": "https://github.com/YutongWang1216",
         "homepage": null,
-        "observedAt": "2026-12-19T00:07:18.620Z",
+        "observedAt": "2026-12-19T06:48:23.065Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:18.620Z",
+            "stars": 64
+          },
+          {
+            "at": "2026-12-19T06:48:23.065Z",
             "stars": 64
           }
         ],
@@ -16390,10 +16120,14 @@
         "ownerUrl": "https://github.com/krystalan",
         "ownerProfileSource": "https://github.com/krystalan",
         "homepage": null,
-        "observedAt": "2026-12-19T00:07:19.555Z",
+        "observedAt": "2026-12-19T06:48:24.004Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:19.555Z",
+            "stars": 242
+          },
+          {
+            "at": "2026-12-19T06:48:24.004Z",
             "stars": 242
           }
         ],
@@ -16465,10 +16199,14 @@
         "ownerUrl": "https://github.com/SpeechColab",
         "ownerProfileSource": "https://github.com/SpeechColab",
         "homepage": null,
-        "observedAt": "2026-12-19T00:07:20.484Z",
+        "observedAt": "2026-12-19T06:48:24.977Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:20.484Z",
+            "stars": 558
+          },
+          {
+            "at": "2026-12-19T06:48:24.977Z",
             "stars": 558
           }
         ],
@@ -16543,10 +16281,14 @@
         "ownerUrl": "https://github.com/zwhe99",
         "ownerProfileSource": null,
         "homepage": "https://arxiv.org/abs/2401.12873",
-        "observedAt": "2026-12-19T00:07:21.421Z",
+        "observedAt": "2026-12-19T06:48:25.910Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:21.421Z",
+            "stars": 22
+          },
+          {
+            "at": "2026-12-19T06:48:25.910Z",
             "stars": 22
           }
         ],
@@ -16668,10 +16410,14 @@
         "ownerUrl": "https://github.com/hemingkx",
         "ownerProfileSource": "https://github.com/hemingkx",
         "homepage": null,
-        "observedAt": "2026-12-19T00:07:22.602Z",
+        "observedAt": "2026-12-19T06:48:27.054Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:22.602Z",
+            "stars": 47
+          },
+          {
+            "at": "2026-12-19T06:48:27.054Z",
             "stars": 47
           }
         ],
@@ -16732,9 +16478,9 @@
       "titleZh": null,
       "summaryZh": "涉及图像翻译方向。题名与作者已从 ACL Anthology 核对；方法、实验与结论请阅读原文。",
       "github": {
-        "stars": 10001,
+        "stars": 9999,
         "forks": 840,
-        "openIssues": 90,
+        "openIssues": 92,
         "archived": false,
         "pushedAt": "2026-12-14T21:42:53Z",
         "createdAt": "2024-11-13T13:57:29Z",
@@ -16748,11 +16494,15 @@
         "ownerUrl": "https://github.com/funstory-ai",
         "ownerProfileSource": "https://github.com/funstory-ai",
         "homepage": "https://funstory-ai.github.io/BabelDOC/",
-        "observedAt": "2026-12-19T00:23:14.319Z",
+        "observedAt": "2026-12-19T06:48:28.035Z",
         "observations": [
           {
             "at": "2026-12-19T00:23:14.319Z",
             "stars": 10001
+          },
+          {
+            "at": "2026-12-19T06:48:28.035Z",
+            "stars": 9999
           }
         ],
         "stars7d": null,
@@ -16807,11 +16557,11 @@
       "titleZh": null,
       "summaryZh": "涉及图像翻译方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
       "github": {
-        "stars": 39129,
-        "forks": 3511,
+        "stars": 39124,
+        "forks": 3513,
         "openIssues": 176,
         "archived": false,
-        "pushedAt": "2026-12-19T00:01:46Z",
+        "pushedAt": "2026-12-19T05:00:47Z",
         "createdAt": "2024-09-06T06:56:03Z",
         "license": "AGPL-3.0",
         "licenseUrl": "https://github.com/PDFMathTranslate/PDFMathTranslate/blob/main/LICENSE",
@@ -16823,11 +16573,15 @@
         "ownerUrl": "https://github.com/PDFMathTranslate",
         "ownerProfileSource": "https://github.com/PDFMathTranslate",
         "homepage": "https://pdf2zh.com",
-        "observedAt": "2026-12-19T00:23:15.625Z",
+        "observedAt": "2026-12-19T06:48:29.332Z",
         "observations": [
           {
             "at": "2026-12-19T00:23:15.625Z",
             "stars": 39129
+          },
+          {
+            "at": "2026-12-19T06:48:29.332Z",
+            "stars": 39124
           }
         ],
         "stars7d": null,
@@ -20873,6 +20627,380 @@
           "type": "chatgpt-cloud-index"
         }
       ]
+    },
+    {
+      "id": "overseas:apple-live-translation",
+      "kind": "news",
+      "title": "Apple Live Translation：把多语翻译嵌入系统通信场景",
+      "titleEn": "Apple Live Translation: multilingual translation inside system communication",
+      "summaryZh": "Apple 将 Live Translation 放进 Messages、FaceTime、Phone 与 AirPods 等系统场景，优势是多语言切换自然；公开资料对东南亚句内混语仍缺少专项承诺。",
+      "summaryEn": "Apple brings Live Translation into Messages, FaceTime, Phone, and AirPods. The strength is seamless language switching, while explicit Southeast Asian code-switching support is not publicly emphasized.",
+      "categories": [
+        "speech",
+        "omni",
+        "text",
+        "asr"
+      ],
+      "url": "https://support.apple.com/en-euro/guide/iphone/iph22b72984d/ios",
+      "venue": "ChatGPT 出海调研 · Apple 官方",
+      "date": "2026-12-19",
+      "dateType": "research-update",
+      "archivedOn": "2026-12-19",
+      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
+      "sourceFile": "local-research/overseas-products.json",
+      "collection": "local",
+      "authors": [],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://support.apple.com/en-euro/guide/iphone/iph22b72984d/ios",
+      "localSourceRefs": [
+        {
+          "id": "bcf8e2efc18ca31c",
+          "type": "chatgpt-research"
+        }
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "overseas:samsung-galaxy-ai-live-translate",
+      "kind": "news",
+      "title": "Samsung Galaxy AI：区域语言包与端侧翻译转写组合",
+      "titleEn": "Samsung Galaxy AI: regional language packs with on-device translation and transcription",
+      "summaryZh": "Galaxy AI 的 Live Translate、Interpreter、Transcript Assist 与 Chat Assist 已覆盖 Indonesian、Thai、Vietnamese、Filipino，路线接近区域语言包加端侧翻译与转写。",
+      "summaryEn": "Galaxy AI combines Live Translate, Interpreter, Transcript Assist, and Chat Assist with Indonesian, Thai, Vietnamese, and Filipino coverage, following a regional-language-pack plus on-device translation strategy.",
+      "categories": [
+        "speech",
+        "omni",
+        "asr",
+        "text"
+      ],
+      "url": "https://www.samsungmobilepress.com/press-releases/galaxy-ai-now-supports-more-languages-with-latest-update/",
+      "venue": "ChatGPT 出海调研 · Samsung 官方",
+      "date": "2026-12-19",
+      "dateType": "research-update",
+      "archivedOn": "2026-12-19",
+      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
+      "sourceFile": "local-research/overseas-products.json",
+      "collection": "local",
+      "authors": [],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://www.samsungmobilepress.com/press-releases/galaxy-ai-now-supports-more-languages-with-latest-update/",
+      "localSourceRefs": [
+        {
+          "id": "bcf8e2efc18ca31c",
+          "type": "chatgpt-research"
+        }
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "overseas:oppo-coloros-ai-translation",
+      "kind": "news",
+      "title": "OPPO ColorOS AI 翻译：把多语言能力放进系统与服务链路",
+      "titleEn": "OPPO ColorOS AI translation across the system and service workflow",
+      "summaryZh": "OPPO 与 Microsoft AI 合作，把翻译和语音能力放进 ColorOS、文档与售后客服链路；海外用户价值更多来自完整服务覆盖，而不只是单点模型。",
+      "summaryEn": "OPPO works with Microsoft AI to bring translation and voice capabilities into ColorOS, documents, support, and service workflows. Overseas value comes from end-to-end coverage rather than a single model.",
+      "categories": [
+        "speech",
+        "text",
+        "image"
+      ],
+      "url": "https://www.oppo.com/en/newsroom/press/oppo-coloros-15-launch-microsoft-ai/",
+      "venue": "ChatGPT 出海调研 · OPPO 官方",
+      "date": "2026-12-19",
+      "dateType": "research-update",
+      "archivedOn": "2026-12-19",
+      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
+      "sourceFile": "local-research/overseas-products.json",
+      "collection": "local",
+      "authors": [],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://www.oppo.com/en/newsroom/press/oppo-coloros-15-launch-microsoft-ai/",
+      "localSourceRefs": [
+        {
+          "id": "bcf8e2efc18ca31c",
+          "type": "chatgpt-research"
+        }
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "overseas:xiaomi-ai-subtitles",
+      "kind": "news",
+      "title": "Xiaomi AI Subtitles：东南亚多语字幕与系统级 AI 能力",
+      "titleEn": "Xiaomi AI Subtitles: Southeast Asian multilingual captions and system AI",
+      "summaryZh": "Xiaomi AI subtitles 与 HyperAI 覆盖 Malay、Indonesian、Vietnamese、Thai、Filipino 等语言，适合观察系统字幕、转写与翻译在东南亚机型上的落地。",
+      "summaryEn": "Xiaomi AI subtitles and HyperAI cover Malay, Indonesian, Vietnamese, Thai, Filipino, and more, making them useful examples of system captions, transcription, and translation in Southeast Asia.",
+      "categories": [
+        "asr",
+        "speech",
+        "text"
+      ],
+      "url": "https://www.mi.com/ph/support/faq/details/KA-536505/",
+      "venue": "ChatGPT 出海调研 · Xiaomi 官方",
+      "date": "2026-12-19",
+      "dateType": "research-update",
+      "archivedOn": "2026-12-19",
+      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
+      "sourceFile": "local-research/overseas-products.json",
+      "collection": "local",
+      "authors": [],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://www.mi.com/ph/support/faq/details/KA-536505/",
+      "localSourceRefs": [
+        {
+          "id": "bcf8e2efc18ca31c",
+          "type": "chatgpt-research"
+        }
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "overseas:vivo-ai-captions",
+      "kind": "news",
+      "title": "vivo AI Captions：会议、通话与视频的多语转写",
+      "titleEn": "vivo AI Captions: multilingual transcription for meetings, calls, and video",
+      "summaryZh": "vivo 的 AI Captions 面向会议、通话和视频，公开资料强调多语转写、摘录与翻译；区域适配重点是常见应用、语言覆盖和不同机型的开放范围。",
+      "summaryEn": "vivo AI Captions targets meetings, calls, and video with multilingual transcription, notes, and translation. Regional readiness depends on app coverage, supported languages, and device availability.",
+      "categories": [
+        "asr",
+        "speech",
+        "text"
+      ],
+      "url": "https://www.vivo.com/in/products/y31t-5g",
+      "venue": "ChatGPT 出海调研 · vivo 官方",
+      "date": "2026-12-19",
+      "dateType": "research-update",
+      "archivedOn": "2026-12-19",
+      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
+      "sourceFile": "local-research/overseas-products.json",
+      "collection": "local",
+      "authors": [],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://www.vivo.com/in/products/y31t-5g",
+      "localSourceRefs": [
+        {
+          "id": "bcf8e2efc18ca31c",
+          "type": "chatgpt-research"
+        }
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "overseas:azure-speech",
+      "kind": "news",
+      "title": "Microsoft Azure Speech：通用云端语音底座仍需要区域混语适配",
+      "titleEn": "Microsoft Azure Speech: a broad cloud base that still needs regional code-switching adaptation",
+      "summaryZh": "Azure Speech 语言覆盖广，适合做云端语音底座；真实 Taglish、Manglish、Singlish 等混语场景仍需补充语料、口音测试和业务评测。",
+      "summaryEn": "Azure Speech has broad language coverage and fits as a cloud speech foundation, but realistic Taglish, Manglish, and Singlish use still benefits from extra data, accent testing, and domain evaluation.",
+      "categories": [
+        "asr",
+        "tts",
+        "speech"
+      ],
+      "url": "https://learn.microsoft.com/en-us/azure/ai-services/Speech-Service/language-support",
+      "venue": "ChatGPT 出海调研 · Microsoft 官方",
+      "date": "2026-12-19",
+      "dateType": "research-update",
+      "archivedOn": "2026-12-19",
+      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
+      "sourceFile": "local-research/overseas-products.json",
+      "collection": "local",
+      "authors": [],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://learn.microsoft.com/en-us/azure/ai-services/Speech-Service/language-support",
+      "localSourceRefs": [
+        {
+          "id": "bcf8e2efc18ca31c",
+          "type": "chatgpt-research"
+        }
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "overseas:aws-transcribe",
+      "kind": "news",
+      "title": "AWS Transcribe：海外语音应用的通用识别基础设施",
+      "titleEn": "AWS Transcribe: general speech-recognition infrastructure for overseas applications",
+      "summaryZh": "AWS Transcribe 提供多语言流式与批量转写能力，适合作为海外语音应用的基础设施；混语、口音、专名和本地俚语通常需要二次适配。",
+      "summaryEn": "AWS Transcribe provides multilingual streaming and batch transcription for overseas products. Code-switching, accents, proper nouns, and local slang usually require additional adaptation.",
+      "categories": [
+        "asr",
+        "speech"
+      ],
+      "url": "https://docs.aws.amazon.com/transcribe/latest/dg/supported-languages.html",
+      "venue": "ChatGPT 出海调研 · AWS 官方",
+      "date": "2026-12-19",
+      "dateType": "research-update",
+      "archivedOn": "2026-12-19",
+      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
+      "sourceFile": "local-research/overseas-products.json",
+      "collection": "local",
+      "authors": [],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://docs.aws.amazon.com/transcribe/latest/dg/supported-languages.html",
+      "localSourceRefs": [
+        {
+          "id": "bcf8e2efc18ca31c",
+          "type": "chatgpt-research"
+        }
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "overseas:google-cloud-speech",
+      "kind": "news",
+      "title": "Google Cloud Speech-to-Text：广泛语种覆盖后的本地体验竞争",
+      "titleEn": "Google Cloud Speech-to-Text: local experience becomes the differentiator after language coverage",
+      "summaryZh": "Google Cloud Speech-to-Text 具备广泛语言与模型选择，是东南亚产品的通用识别底座；本地混语、口音和专名仍要通过数据与业务评测拉开体验差距。",
+      "summaryEn": "Google Cloud Speech-to-Text offers broad language and model choices, but local code-switching, accents, and named entities still determine the experienced quality gap.",
+      "categories": [
+        "asr",
+        "speech"
+      ],
+      "url": "https://cloud.google.com/speech-to-text/docs/speech-to-text-supported-languages",
+      "venue": "ChatGPT 出海调研 · Google Cloud 官方",
+      "date": "2026-12-19",
+      "dateType": "research-update",
+      "archivedOn": "2026-12-19",
+      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
+      "sourceFile": "local-research/overseas-products.json",
+      "collection": "local",
+      "authors": [],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://cloud.google.com/speech-to-text/docs/speech-to-text-supported-languages",
+      "localSourceRefs": [
+        {
+          "id": "bcf8e2efc18ca31c",
+          "type": "chatgpt-research"
+        }
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "overseas:sea-lion",
+      "kind": "news",
+      "title": "SEA-LION：面向东南亚语言与文化语境的区域模型",
+      "titleEn": "SEA-LION: regional models built for Southeast Asian languages and cultural context",
+      "summaryZh": "SEA-LION 面向东南亚语言与文化语境，价值不在通用榜单，而在区域语种覆盖和本地语境适配，可作为 SEA 产品的区域模型底座。",
+      "summaryEn": "SEA-LION focuses on Southeast Asian languages and cultural context. Its strategic value is regional coverage and localization, making it a candidate regional model base.",
+      "categories": [
+        "text",
+        "speech",
+        "asr"
+      ],
+      "url": "https://sea-lion.ai/about/",
+      "venue": "ChatGPT 出海调研 · SEA-LION 官方",
+      "date": "2026-12-19",
+      "dateType": "research-update",
+      "archivedOn": "2026-12-19",
+      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
+      "sourceFile": "local-research/overseas-products.json",
+      "collection": "local",
+      "authors": [],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://sea-lion.ai/about/",
+      "localSourceRefs": [
+        {
+          "id": "bcf8e2efc18ca31c",
+          "type": "chatgpt-research"
+        }
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "overseas:meralion",
+      "kind": "news",
+      "title": "MERaLiON：新加坡方向的多模态、语音与语言模型平台",
+      "titleEn": "MERaLiON: a Singapore-oriented multimodal speech and language platform",
+      "summaryZh": "MERaLiON 聚焦新加坡与东南亚方向的多模态、语音和语言模型，适合观察区域化语音理解、生成与对话能力的组合方式。",
+      "summaryEn": "MERaLiON works on multimodal, speech, and language models for Singapore and Southeast Asia, offering a regional view of combined speech understanding and generation.",
+      "categories": [
+        "speech",
+        "omni",
+        "asr",
+        "tts"
+      ],
+      "url": "https://www.meralion.ai/",
+      "venue": "ChatGPT 出海调研 · MERaLiON 官方",
+      "date": "2026-12-19",
+      "dateType": "research-update",
+      "archivedOn": "2026-12-19",
+      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
+      "sourceFile": "local-research/overseas-products.json",
+      "collection": "local",
+      "authors": [],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://www.meralion.ai/",
+      "localSourceRefs": [
+        {
+          "id": "bcf8e2efc18ca31c",
+          "type": "chatgpt-research"
+        }
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "overseas:valsea",
+      "kind": "news",
+      "title": "VALSEA：围绕东南亚口音与语言差异的语音能力",
+      "titleEn": "VALSEA: speech capabilities centered on Southeast Asian accents and languages",
+      "summaryZh": "VALSEA 强调 Southeast Asian accents and languages，定位更贴近真实口音与区域语言，而不是只覆盖少数标准语种。",
+      "summaryEn": "VALSEA emphasizes Southeast Asian accents and languages, positioning itself closer to real regional speech than to a small set of standardized languages.",
+      "categories": [
+        "asr",
+        "tts",
+        "speech"
+      ],
+      "url": "https://valsea.ai/",
+      "venue": "ChatGPT 出海调研 · VALSEA 官方",
+      "date": "2026-12-19",
+      "dateType": "research-update",
+      "archivedOn": "2026-12-19",
+      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
+      "sourceFile": "local-research/overseas-products.json",
+      "collection": "local",
+      "authors": [],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://valsea.ai/",
+      "localSourceRefs": [
+        {
+          "id": "bcf8e2efc18ca31c",
+          "type": "chatgpt-research"
+        }
+      ],
+      "occurrenceCount": 1
+    },
+    {
+      "id": "overseas:firechat-pyrotechnics",
+      "kind": "news",
+      "title": "Pyrotechnics FireChat：面向东南亚企业的语音优先智能体",
+      "titleEn": "Pyrotechnics FireChat: voice-first agents built for Southeast Asian businesses",
+      "summaryZh": "Pyrotechnics 的 FireChat 面向东南亚企业，强调电话、WhatsApp 与 Telegram 全渠道服务，以及 Singlish、Manglish、区域口音和本地合规。",
+      "summaryEn": "Pyrotechnics FireChat targets Southeast Asian businesses with voice, WhatsApp, and Telegram agents, emphasizing Singlish, Manglish, regional accents, and local compliance.",
+      "categories": [
+        "speech",
+        "omni",
+        "asr",
+        "tts"
+      ],
+      "url": "https://pyrotechnics.io/",
+      "venue": "ChatGPT 出海调研 · Pyrotechnics 官方",
+      "date": "2026-12-19",
+      "dateType": "research-update",
+      "archivedOn": "2026-12-19",
+      "source": "ChatGPT 出海调研 · 终端出海&产品洞察",
+      "sourceFile": "local-research/overseas-products.json",
+      "collection": "local",
+      "authors": [],
+      "metadataStatus": "verified",
+      "metadataUrl": "https://pyrotechnics.io/",
+      "localSourceRefs": [
+        {
+          "id": "bcf8e2efc18ca31c",
+          "type": "chatgpt-research"
+        }
+      ],
+      "occurrenceCount": 1
     },
     {
       "id": "news:tw16qxl2g02d3l031cdeqnhmv",

@@ -16,10 +16,14 @@
     "ownerUrl": "https://github.com/HengtaoWu",
     "ownerProfileSource": "https://github.com/HengtaoWu",
     "homepage": "https://hengtaowu.github.io/xlive/",
-    "observedAt": "2026-12-19T00:05:06.407Z",
+    "observedAt": "2026-12-19T06:48:11.917Z",
     "observations": [
       {
         "at": "2026-12-19T00:05:06.407Z",
+        "stars": 51
+      },
+      {
+        "at": "2026-12-19T06:48:11.917Z",
         "stars": 51
       }
     ],
@@ -27,7 +31,7 @@
     "sourceUrl": "https://api.github.com/repos/HengtaoWu/xlive"
   },
   "Aratako/Irodori-TTS": {
-    "stars": 1962,
+    "stars": 1965,
     "forks": 212,
     "openIssues": 23,
     "archived": false,
@@ -43,11 +47,15 @@
     "ownerUrl": "https://github.com/Aratako",
     "ownerProfileSource": "https://github.com/Aratako",
     "homepage": "https://huggingface.co/collections/Aratako/irodori-tts",
-    "observedAt": "2026-12-19T00:05:07.349Z",
+    "observedAt": "2026-12-19T06:48:12.870Z",
     "observations": [
       {
         "at": "2026-12-19T00:05:07.349Z",
         "stars": 1962
+      },
+      {
+        "at": "2026-12-19T06:48:12.870Z",
+        "stars": 1965
       }
     ],
     "stars7d": null,
@@ -70,10 +78,14 @@
     "ownerUrl": "https://github.com/MM-Speech",
     "ownerProfileSource": "https://github.com/MM-Speech",
     "homepage": "https://mm-speech.github.io/WaveRL/",
-    "observedAt": "2026-12-19T00:05:08.298Z",
+    "observedAt": "2026-12-19T06:48:13.794Z",
     "observations": [
       {
         "at": "2026-12-19T00:05:08.298Z",
+        "stars": 11
+      },
+      {
+        "at": "2026-12-19T06:48:13.794Z",
         "stars": 11
       }
     ],
@@ -97,10 +109,14 @@
     "ownerUrl": "https://github.com/InternLM",
     "ownerProfileSource": "https://github.com/InternLM",
     "homepage": null,
-    "observedAt": "2026-12-19T00:05:09.187Z",
+    "observedAt": "2026-12-19T06:48:14.685Z",
     "observations": [
       {
         "at": "2026-12-19T00:05:09.187Z",
+        "stars": 141
+      },
+      {
+        "at": "2026-12-19T06:48:14.685Z",
         "stars": 141
       }
     ],
@@ -124,10 +140,14 @@
     "ownerUrl": "https://github.com/abhinavgulisetty",
     "ownerProfileSource": "https://github.com/abhinavgulisetty",
     "homepage": null,
-    "observedAt": "2026-12-19T00:05:10.083Z",
+    "observedAt": "2026-12-19T06:48:15.572Z",
     "observations": [
       {
         "at": "2026-12-19T00:05:10.083Z",
+        "stars": 0
+      },
+      {
+        "at": "2026-12-19T06:48:15.572Z",
         "stars": 0
       }
     ],
@@ -151,10 +171,14 @@
     "ownerUrl": "https://github.com/MirelleB",
     "ownerProfileSource": "https://github.com/MirelleB",
     "homepage": null,
-    "observedAt": "2026-12-19T00:05:11.038Z",
+    "observedAt": "2026-12-19T06:48:16.514Z",
     "observations": [
       {
         "at": "2026-12-19T00:05:11.038Z",
+        "stars": 0
+      },
+      {
+        "at": "2026-12-19T06:48:16.514Z",
         "stars": 0
       }
     ],
@@ -162,11 +186,11 @@
     "sourceUrl": "https://api.github.com/repos/MirelleB/InclusionVLM"
   },
   "kkcc-1/Alicization": {
-    "stars": 127,
+    "stars": 135,
     "forks": 18,
     "openIssues": 0,
     "archived": false,
-    "pushedAt": "2026-12-17T11:44:47Z",
+    "pushedAt": "2026-12-19T01:56:51Z",
     "createdAt": "2026-12-13T04:19:58Z",
     "license": "Apache-2.0",
     "licenseUrl": "https://github.com/kkcc-1/Alicization/blob/main/LICENSE",
@@ -178,11 +202,15 @@
     "ownerUrl": "https://github.com/kkcc-1",
     "ownerProfileSource": "https://github.com/kkcc-1",
     "homepage": "https://huggingface.co/kkcc-x/Alice-Live",
-    "observedAt": "2026-12-19T00:07:12.617Z",
+    "observedAt": "2026-12-19T06:48:17.441Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:12.617Z",
         "stars": 127
+      },
+      {
+        "at": "2026-12-19T06:48:17.441Z",
+        "stars": 135
       }
     ],
     "stars7d": null,
@@ -205,10 +233,14 @@
     "ownerUrl": "https://github.com/Hailong-Zou",
     "ownerProfileSource": "https://github.com/Hailong-Zou",
     "homepage": null,
-    "observedAt": "2026-12-19T00:07:13.970Z",
+    "observedAt": "2026-12-19T06:48:18.381Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:13.970Z",
+        "stars": 6
+      },
+      {
+        "at": "2026-12-19T06:48:18.381Z",
         "stars": 6
       }
     ],
@@ -232,10 +264,14 @@
     "ownerUrl": "https://github.com/threegold116",
     "ownerProfileSource": "https://github.com/threegold116",
     "homepage": null,
-    "observedAt": "2026-12-19T00:07:14.917Z",
+    "observedAt": "2026-12-19T06:48:19.324Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:14.917Z",
+        "stars": 105
+      },
+      {
+        "at": "2026-12-19T06:48:19.324Z",
         "stars": 105
       }
     ],
@@ -259,10 +295,14 @@
     "ownerUrl": "https://github.com/FreedomIntelligence",
     "ownerProfileSource": "https://github.com/FreedomIntelligence",
     "homepage": null,
-    "observedAt": "2026-12-19T00:07:15.853Z",
+    "observedAt": "2026-12-19T06:48:20.269Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:15.853Z",
+        "stars": 226
+      },
+      {
+        "at": "2026-12-19T06:48:20.269Z",
         "stars": 226
       }
     ],
@@ -286,10 +326,14 @@
     "ownerUrl": "https://github.com/zwhe99",
     "ownerProfileSource": "https://github.com/zwhe99",
     "homepage": "https://arxiv.org/abs/2305.04118",
-    "observedAt": "2026-12-19T00:07:16.752Z",
+    "observedAt": "2026-12-19T06:48:21.168Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:16.752Z",
+        "stars": 148
+      },
+      {
+        "at": "2026-12-19T06:48:21.168Z",
         "stars": 148
       }
     ],
@@ -313,10 +357,14 @@
     "ownerUrl": "https://github.com/EurekaForNLP",
     "ownerProfileSource": "https://github.com/EurekaForNLP",
     "homepage": null,
-    "observedAt": "2026-12-19T00:07:17.686Z",
+    "observedAt": "2026-12-19T06:48:22.121Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:17.686Z",
+        "stars": 7
+      },
+      {
+        "at": "2026-12-19T06:48:22.121Z",
         "stars": 7
       }
     ],
@@ -340,10 +388,14 @@
     "ownerUrl": "https://github.com/YutongWang1216",
     "ownerProfileSource": "https://github.com/YutongWang1216",
     "homepage": null,
-    "observedAt": "2026-12-19T00:07:18.620Z",
+    "observedAt": "2026-12-19T06:48:23.065Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:18.620Z",
+        "stars": 64
+      },
+      {
+        "at": "2026-12-19T06:48:23.065Z",
         "stars": 64
       }
     ],
@@ -367,10 +419,14 @@
     "ownerUrl": "https://github.com/krystalan",
     "ownerProfileSource": "https://github.com/krystalan",
     "homepage": null,
-    "observedAt": "2026-12-19T00:07:19.555Z",
+    "observedAt": "2026-12-19T06:48:24.004Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:19.555Z",
+        "stars": 242
+      },
+      {
+        "at": "2026-12-19T06:48:24.004Z",
         "stars": 242
       }
     ],
@@ -394,10 +450,14 @@
     "ownerUrl": "https://github.com/SpeechColab",
     "ownerProfileSource": "https://github.com/SpeechColab",
     "homepage": null,
-    "observedAt": "2026-12-19T00:07:20.484Z",
+    "observedAt": "2026-12-19T06:48:24.977Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:20.484Z",
+        "stars": 558
+      },
+      {
+        "at": "2026-12-19T06:48:24.977Z",
         "stars": 558
       }
     ],
@@ -421,10 +481,14 @@
     "ownerUrl": "https://github.com/zwhe99",
     "ownerProfileSource": null,
     "homepage": "https://arxiv.org/abs/2401.12873",
-    "observedAt": "2026-12-19T00:07:21.421Z",
+    "observedAt": "2026-12-19T06:48:25.910Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:21.421Z",
+        "stars": 22
+      },
+      {
+        "at": "2026-12-19T06:48:25.910Z",
         "stars": 22
       }
     ],
@@ -448,10 +512,14 @@
     "ownerUrl": "https://github.com/hemingkx",
     "ownerProfileSource": "https://github.com/hemingkx",
     "homepage": null,
-    "observedAt": "2026-12-19T00:07:22.602Z",
+    "observedAt": "2026-12-19T06:48:27.054Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:22.602Z",
+        "stars": 47
+      },
+      {
+        "at": "2026-12-19T06:48:27.054Z",
         "stars": 47
       }
     ],
@@ -459,9 +527,9 @@
     "sourceUrl": "https://api.github.com/repos/hemingkx/SpecDec"
   },
   "funstory-ai/BabelDOC": {
-    "stars": 10001,
+    "stars": 9999,
     "forks": 840,
-    "openIssues": 90,
+    "openIssues": 92,
     "archived": false,
     "pushedAt": "2026-12-14T21:42:53Z",
     "createdAt": "2024-11-13T13:57:29Z",
@@ -475,22 +543,26 @@
     "ownerUrl": "https://github.com/funstory-ai",
     "ownerProfileSource": "https://github.com/funstory-ai",
     "homepage": "https://funstory-ai.github.io/BabelDOC/",
-    "observedAt": "2026-12-19T00:23:14.319Z",
+    "observedAt": "2026-12-19T06:48:28.035Z",
     "observations": [
       {
         "at": "2026-12-19T00:23:14.319Z",
         "stars": 10001
+      },
+      {
+        "at": "2026-12-19T06:48:28.035Z",
+        "stars": 9999
       }
     ],
     "stars7d": null,
     "sourceUrl": "https://api.github.com/repos/funstory-ai/BabelDOC"
   },
   "byaidu/pdfmathtranslate": {
-    "stars": 39129,
-    "forks": 3511,
+    "stars": 39124,
+    "forks": 3513,
     "openIssues": 176,
     "archived": false,
-    "pushedAt": "2026-12-19T00:01:46Z",
+    "pushedAt": "2026-12-19T05:00:47Z",
     "createdAt": "2024-09-06T06:56:03Z",
     "license": "AGPL-3.0",
     "licenseUrl": "https://github.com/PDFMathTranslate/PDFMathTranslate/blob/main/LICENSE",
@@ -502,11 +574,15 @@
     "ownerUrl": "https://github.com/PDFMathTranslate",
     "ownerProfileSource": "https://github.com/PDFMathTranslate",
     "homepage": "https://pdf2zh.com",
-    "observedAt": "2026-12-19T00:23:15.625Z",
+    "observedAt": "2026-12-19T06:48:29.332Z",
     "observations": [
       {
         "at": "2026-12-19T00:23:15.625Z",
         "stars": 39129
+      },
+      {
+        "at": "2026-12-19T06:48:29.332Z",
+        "stars": 39124
       }
     ],
     "stars7d": null,

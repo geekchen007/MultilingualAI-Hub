@@ -1,4 +1,5 @@
 import { readdir, readFile, writeFile, copyFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { classify, uniqueItems, safeUrl } from '../core.mjs';
@@ -65,6 +66,10 @@ const onlineHub = await readJson(path.join(root, 'data/online-hub.json'), { entr
 const projectMetadata = await readJson(path.join(root, 'data/project-metadata.json'), {});
 const insights = await readJson(path.join(root, 'data/project-insights.json'), {});
 const newsTranslations = await readJson(path.join(root, 'data/news-translations.json'), {});
+const overseasBundle = await readJson(
+  path.join(root, 'data/overseas-products.json'),
+  { items: [], archivedOn: new Date().toISOString().slice(0, 10), source: 'ChatGPT 出海调研' },
+);
 const cloudReferences = await readJson(
   path.join(root, '.local/chatgpt-cloud-references.json'),
   { repositories: [] },
@@ -126,7 +131,29 @@ for (const item of [...projects, ...indexedProjects]) {
   }
 }
 const allProjects = [...projectByRepository.values()];
-const items = [...uniquePapers, ...allProjects, ...uniqueItems(news).map(item => ({ ...item, titleZh: item.title, ...newsTranslations[item.id], collection: 'hub' }))];
+const overseasSourceId = createHash('sha256')
+  .update(`${overseasBundle.source}:${overseasBundle.archivedOn}`)
+  .digest('hex')
+  .slice(0, 16);
+const overseasNews = overseasBundle.items.map(product => ({
+  ...product,
+  date: overseasBundle.archivedOn,
+  dateType: 'research-update',
+  archivedOn: overseasBundle.archivedOn,
+  source: overseasBundle.source,
+  sourceFile: 'local-research/overseas-products.json',
+  collection: 'local',
+  authors: product.authors || [],
+  metadataStatus: 'verified',
+  metadataUrl: product.url,
+  localSourceRefs: [{ id: overseasSourceId, type: 'chatgpt-research' }],
+  occurrenceCount: product.occurrenceCount || 1,
+}));
+const importedNews = uniqueItems([
+  ...overseasNews,
+  ...news.map(item => ({ ...item, titleZh: item.title, ...newsTranslations[item.id], collection: 'hub' })),
+]);
+const items = [...uniquePapers, ...allProjects, ...importedNews];
 const output = {
   source: '多语言智能先知系统 · 本地阅读与 Hub 归档', sourceUrl: 'https://mmaihot.com',
   archiveThrough: [...paperArchives, ...newsArchives].map(x => x.date).sort().at(-1),
@@ -138,4 +165,4 @@ const output = {
 await writeJson(path.join(root, 'data/content.json'), output);
 await copyFile(path.join(source, 'LICENSE'), path.join(root, 'data/SOURCE-LICENSE.txt'));
 await copyFile(path.join(source, 'NOTICE.md'), path.join(root, 'data/SOURCE-NOTICE.md'));
-console.log(`已导入 ${uniquePapers.length} 篇论文、${allProjects.length} 个项目、${uniqueItems(news).length} 条动态。归档截至 ${output.archiveThrough}`);
+console.log(`已导入 ${uniquePapers.length} 篇论文、${allProjects.length} 个项目、${importedNews.length} 条新闻（含 ${overseasNews.length} 条出海产品）。归档截至 ${output.archiveThrough}`);
