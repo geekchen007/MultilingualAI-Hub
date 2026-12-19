@@ -1212,3 +1212,51 @@
     transition: none;
   }
 }
+
+/* Research review */
+.technology-map { --review-ink:#e4f0fa; --review-body:#b6cad5; --review-edge:#324958; --review-accent:#76e3d3; --review-tint:#15333e; }
+[data-theme="light"] .technology-map { --review-ink:#203955; --review-body:#49627c; --review-edge:#d9e4ef; --review-accent:color-mix(in srgb,var(--map-color) 68%,#132f50); --review-tint:color-mix(in srgb,var(--map-color) 6%,white); }
+.technology-map [hidden] { display:none !important; }
+.review-nav { display:flex; gap:clamp(12px,3vw,38px); border-bottom:1px solid var(--review-edge); margin:12px 0 20px; }
+.review-nav button { background:none; padding:12px 0; font-size:14px; color:var(--review-body); border:0; border-bottom:3px solid transparent; font-weight:600; }
+.review-nav button:is(:hover,[aria-pressed=true]) { color:var(--review-accent); border-bottom-color:currentColor; }
+.review-copy { color:var(--review-body); font-size:14px; line-height:1.85; margin:0 0 16px; max-width:90ch; }
+.review-title { color:var(--review-ink); font-size:19px; margin:0 0 6px; }
+.matrix-scroll { overflow:auto; border:1px solid var(--review-edge); border-radius:10px; }
+.matrix,.review-board { width:100%; border-collapse:separate; border-spacing:0; font-size:14px; text-align:left; color:var(--review-ink); font-variant-numeric:tabular-nums; }
+.matrix { table-layout:fixed; min-width:calc(114px + var(--years) * 174px); }
+.matrix th,.matrix td,.review-board :is(td,th) { padding:12px; border-bottom:1px solid var(--review-edge); }
+.matrix tr:last-child > :is(td,th),.review-board tbody tr:last-child > * { border-bottom:0; }
+.matrix th,.review-board thead { background:var(--review-tint); color:var(--review-accent); }
+.matrix th:first-child { width:114px; position:sticky; left:0; z-index:1; }
+.matrix td { color:var(--review-edge); vertical-align:middle; padding:6px; }
+.matrix tr > * + * { border-left:1px solid var(--review-edge); }
+.milestone { display:grid; gap:5px; text-decoration:none; padding:10px; border-radius:7px; line-height:1.5; overflow-wrap:anywhere; }
+.milestone:hover,.milestone:focus-visible,.review-board tbody tr:first-child { background:var(--review-tint); }
+.milestone strong,.review-foot a,.review-board tbody td:last-child,.review-issues b { color:var(--review-accent); }
+.milestone span,.review-issues span { color:var(--review-body); font-size:13px; }
+.review-foot { display:flex; flex-wrap:wrap; gap:8px 20px; justify-content:space-between; margin-top:14px; font-size:13px; color:var(--review-body); }
+.review-foot a { font-weight:600; }
+.review-issues { list-style:none; margin:0; padding:0; }
+.review-issues li { display:grid; grid-template-columns:30px minmax(120px,22%) 1fr; gap:10px; align-items:baseline; padding:14px 0; line-height:1.7; font-size:15px; color:var(--review-ink); }
+.review-issues li + li { border-top:1px solid var(--review-edge); }
+.review-issues span { font-size:14px; }
+.review-board tr > :last-child { text-align:right; font-weight:700; }
+.review-board tr > :first-child { width:48px; }
+.review-board th { overflow-wrap:anywhere; }
+@media(max-width:650px) {
+  .review-nav { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+  .review-nav button { padding:8px 0; font-size:13px; }
+  .review-nav button[aria-pressed=true] { background:var(--review-tint); }
+  .review-issues li { grid-template-columns:26px 1fr; gap:4px; }
+  .review-issues span { grid-column:2; }
+  .review-board :is(td,th) { padding:9px 5px; font-size:13px; }
+  .review-board tr > :first-child { width:24px; }
+  .matrix th:first-child { width:88px; padding:8px; }
+  .matrix-scroll { scrollbar-width:thin; }
+}
+[data-theme="light"] .technology-map-count b { color:var(--review-accent); }
+[data-theme="light"] .technology-map-count span { color:var(--review-body); }
+@media(max-width:650px) {
+  .technology-map-head h2 span { display:block; margin:5px 0 0; color:var(--review-accent); }
+}

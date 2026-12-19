@@ -1,3 +1,4 @@
+import { categories } from '../core.mjs';
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -31,10 +32,10 @@ const items = content.items
 
 const assets = [
   'styles.css', 'observatory.css', 'atmosphere.css', 'app.mjs', 'core.mjs',
-  'i18n.mjs', 'icons.mjs', 'technical-maps.mjs', 'live-client.mjs', 'favicon.svg',
+  'i18n.mjs', 'icons.mjs', 'technical-maps.mjs', 'research.mjs', ...categories.map(({ id }) => `docs/technical-maps/${id}-timeline.excalidraw`), 'live-client.mjs', 'favicon.svg',
   'vendor/marked.mjs', 'data/SOURCE-LICENSE.txt', 'data/SOURCE-NOTICE.md',
 ];
-await Promise.all(['data', 'vendor'].map(folder => mkdir(path.join(output, folder), { recursive: true })));
+await Promise.all(['data', 'vendor', 'docs/technical-maps'].map(folder => mkdir(path.join(output, folder), { recursive: true })));
 const blogPosts = await exportPublicBlog();
 const snapshot = { source: 'Multilingual Intelligence Foresight System', generatedAt: content.generatedAt, items, blogPosts };
 await Promise.all([

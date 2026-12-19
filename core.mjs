@@ -1,11 +1,11 @@
 export const categories = [
+  { id: 'omni', short: 'OMNI', name: '流式全双工 OMNI', description: '边听边说，探索实时交互、打断与多模态对话。', color: '#7957c7' },
+  { id: 'llm', short: 'LLM', name: '多语言 LLM', description: '跟踪多语基座、训练语料、跨语迁移与分语言评测。', color: '#6d56b3' },
   { id: 'asr', short: 'ASR', name: '多语言 ASR', description: '从声音到文字，关注多语言、方言与语码切换。', color: '#2563eb' },
   { id: 'tts', short: 'TTS', name: '多语言 TTS', description: '从文字到声音，关注多语言语音合成、音色控制与语音克隆。', color: '#147d9c' },
-  { id: 'omni', short: 'OMNI', name: '流式全双工 OMNI', description: '边听边说，探索实时交互、打断与多模态对话。', color: '#7957c7' },
   { id: 'speech', short: 'S2T / S2S', name: 'live translate', description: '跨语言听懂与表达，关注同传、延迟与语音生成。', color: '#168c87' },
   { id: 'text', short: 'MT', name: '文本翻译', description: '连接不同语言，跟踪机器翻译与跨语言理解。', color: '#c17a24' },
   { id: 'image', short: 'OCR / MT', name: '图像翻译', description: '理解画面里的语言，关注文字识别与版面还原。', color: '#c45b82' },
-  { id: 'llm', short: 'LLM', name: '多语言 LLM', description: '跟踪多语基座、训练语料、跨语迁移与分语言评测。', color: '#6d56b3' },
 ];
 
 export function classify(text) {

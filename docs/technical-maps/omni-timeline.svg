@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+  <defs><marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3b82f6"/></marker></defs>
+  <rect width="1200" height="820" fill="#ffffff"/>
+  <text x="36" y="60" fill="#183550" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="34" font-weight="650" text-anchor="start"><tspan x="36" dy="0">全双工 OMNI  · 技术演进</tspan></text>
+<text x="38" y="108" fill="#536880" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="18" font-weight="500" text-anchor="start"><tspan x="38" dy="0">研究范式   /   代表工作与关键机制                                      首次发布年份  →</tspan></text>
+<line x1="182" y1="170" x2="1152" y2="170" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<text x="196" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="196" dy="0">2024</tspan></text>
+<text x="522.6666666666667" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="522.6666666666667" dy="0">2025</tspan></text>
+<text x="849.3333333333334" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="849.3333333333334" dy="0">2026</tspan></text>
+<rect x="32" y="195" width="1136" height="209" rx="16" fill="#f0f5ff" fill-opacity="1" stroke="#e7edf5" stroke-width="2"/>
+<text x="48" y="302" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="21" font-weight="650" text-anchor="start"><tspan x="48" dy="0">并行生成</tspan></text>
+<rect x="184" y="254" width="312.6666666666667" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="196" y="286" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="196" dy="0">Moshi</tspan></text>
+<text x="196" y="321" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="196" dy="0">双向语音 → 内部文本 → 语音</tspan></text>
+<rect x="510.6666666666667" y="254" width="312.6666666666667" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="522.6666666666667" y="286" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="522.6666666666667" dy="0">Qwen3-Omni</tspan></text>
+<text x="522.6666666666667" y="321" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="522.6666666666667" dy="0">多模态理解 → 流式语音输出</tspan></text>
+<rect x="837.3333333333334" y="254" width="312.6666666666667" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="849.3333333333334" y="286" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="849.3333333333334" dy="0">MiniCPM-o 4.5</tspan></text>
+<text x="849.3333333333334" y="321" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="849.3333333333334" dy="0">音视频分块 → 同步听说</tspan></text>
+<rect x="32" y="418" width="1136" height="209" rx="16" fill="#edf9f6" fill-opacity="1" stroke="#e7edf5" stroke-width="2"/>
+<text x="48" y="525" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="21" font-weight="650" text-anchor="start"><tspan x="48" dy="0">话轮控制</tspan></text>
+<rect x="184" y="477" width="312.6666666666667" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="196" y="509" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="196" dy="0">Freeze-Omni</tspan></text>
+<text x="196" y="544" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="196" dy="0">冻结语言模型 → 语音交互</tspan></text>
+<rect x="837.3333333333334" y="477" width="312.6666666666667" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="849.3333333333334" y="509" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="849.3333333333334" dy="0">Interactivity Alignment</tspan></text>
+<text x="849.3333333333334" y="544" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="849.3333333333334" dy="0">对话轨迹 → 多行为强化学习</tspan></text>
+<text x="38" y="686" fill="#324b64" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="38" dy="0">Moshi 用两条音频流表示重叠对话。加入视频后，系统还要决定哪一帧应该影响正在说的话。另一条路线直接训练模</tspan><tspan x="38" dy="25">型何时接话、何时让出话轮。</tspan></text>
+  </svg>

@@ -1,3 +1,4 @@
+import { research } from '../research.mjs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -219,11 +220,43 @@ function renderSvg(elements) {
   </svg>`;
 }
 
+function timeline(id, map) {
+  const { lanes, takeaway } = research[id];
+  const years = [...new Set(lanes.flatMap(l => l.works.map(w => w.year)))].sort();
+  const width = 980 / years.length;
+  const out = [
+    text('heading', 36, 26, 1080, 48, map.title[0].replace('技术地图', ' · 技术演进'), 34, { strokeColor: '#183550' }),
+    text('sub', 38, 90, 1080, 30, '研究范式   /   代表工作与关键机制                                      首次发布年份  →', 18, { strokeColor: '#536880' }),
+    arrow('time', 182, 170, 970)
+  ];
+  years.forEach((year, i) => out.push(text('year'+i, 196 + i*width, 130, 100, 30, String(year), 22, {strokeColor:colors.title})));
+  lanes.forEach((lane, i) => {
+    const y = 195 + i*223;
+    const ink = i ? '#11695e' : '#334f9c';
+    out.push(rectangle('lane'+i, 32, y, 1136, 209, {strokeColor:'#e7edf5',backgroundColor:i ? '#edf9f6':'#f0f5ff'}));
+    out.push(text('label'+i, 48, y+86, 130, 32, lane.label[0], 21, {strokeColor:ink}));
+    years.forEach((year, j) => {
+      const x = 184 + j * width;
+      const works = lane.works.filter(w => w.year === year);
+      works.forEach((w,k) => {
+        const top = y + (works.length === 1 ? 59 : 10+98*k);
+        out.push(rectangle('box'+w.id,x,top,width-14,90,{strokeColor:'#dae6ee',backgroundColor:'#ffffff'}));
+        out.push({...text('work'+w.id,x+12,top+12,width-38,30,w.name,Math.min(20,Math.floor((width-42)/visualLength(w.name))),{strokeColor:ink}), link:'https://arxiv.org/abs/'+w.id});
+        out.push(text('path'+w.id,x+12,top+50,width-38,26,w.path[0],Math.min(17,Math.floor((width-42)/visualLength(w.path[0])))));
+      });
+    });
+  });
+  out.push(text('summary',38,666,1090,110,wrapText(takeaway[0],52),20,{strokeColor:'#324b64'}));
+  return out;
+}
+
 await mkdir(outputDirectory, { recursive: true });
-const requested = new Set(process.argv.slice(2));
+const timelines = process.argv.includes('--timelines');
+const requested = new Set(process.argv.slice(2).filter(arg => arg !== '--timelines'));
 for (const [id, map] of Object.entries(technicalMaps)) {
   if (requested.size && !requested.has(id)) continue;
-  const elements = buildElements(id, map);
+  const elements = timelines ? timeline(id, map) : buildElements(id, map);
+  const name = timelines ? id + '-timeline' : id;
   const document = {
     type: 'excalidraw',
     version: 2,
@@ -235,7 +268,7 @@ for (const [id, map] of Object.entries(technicalMaps)) {
     },
     files: {}
   };
-  await writeFile(path.join(outputDirectory, `${id}.excalidraw`), `${JSON.stringify(document, null, 2)}\n`, 'utf8');
-  await writeFile(path.join(outputDirectory, `${id}.svg`), renderSvg(elements), 'utf8');
+  await writeFile(path.join(outputDirectory, `${name}.excalidraw`), `${JSON.stringify(document, null, 2)}\n`, 'utf8');
+  await writeFile(path.join(outputDirectory, `${name}.svg`), renderSvg(elements), 'utf8');
   console.log(`${id}: ${elements.length} elements`);
 }

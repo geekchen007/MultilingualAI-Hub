@@ -1,6 +1,7 @@
 import { categories, hotScore, rankHotItems, selectItems, safeUrl, toBibtex } from './core.mjs';
 import { t, direction } from './i18n.mjs';
 import { icon } from './icons.mjs';
+import { research } from './research.mjs';
 import { technicalMaps } from './technical-maps.mjs';
 import { subscribeToContentRevisions } from './live-client.mjs';
 import { marked } from './vendor/marked.mjs';
@@ -50,6 +51,7 @@ let liveStatus = 'connecting';
 function readRoute() {
   const [view, query = ''] = location.hash.slice(1).split('?');
   const params = new URLSearchParams(query);
+  mapView = Object.hasOwn(mapViews, params.get('map')) ? params.get('map') : 'history';
   blogArticleId = view === 'blog' ? params.get('article') || '' : '';
   const availableViews = publicSite ? views : [...views, 'saved', 'trash'];
   state.view = availableViews.includes(view) ? view : 'overview';
@@ -65,6 +67,7 @@ function writeRoute() {
   if (state.view === 'blog') return;
   const params = new URLSearchParams();
   if (state.category !== 'all') params.set('direction', state.category);
+  if (state.view === 'overview' && state.category !== 'all' && mapView !== 'history') params.set('map', mapView);
   if (state.query) params.set('q', state.query);
   if (state.collection !== 'all') params.set('source', state.collection);
   if (state.sort !== 'newest') params.set('sort', state.sort);
@@ -197,6 +200,55 @@ function kindLabel(item) {
   return locale === 'en' ? item.kind : ({ paper: '论文', project: '项目', news: '新闻' })[item.kind] || item.kind;
 }
 
+const mapViews = {
+  history: ['技术演进', 'Evolution'],
+  architecture: ['架构概览', 'Architecture'],
+  challenges: ['五大挑战', 'Top 5 challenges'],
+  scores: ['评测与榜单', 'Benchmarks']
+};
+let mapView = 'history';
+
+function reviewSection(id, lang) {
+  const { takeaway, lanes, issues, board } = research[id];
+  const years = [...new Set(lanes.flatMap(lane => lane.works.map(w => w.year)))].sort();
+  const label = (zh, en) => lang ? en : zh;
+  const panel = key => `data-panel="${key}" ${mapView === key ? '' : 'hidden'}`;
+  const source = `https://arxiv.org/html/${board.id}v1#S${board.section}.T${board.table}`;
+  const stamp = '20' + board.id.slice(0, 2) + '-' + board.id.slice(2, 4);
+  const tabs = Object.entries(mapViews).map(([key, names]) =>
+    `<button data-map-view="${key}" aria-pressed="${mapView === key}">${names[lang]}</button>`).join('');
+  const rows = lanes.map(lane => `<tr><th scope="row">${esc(lane.label[lang])}</th>${years.map(year => {
+    const works = lane.works.filter(w => w.year === year);
+    return `<td>${works.map(w => external('https://arxiv.org/abs/' + w.id,
+      `<strong>${esc(w.name)} ↗</strong><span>${esc(w.path[lang])}</span>`, 'milestone')).join('') || '·'}</td>`;
+  }).join('')}</tr>`).join('');
+  return `<div class="review-nav" role="group" aria-label="${label('地图视图','Map views')}">${tabs}</div>
+    <div ${panel('history')}>
+      <p class="review-copy">${esc(takeaway[lang])}</p>
+      <div class="matrix-scroll" tabindex="0" role="region" aria-label="${label('代表工作时间轴','Research timeline')}">
+        <table class="matrix" style="--years:${years.length}">
+          <thead><tr><th scope="col">${label('技术路线','Paradigm')}</th>${years.map(y => `<th scope="col">${y}</th>`).join('')}</tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      <div class="review-foot">${label('年份按预印本首次发布计算，点击工作名称查看原文。','Years mark first preprints. Select a work to read the paper.')}
+      <a href="./docs/technical-maps/${id}-timeline.excalidraw" download>${label('下载可编辑图','Download diagram')} ↓</a></div>
+    </div>
+    <div ${panel('challenges')}>
+      <ol class="review-issues">${issues.map((pair,i) => `<li><b>0${i+1}</b><strong>${esc(pair[lang*2])}</strong><span>${esc(pair[lang*2+1])}</span></li>`).join('')}</ol>
+    </div>
+    <div ${panel('scores')}>
+      <h3 class="review-title">${esc(board.name)}</h3>
+      <p class="review-copy">${esc(board.scope[lang])}</p>
+      <table class="review-board"><thead><tr><th>#</th><th>${label('模型','Model')}</th><th>${esc(board.metric)}</th></tr></thead>
+        <tbody>${board.scores.map(([model,value],i) => `<tr><td>${i+1}</td><th scope="row">${esc(model)}</th><td>${esc(value)}</td></tr>`).join('')}</tbody>
+      </table>
+      <div class="review-foot">${stamp} · ${label('论文榜单快照，非实时总榜','Paper snapshot, not a live ranking')} · ${board.metric.endsWith('↓') ? label('越低越好','Lower is better') : label('越高越好','Higher is better')}
+        ${external(source, label('查看原表','Source table') + ' ' + board.table + ' ↗')}
+      </div>
+    </div>`;
+}
+
 function technicalMapSection(categoryId) {
   const map = technicalMaps[categoryId];
   const category = categories.find(item => item.id === categoryId);
@@ -214,10 +266,13 @@ function technicalMapSection(categoryId) {
         <p>${esc(map.summary[language])}</p></div>
       <div class="technology-map-count"><b>${countDirection(category.id)}</b><span>${locale === 'zh' ? '当前资料信号' : 'active signals'}</span></div>
     </header>
+    ${reviewSection(categoryId, language)}
+    <div data-panel="architecture" ${mapView === "architecture" ? "" : "hidden"}>
     <div class="technology-map-flow">${stages}</div>
     <div class="technology-map-notes">
       <div class="map-notes-head">${icon('book')}<span>${locale === 'zh' ? '选型与验证关注' : 'SELECTION & VALIDATION'}</span></div>
       <ol>${checks}</ol>
+    </div>
     </div>
   </section>`;
 }
@@ -483,6 +538,16 @@ document.addEventListener('change', async event => {
 document.addEventListener('click', async event => {
   const target = event.target.closest('button, a');
   if (!target || target.disabled) return;
+  if (target.dataset.mapView) {
+    mapView = target.dataset.mapView;
+    const map = target.closest('.technology-map');
+    for (const button of map.querySelectorAll('[data-map-view]')) {
+      button.setAttribute('aria-pressed', String(button === target));
+    }
+    for (const panel of map.querySelectorAll('[data-panel]')) panel.hidden = panel.dataset.panel !== mapView;
+    writeRoute();
+    return;
+  }
   if (target.dataset.blogSection) {
     const heading = document.getElementById(target.dataset.blogSection);
     heading?.focus({ preventScroll: true });
@@ -778,4 +843,8 @@ if (publicSite) {
     if (!writable || sync.state !== 'running' || document.hidden) return;
     try { const previous = sync.state; const response = await fetch('/api/sync'); if (!response.ok) return; sync = await response.json(); renderSync(); if (previous === 'running' && sync.state !== 'running') await refresh(); } catch { /* The next poll retries without losing current content. */ }
   }, 2000);
+}
+
+if (state.view === 'overview' && state.category !== 'all') {
+  requestAnimationFrame(() => $('.technology-map')?.scrollIntoView({ block: 'start' }));
 }
