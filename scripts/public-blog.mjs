@@ -12,6 +12,11 @@ const editions = {
   'field-notes-06': '从平行语料清洗到后训练，数据配比应随训练阶段调整。本文整理公开数据、模型配方和不同阶段的工程取舍。',
   'field-notes-07': '通用多语言模型与翻译专用模型的训练目标不同。本文对照 Qwen 与 Seed，讨论词表、语料、容量分配和逐语言评测。',
 };
+const shelves = [
+  { id: 'translation', title: '文本翻译与多语言模型', posts: ['field-notes-05', 'field-notes-06', 'field-notes-07'] },
+  { id: 'speech', title: '语音智能', posts: ['field-notes-01'] },
+  { id: 'vision', title: '图像文字与翻译', posts: ['field-notes-03'] },
+];
 const escape = input => String(input ?? '').replace(/[&<>"']/gu,
   character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]);
 
@@ -61,6 +66,26 @@ function renderArticleBody(body) {
   };
   const html = new Marked({ renderer, gfm: true }).parse(body);
   return { html, sections };
+}
+
+function renderShelf({ id, title, posts }, entries) {
+  const rows = posts.map(postId => {
+    const post = entries.get(postId);
+    return `<li><article class="blog-index-card">
+      <h3><a href="./${escape(post.id)}.html">${escape(post.titleZh)} <span aria-hidden="true">↗</span></a></h3>
+      <p class="blog-index-description">${escape(post.summaryZh)}</p>
+      <ul class="blog-row-meta" aria-label="文章信息">
+        ${post.topics.map(topic => `<li>${escape(topic)}</li>`).join('')}
+        <li class="blog-duration">约 ${Math.ceil(post.wordCount / 400)} 分钟</li>
+      </ul>
+    </article></li>`;
+  }).join('\n');
+  return `<section class="blog-shelf blog-shelf-${id}" id="${id}" aria-labelledby="${id}-heading">
+    <div class="blog-shelf-heading">
+      <h2 id="${id}-heading">${title}</h2><span>${posts.length} 篇</span>
+    </div>
+    <ul class="blog-index-list">${rows}</ul>
+  </section>`;
 }
 
 export async function exportPublicBlog() {
@@ -113,6 +138,7 @@ export async function exportPublicBlog() {
     return { id, titleZh, titleEn, summaryZh, summaryEn, categoryZh, categoryEn, topics, wordCount,
       languageLabel: '中文原文 · Chinese original', page: `./blog/${filename}` };
   }));
+  const publishedById = new Map(published.map(post => [post.id, post]));
   const index = `<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -121,7 +147,7 @@ export async function exportPublicBlog() {
   <meta name="description" content="多语言语音、机器翻译与多模态智能的技术综述与专题文章。">
   <title>技术博客 · 多语言智能先知系统</title>
   <link rel="icon" href="../favicon.svg?v=globe2" type="image/svg+xml" sizes="any">
-  <link rel="stylesheet" href="./article.css">
+  <link rel="stylesheet" href="./article.css?v=edition2">
 </head>
 <body>
   <header class="article-bar">
@@ -130,17 +156,17 @@ export async function exportPublicBlog() {
   </header>
   <main class="blog-index">
     <header class="blog-index-head">
-      <h1>技术博客</h1>
-      <p>多语言语音、机器翻译与多模态智能的综述和专题。</p>
+      <div>
+        <h1>技术博客</h1>
+        <p>多语言智能的技术综述与专题研究</p>
+      </div>
+      <nav class="blog-index-topics" aria-label="浏览专题">
+        ${shelves.map(({ id, title }) => `<a href="#${id}">${title}</a>`).join('')}
+      </nav>
     </header>
-    <ul class="blog-index-list">
-      ${published.map(post => `<li><article class="blog-index-card">
-        <p class="article-meta"><span>${escape(post.categoryZh)}</span><span>约 ${Math.ceil(post.wordCount / 400)} 分钟</span></p>
-        <h2><a href="./${escape(post.id)}.html">${escape(post.titleZh)}</a></h2>
-        <p class="article-alternate" lang="en">${escape(post.titleEn)}</p>
-        <p class="blog-index-description">${escape(post.summaryZh)}</p>
-      </article></li>`).join('\n')}
-    </ul>
+    <div class="blog-index-layout">
+      ${shelves.map(shelf => renderShelf(shelf, publishedById)).join('\n')}
+    </div>
   </main>
 </body>
 </html>
