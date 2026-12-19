@@ -1,3 +1,4 @@
+import { communityData } from './scripts/community-data.mjs';
 import { categories } from './core.mjs';
 import http from 'node:http';
 import { readFile, writeFile } from 'node:fs/promises';
@@ -15,6 +16,7 @@ const port = Number(process.env.PORT || 4173);
 const store = new LibraryStore(directory);
 const contentFile = process.env.LINGUA_CONTENT_FILE || path.join(root, 'data/content.json');
 const contentStore = new ContentStore(contentFile);
+let localCommunity;
 let lastContentRevision = '';
 const sync = new SyncManager(directory, progress => new Promise((resolve, reject) => {
   const child = spawn(process.execPath, ['scripts/sync-worker.mjs'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], windowsHide: true });
@@ -45,7 +47,7 @@ await sync.init();
 try { lastContentRevision = (await contentStore.revision()).revision; }
 catch { /* The content error is reported when a client requests content. */ }
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8' };
-const publicFiles = new Set(['index.html', 'styles.css', 'observatory.css', 'atmosphere.css', 'app.mjs', 'core.mjs', 'i18n.mjs', 'icons.mjs', 'technical-maps.mjs', 'research.mjs', 'data/leaderboards.json', 'docs/technical-maps/edit.excalidraw', ...categories.map(({ id }) => `docs/technical-maps/${id}-timeline.excalidraw`), 'live-client.mjs', 'favicon.svg', 'data/content.json', 'data/blog-posts.json', 'vendor/marked.mjs', 'data/SOURCE-LICENSE.txt', 'data/SOURCE-NOTICE.md']);
+const publicFiles = new Set(['index.html', 'community.html', 'community.css', 'community.mjs', 'paper-trends.mjs', 'data/community.json', 'styles.css', 'observatory.css', 'atmosphere.css', 'app.mjs', 'core.mjs', 'i18n.mjs', 'icons.mjs', 'technical-maps.mjs', 'research.mjs', 'data/leaderboards.json', 'docs/technical-maps/edit.excalidraw', ...categories.map(({ id }) => `docs/technical-maps/${id}-timeline.excalidraw`), 'live-client.mjs', 'favicon.svg', 'data/content.json', 'data/blog-posts.json', 'vendor/marked.mjs', 'data/SOURCE-LICENSE.txt', 'data/SOURCE-NOTICE.md']);
 const headers = {
   'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff',
   'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",
@@ -134,6 +136,13 @@ const server = http.createServer(async (request, response) => {
       return;
     }
     const relative = decodeURIComponent(url.pathname).replace(/^\//u, '') || 'index.html';
+    if (relative === 'data/community.json') {
+      localCommunity ??= communityData(root);
+      const data = await localCommunity;
+      response.writeHead(200, { 'Content-Type': mime['.json'] });
+      response.end(JSON.stringify(data));
+      return;
+    }
     if (!publicFiles.has(relative)) { response.writeHead(404); response.end('Not found'); return; }
     const bytes = await readFile(path.join(root, relative));
     response.writeHead(200, { ...headers, 'Content-Type': mime[path.extname(relative)] || 'application/octet-stream' });

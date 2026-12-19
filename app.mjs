@@ -1,3 +1,4 @@
+import { paperTrend, paperTerms, isPaperDate, matchesPaperTrend } from './paper-trends.mjs';
 import { categories, hotScore, rankHotItems, selectItems, safeUrl, toBibtex } from './core.mjs';
 import { t, direction } from './i18n.mjs';
 import { icon } from './icons.mjs';
@@ -23,7 +24,7 @@ const publicSite = document.documentElement.dataset.publicSite === 'true';
 const blogHref = publicSite ? './blog/' : '#blog';
 const views = ['overview', 'news', 'ranking', 'papers', 'projects', 'blog'];
 const kinds = { papers: 'paper', projects: 'project', news: 'news' };
-const state = { view: 'overview', category: 'all', query: '', collection: 'all', type: 'all', sort: 'newest', codeOnly: false, unreadOnly: false, page: 1 };
+const state = { view: 'overview', category: 'all', query: '', from: '', through: '', term: '', collection: 'all', type: 'all', sort: 'newest', codeOnly: false, unreadOnly: false, page: 1 };
 const pageSize = 20;
 let content = { items: [] };
 let blogPosts = [];
@@ -57,6 +58,9 @@ function readRoute() {
   state.view = availableViews.includes(view) ? view : 'overview';
   state.category = categories.some(item => item.id === params.get('direction')) ? params.get('direction') : 'all';
   state.query = params.get('q') || '';
+  state.from = isPaperDate(params.get('from')) ? params.get('from') : '';
+  state.through = isPaperDate(params.get('through')) ? params.get('through') : '';
+  state.term = Object.hasOwn(paperTerms, params.get('term')) ? params.get('term') : '';
   state.collection = ['local', 'hub', 'online', 'selected'].includes(params.get('source')) ? params.get('source') : 'all';
   state.sort = ['newest', 'oldest', 'title', 'stars', 'updated', 'added'].includes(params.get('sort')) ? params.get('sort') : state.view === 'projects' ? 'stars' : 'newest';
   state.type = ['paper', 'project', 'news'].includes(params.get('type')) ? params.get('type') : 'all';
@@ -69,6 +73,9 @@ function writeRoute() {
   if (state.category !== 'all') params.set('direction', state.category);
   if (state.view === 'overview' && state.category !== 'all' && mapView !== 'history') params.set('map', mapView);
   if (state.query) params.set('q', state.query);
+  for (const filter of ['from', 'through', 'term']) {
+    if (state.view === 'papers' && state[filter]) params.set(filter, state[filter]);
+  }
   if (state.collection !== 'all') params.set('source', state.collection);
   if (state.sort !== 'newest') params.set('sort', state.sort);
   if (state.type !== 'all') params.set('type', state.type);
@@ -443,6 +450,35 @@ function renderBlogArticle(post) {
   </section>`;
 }
 
+let trendDays = 90;
+function paperTrendSection() {
+  const result = paperTrend(activeItems(), categories, trendDays);
+  if (!result) return '';
+  const zh = locale === 'zh';
+  const max = Math.max(1, ...result.directions.flatMap(row => [row.current, row.previous]));
+  const paperLink = (key, value) => '#papers?' + new URLSearchParams({
+    from: result.from, through: result.through, [key]: value,
+  });
+  return `<section class="paper-trends">
+    <div class="trend-heading"><div><h2>${zh ? '论文往哪走' : 'Where research is heading'}</h2>
+    <p>${result.from} – ${result.through} · ${zh ? '近' : 'Last '}${trendDays}${zh ? ' 天' : ' days'} · ${result.recent} ${zh ? '篇论文' : 'papers'}</p></div>
+    <label>${zh ? '时间范围' : 'Date range'} <select id="trend-days">${[30,90,180].map(days =>
+      `<option value="${days}" ${trendDays === days ? 'selected' : ''}>${days} ${zh ? '天' : 'days'}</option>`).join('')}</select></label></div>
+    <div class="trend-panels">
+      <div class="trend-direction">
+        <p class="trend-legend">${zh ? '本期 / 前一期（同等天数）' : 'Current / preceding period (same length)'}</p>
+        ${result.directions.map(({id,color,current,previous}) => `<a href="${paperLink('direction',id)}" class="trend-row" style="--direction-ink:${color}" aria-label="${esc(D(id))}: ${current} / ${previous}">
+          <strong>${esc(D(id))}</strong><div class="trend-bars"><i style="width:${current/max*100}%"></i><i style="width:${previous/max*100}%"></i></div><span>${current} / ${previous}</span></a>`).join('')}
+      </div>
+      <div class="trend-terms"><h3>${zh ? '论文热词云' : 'Paper keyword cloud'}</h3>
+        <div class="trend-cloud">${result.terms.map(({id,count}) => `<a href="${paperLink('term',id)}" style="--term-size:${(0.85 + 1.2*Math.sqrt(count/result.terms[0].count)).toFixed(2)}rem">
+          ${esc(paperTerms[id][zh ? 0 : 1])} <small>${count}</small></a>`).join('') || (zh ? '本期暂无匹配热词' : 'No tracked terms in this period')}</div>
+      </div>
+    </div>
+    <p class="trend-note">${zh ? '时间范围截至站内最新论文日期，按发布日期或 arXiv 公告日期计。论文可归入多个方向。热词统计匹配中英文标题的论文数。' : 'Periods end on the latest paper date in the archive and use publication or arXiv announcement dates. A paper may belong to multiple areas. Keywords count matches in Chinese and English titles.'}</p>
+  </section>`;
+}
+
 function render() {
   document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en';
   document.title = `${T('brand')} · ${T('title')}`;
@@ -464,6 +500,7 @@ function render() {
       ${state.view === 'overview' && state.category === 'all' ? dailySignals() : ''}
       ${state.view === 'blog' ? renderBlog() : ''}
       ${state.view === 'overview' ? `<section class="direction-grid" aria-label="${T('research')}">${categories.map(category => `<button class="direction-card ${state.category === category.id ? 'active' : ''}" data-category="${category.id}" style="--category-color:${category.color}" aria-pressed="${state.category === category.id}"><div class="direction-top">${icon(category.id)}<span class="direction-code">${category.short}</span></div><h3>${D(category.id)}</h3><p><b>${countDirection(category.id)}</b><span>${T('total')}</span></p><span class="direction-map-label">${locale === 'zh' ? '地图 →' : 'MAP →'}</span></button>`).join('')}</section>` : ''}
+      ${state.view === 'overview' && state.category === 'all' ? paperTrendSection() : ''}
       ${state.view === 'overview' && state.category !== 'all' ? technicalMapSection(state.category) : ''}
       ${state.view === 'ranking' ? rankingOverview() : ''}
       <div class="content-layout" ${state.view === 'blog' ? 'hidden' : ''}><section class="content-section" id="results" tabindex="-1"><div class="section-heading"><div><span class="section-mark"></span><h2>${T(state.view === 'overview' ? 'library' : state.view)}</h2><span id="result-count" class="count"></span></div><button class="text-button" id="export-button">${T('export')}</button></div>
@@ -472,7 +509,11 @@ function render() {
         <div id="active-filter"></div><div class="batch-bar" id="batch-bar"></div><div class="item-list" id="item-list" aria-live="polite"></div><div class="pagination" id="pagination"></div>
       </section><aside class="right-rail"><section class="rail-card"><div class="rail-heading"><h2>${T('research')}</h2><span>${T('total')} ${total}</span></div>${categories.map(category => `<div class="coverage-row"><div class="coverage-label"><span>${D(category.id)}</span><strong>${countDirection(category.id)}</strong></div><div class="coverage-bar" style="--category-color:${category.color}"><i style="width:${countDirection(category.id) / Math.max(1, ...categories.map(item => countDirection(item.id))) * 100}%"></i></div></div>`).join('')}<p class="rail-note">${T('statsHint')}</p></section>
         <section class="rail-card reading-card"><div class="rail-heading"><h2>${T('readingTitle')}</h2>${icon('book')}</div><p>${T('readingCopy')}</p><a class="secondary-button" href="#saved">${T('saved')}<span>${library.saved.length}</span></a><small>${T('persisted')}</small></section><section class="source-note"><h3>${T('sourceTitle')}</h3><p>${T('sourceCopy')}</p><button class="text-button" data-about>${T('about')}</button></section>
-      </aside></div><footer>${T('brand')} · MULTILINGUAL INTELLIGENCE FORESIGHT SYSTEM<span>${T('footer')}</span></footer>
+      </aside></div><footer>${T('brand')} · MULTILINGUAL INTELLIGENCE FORESIGHT SYSTEM<span>${T('footer')}</span><nav class="community-footer" aria-label="${locale === 'en' ? 'Community' : '社区'}">${[
+    ['visitors', '访客星球', 'Visitor planet'], ['feedback', '反馈', 'Feedback'],
+    ['thanks', '致谢', 'Acknowledgements'], ['changes', '更新日志', 'Changelog'],
+    ['subscribe', '邮件订阅', 'Email subscription']
+  ].map(([id, zh, en]) => `<a href="./community.html?lang=${locale}#${id}">${locale === 'en' ? en : zh}</a>`).join('')}</nav></footer>
     </main></div><dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow">${locale === 'zh' ? 'INTELLIGENCE DOSSIER · 情报档案' : 'INTELLIGENCE DOSSIER'}</span><button class="icon-button" data-close aria-label="${T('close')}">${icon('close')}</button></div><div id="dialog-content"></div></dialog><div id="toast" class="toast" role="status"></div>`;
   syncCardSignature = ''; renderSync(); renderResults();
 }
@@ -499,14 +540,19 @@ function card(item, position = 0, featured = false) {
 function renderResults() {
   const base = content.items.filter(item => state.view === 'trash' ? Boolean(library.deleted[item.id]) : !library.deleted[item.id]);
   const unread = state.unreadOnly ? base.filter(item => !library.read.includes(item.id)) : base;
-  const selected = selectItems(unread, { ...state, locale, kind: kinds[state.view] || (state.type !== 'all' ? state.type : undefined), savedOnly: state.view === 'saved', saved: library.saved });
+  const trendFiltered = state.view === 'papers' && (state.term || state.from || state.through)
+    ? unread.filter(item => matchesPaperTrend(item, state)) : unread;
+  const selected = selectItems(trendFiltered, { ...state, locale, kind: kinds[state.view] || (state.type !== 'all' ? state.type : undefined), savedOnly: state.view === 'saved', saved: library.saved });
   matches = state.view === 'ranking' ? rankHotItems(selected) : selected;
   const pages = Math.max(1, Math.ceil(matches.length / pageSize));
   state.page = Math.min(state.page, pages);
   visible = matches.slice((state.page - 1) * pageSize, state.page * pageSize);
   $('#result-count').textContent = matches.length;
   $('#export-button').disabled = !matches.length;
-  $('#active-filter').innerHTML = state.category !== 'all' || state.query || state.collection !== 'all' || state.unreadOnly || state.codeOnly ? `<div class="filter-chip">${esc(state.category === 'all' ? T('results') : D(state.category))}<button data-reset aria-label="${T('clearFilters')}">${icon('close')}</button></div>` : '';
+  const trendFilter = state.view === 'papers'
+    ? [state.term ? paperTerms[state.term][locale === 'en' ? 1 : 0] : '', state.from, state.through].filter(Boolean).join(' · ')
+    : '';
+  $('#active-filter').innerHTML = trendFilter || state.category !== 'all' || state.query || state.collection !== 'all' || state.unreadOnly || state.codeOnly ? `<div class="filter-chip">${esc(trendFilter || (state.category === 'all' ? T('results') : D(state.category)))}<button data-reset aria-label="${T('clearFilters')}">${icon('close')}</button></div>` : '';
   if (!visible.length) $('#item-list').innerHTML = `<div class="empty-state">${icon(state.view === 'trash' ? 'trash' : 'search')}<h3>${T(state.view === 'trash' ? 'emptyTrash' : state.view === 'saved' ? 'emptySaved' : 'empty')}</h3><p>${T(state.view === 'trash' ? 'trashHelp' : state.view === 'saved' ? 'savedHelp' : 'emptyHelp')}</p><button data-reset>${T('clearFilters')}</button></div>`;
   else {
     const leadIndex = state.view === 'overview' && state.category === 'all' && state.type === 'all' && !state.query ? 0 : -1;
@@ -575,6 +621,12 @@ document.addEventListener('input', event => {
   if (event.target.id === 'blog-search') { blogQuery = event.target.value; updateBlogResults(); }
 });
 document.addEventListener('change', async event => {
+  if (event.target.id === 'trend-days') {
+    trendDays = Number(event.target.value);
+    $('.paper-trends').outerHTML = paperTrendSection();
+    $('#trend-days').focus({ preventScroll: true });
+    return;
+  }
   const target = event.target;
   if (target.id === 'language') {
     locale = target.value === 'en' ? 'en' : 'zh';
@@ -672,7 +724,7 @@ document.addEventListener('click', async event => {
   if (target.hasAttribute('data-about')) { about(); return; }
   if (target.hasAttribute('data-sync-details')) { showSyncDetails(); return; }
   if (target.hasAttribute('data-reset')) {
-    Object.assign(state, { category: 'all', query: '', collection: 'all', type: 'all', sort: 'newest', codeOnly: false, unreadOnly: false, page: 1 });
+    Object.assign(state, { category: 'all', query: '', from: '', through: '', term: '', collection: 'all', type: 'all', sort: 'newest', codeOnly: false, unreadOnly: false, page: 1 });
     selected.clear(); render(); writeRoute(); return;
   }
   if (target.dataset.page) { state.page = Number(target.dataset.page); renderResults(); $('#results').scrollIntoView({ block: 'start' }); return; }
@@ -696,6 +748,7 @@ window.addEventListener('hashchange', () => {
   selected.clear();
   if (loading) return;
   render();
+  if (state.view === 'papers' && (state.term || state.from)) $('#results')?.scrollIntoView();
   if (wasBlog || state.view === 'blog') {
     $('#blog-content')?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });

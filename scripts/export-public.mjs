@@ -1,3 +1,4 @@
+import { writeCommunityData } from './community-data.mjs';
 import { categories } from '../core.mjs';
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -31,7 +32,7 @@ const items = content.items
   });
 
 const assets = [
-  'styles.css', 'observatory.css', 'atmosphere.css', 'app.mjs', 'core.mjs',
+  'community.html', 'community.css', 'community.mjs', 'paper-trends.mjs', 'styles.css', 'observatory.css', 'atmosphere.css', 'app.mjs', 'core.mjs',
   'i18n.mjs', 'icons.mjs', 'technical-maps.mjs', 'research.mjs', 'data/leaderboards.json', 'docs/technical-maps/edit.excalidraw', ...categories.map(({ id }) => `docs/technical-maps/${id}-timeline.excalidraw`), 'live-client.mjs', 'favicon.svg',
   'vendor/marked.mjs', 'data/SOURCE-LICENSE.txt', 'data/SOURCE-NOTICE.md',
 ];
@@ -41,6 +42,7 @@ const snapshot = { source: 'Multilingual Intelligence Foresight System', generat
 await Promise.all([
   ...assets.map(file => copyFile(path.join(root, file), path.join(output, file))),
   writePublicSnapshot(snapshot),
+  writeCommunityData(path.join(output, 'data/community.json'), root),
   writeFile(path.join(output, '.nojekyll'), ''),
 ]);
 console.log(`Public preview: ${output} (${items.length} entries)`);
