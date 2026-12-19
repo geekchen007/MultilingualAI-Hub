@@ -1,4 +1,8 @@
 import { readFile, writeFile } from 'node:fs/promises';
+import { categories } from '../core.mjs';
+import { icon } from '../icons.mjs';
+import { t, direction } from '../i18n.mjs';
+import { globalAtlas, productBriefSection } from '../home-overview.mjs';
 
 const template = new URL('../index.html', import.meta.url);
 const output = new URL('../.local/public-site/', import.meta.url);
@@ -7,20 +11,33 @@ const escape = value => String(value ?? '').replace(/[&<>"']/gu,
 
 export async function writePublicSnapshot(snapshot) {
   const source = await readFile(template, 'utf8');
-  const recent = snapshot.items.filter(item => item.kind === 'paper')
-    .sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 5);
-  const firstView = `<main class="startup-content startup-research">
-    <h1>全球多语言智能研究</h1>
-    <h2>近期论文</h2>
-    <ul>${recent.map(item => `<li><article class="item-card">
-      <h3 class="item-title"><a href="#papers?q=${escape(encodeURIComponent(item.titleEn || item.title))}">${escape(item.titleZh || item.title)}</a></h3>
-      <p class="item-summary">${escape(item.summaryZh || item.summary || item.summaryEn)}</p>
-    </article></li>`).join('')}</ul>
-  </main>`;
+  const nav = ['overview', 'news', 'ranking', 'papers', 'projects', 'blog'].map(view =>
+    `<a href="${view === 'blog' ? './blog/?v=home3' : `#${view}`}"${view === 'overview' ? ' class="active" aria-current="page"' : ''}>${t('zh', view)}</a>`).join('');
+  const directions = categories.map(({ id, color }) => `<a class="category-button" href="#overview?direction=${id}">
+    <span class="category-icon" style="--category-color:${color}">${icon(id)}</span>
+    <span>${escape(direction('zh', id))}</span>
+    <span class="nav-count">${snapshot.items.filter(item => item.categories.includes(id)).length}</span>
+  </a>`).join('');
+  const firstView = `<div class="layout startup-layout">
+    <aside class="sidebar">
+      <div class="sidebar-label">${t('zh', 'research')}<span>RESEARCH</span></div>
+      <nav aria-label="${t('zh', 'research')}">
+        <a class="category-button active" href="#overview">${icon('grid')}<span>${t('zh', 'allDirections')}</span><span class="nav-count">${snapshot.items.length}</span></a>
+        ${directions}
+      </nav>
+    </aside>
+    <main>
+      <div class="page-heading"><div><div class="eyebrow">MULTILINGUAL INTELLIGENCE FORESIGHT SYSTEM · GLOBAL SIGNALS</div>
+        <h1>${t('zh', 'headline')}</h1><p>${t('zh', 'subhead')}</p>
+      </div></div>
+      ${globalAtlas(snapshot.items, 'zh', '#papers')}
+      ${productBriefSection(snapshot.items, 'zh')}
+    </main>
+  </div>`;
   const embedded = JSON.stringify(snapshot).replaceAll('<', '\\u003c');
   const page = source.replace('<html ', '<html data-public-site="true" ')
     .replace('class="startup-preview" aria-busy="true"', 'class="startup-preview"')
-    .replace('<header class="header startup-header">', '<header class="header startup-header"><a class="startup-blog-link" href="./blog/?v=ui4">技术博客</a>')
+    .replace('</header>', `<nav class="top-nav" aria-label="${t('zh', 'research')}">${nav}</nav></header>`)
     .replace('<!-- public-first-view -->', () => firstView)
     .replace('</body>', () => `<script type="application/json" id="public-snapshot">${embedded}</script>\n  </body>`);
   await Promise.all([

@@ -1,0 +1,43 @@
+:root {
+  --reading-text: 1rem;
+  --reading-leading: 1.75;
+  --reading-page: clamp(2.125rem, 3.5vw, 3.375rem);
+  --reading-section: 1.5rem;
+  --reading-entry: 1.25rem;
+  --reading-subheading: 1.125rem;
+}
+
+:is(.page-heading h1, .blog-index-head h1, .article-hero h1, #community h1) {
+  font-size: var(--reading-page);
+  line-height: 1.2;
+}
+
+:is(.page-heading p, .item-summary, .item-card.is-featured .item-summary,
+    .blog-card p, .blog-index-head p, .blog-index-description, .article-lead,
+    .article-alternate, .article-body, .article-table table, .blog-article-body,
+    .review-copy, .review-issues span, .milestone span, .edit-frontier p,
+    .dialog-summary, .insight-box p, .atlas-copy > p,
+    #community section p, #community section ol, .home-products article p) {
+  font-size: var(--reading-text);
+  line-height: var(--reading-leading);
+}
+
+:is(.blog-shelf-heading h2, .article-body h2, .blog-article-body h2,
+    .daily-signals-head h2, .section-heading h2, #community section h2, .home-products h2) {
+  font-size: var(--reading-section);
+  line-height: 1.35;
+}
+
+:is(.item-title, .blog-card .item-title, .blog-index-card h3,
+    .article-body h3, .blog-article-body h3, .review-title, .home-products h3) {
+  font-size: var(--reading-entry);
+  line-height: 1.4;
+}
+
+:is(.article-body, .blog-article-body) :is(h4, h5, h6) {
+  font-size: var(--reading-subheading);
+}
+
+@media (max-width: 570px) {
+  :root { --reading-page: 1.875rem; }
+}
