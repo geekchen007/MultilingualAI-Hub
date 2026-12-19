@@ -37,6 +37,7 @@ messages.local = ['个人研究记录', 'Personal research history'];
 messages.localPapers = ['{n} 篇个人研究记录论文', '{n} papers from personal research history'];
 messages.blogTitle = ['个人技术博客 · 综述与专题', 'Technical Blog · Reviews & Special Topics'];
 messages.blogSubhead = ['围绕多语言语音、翻译与多模态技术的长篇研究笔记。', 'Long-form research notes on multilingual speech, translation, and multimodal AI.'];
+messages.selectedPapers = ['代表论文精选', 'Selected papers'];
 
 export function t(locale, key, values = {}) {
   const value = messages[key]?.[locale === 'en' ? 1 : 0] ?? key;

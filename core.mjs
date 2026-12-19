@@ -40,7 +40,8 @@ export function selectItems(items, options = {}) {
     const text = `${item.title} ${item.titleEn || ''} ${item.titleZh || ''} ${item.summary || ''} ${item.summaryEn || ''} ${item.summaryZh || ''} ${(item.authors || []).join(' ')} ${item.repository || ''} ${item.github?.ownerName || ''} ${(item.insight?.affiliations || []).map(value => `${value.zh} ${value.en}`).join(' ')}`.toLocaleLowerCase();
     return (!options.kind || item.kind === options.kind)
       && (!options.category || options.category === 'all' || item.categories.includes(options.category))
-      && (!options.collection || options.collection === 'all' || item.collection === options.collection)
+      && (!options.collection || options.collection === 'all'
+        || (options.collection === 'selected' ? item.curated === true : item.collection === options.collection))
       && (!options.codeOnly || Boolean(item.codeUrl))
       && (!options.savedOnly || (options.saved || []).includes(item.id))
       && words.every(word => text.includes(word));

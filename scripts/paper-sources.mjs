@@ -10,7 +10,7 @@ export function repositoryLink(text) {
   return { repository, codeUrl: `https://github.com/${repository}`, codeOrigin: 'author-abstract' };
 }
 
-export function parseArxivFeed(xml, now = new Date().toISOString()) {
+export function parseArxivFeed(xml, now = new Date().toISOString(), curatedCategories = {}) {
   const output = [];
   for (const match of xml.matchAll(/<entry>([\s\S]*?)<\/entry>/gu)) {
     const entry = match[1];
@@ -19,7 +19,7 @@ export function parseArxivFeed(xml, now = new Date().toISOString()) {
     if (!rawId) continue;
     const title = field('title');
     const abstract = field('summary');
-    const categories = historyCategories(`${title} ${abstract}`);
+    const categories = curatedCategories[rawId] || historyCategories(`${title} ${abstract}`);
     if (!categories.length) continue;
     const excerpt = abstract.split(/\s+/u).slice(0, 20).join(' ');
     output.push({
