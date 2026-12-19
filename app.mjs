@@ -18,7 +18,8 @@ const external = (url, label, className = '') => safeUrl(url) ? `<a class="${cla
 const date = value => value ? new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'zh-CN', { year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(value.length === 4 ? `${value}-01-01` : value)) : T('notProvided');
 const title = item => locale === 'zh' ? item.titleZh || item.title : item.titleEn || item.title;
 const summary = item => locale === 'zh' ? item.insight?.summaryZh || item.summaryZh || item.summary : item.insight?.summaryEn || item.summaryEn || item.github?.descriptionEn || T('synopsisPending');
-const views = ['overview', 'news', 'ranking', 'papers', 'projects', 'blog'];
+const publicSite = document.documentElement.dataset.publicSite === 'true';
+const views = ['overview', 'news', 'ranking', 'papers', 'projects', ...(publicSite ? [] : ['blog'])];
 const kinds = { papers: 'paper', projects: 'project', news: 'news' };
 const state = { view: 'overview', category: 'all', query: '', collection: 'all', type: 'all', sort: 'newest', codeOnly: false, unreadOnly: false, page: 1 };
 const pageSize = 20;
@@ -49,7 +50,8 @@ function readRoute() {
   const [view, query = ''] = location.hash.slice(1).split('?');
   const params = new URLSearchParams(query);
   blogArticleId = view === 'blog' ? params.get('article') || '' : '';
-  state.view = [...views, 'saved', 'trash'].includes(view) ? view : 'overview';
+  const availableViews = publicSite ? views : [...views, 'saved', 'trash'];
+  state.view = availableViews.includes(view) ? view : 'overview';
   state.category = categories.some(item => item.id === params.get('direction')) ? params.get('direction') : 'all';
   state.query = params.get('q') || '';
   state.collection = ['local', 'hub', 'online'].includes(params.get('source')) ? params.get('source') : 'all';
@@ -158,7 +160,7 @@ function globalAtlas() {
 function dailySignals() {
   const items = rankHotItems(activeItems().filter(item => item.kind !== 'project')).slice(0, 5);
   if (!items.length) return '';
-  const liveText = liveStatus === 'live'
+  const liveText = publicSite ? (locale === 'zh' ? '公开归档' : 'PUBLIC ARCHIVE') : liveStatus === 'live'
     ? (locale === 'zh' ? '实时归档同步' : 'LIVE ARCHIVE SYNC')
     : liveStatus === 'reconnecting'
       ? (locale === 'zh' ? '正在重连归档' : 'RECONNECTING')
@@ -724,22 +726,37 @@ function initAtmosphere() {
 }
 
 initAtmosphere();
-try {
-  const response = await fetch('/data/blog-posts.json');
-  if (response.ok) blogPosts = (await response.json()).posts || [];
-} catch { /* The blog remains available with an empty state if its archive is offline. */ }
-readRoute(); render(); await refresh(true);
-const closeLiveRevisions = subscribeToContentRevisions({
-  getRevision: () => contentRevision,
-  onChange: () => refresh(),
-  onStatus: status => {
-    liveStatus = status;
-    updateLiveRefresh();
+if (publicSite) {
+  readRoute();
+  try {
+    const response = await fetch('./data/content.json');
+    if (!response.ok) throw new Error('archive_unavailable');
+    content = await response.json();
+    loading = false;
+    render();
+  } catch {
+    loading = false;
+    render();
+    $('#item-list').textContent = T('loadFailed');
   }
-});
-window.addEventListener('beforeunload', closeLiveRevisions, { once: true });
-setInterval(() => { if (!document.hidden) refresh(); }, 30000);
-setInterval(async () => {
-  if (!writable || sync.state !== 'running' || document.hidden) return;
-  try { const previous = sync.state; const response = await fetch('/api/sync'); if (!response.ok) return; sync = await response.json(); renderSync(); if (previous === 'running' && sync.state !== 'running') await refresh(); } catch { /* The next poll retries without losing current content. */ }
-}, 2000);
+} else {
+  try {
+    const response = await fetch('/data/blog-posts.json');
+    if (response.ok) blogPosts = (await response.json()).posts || [];
+  } catch { /* The blog remains available with an empty state if its archive is offline. */ }
+  readRoute(); render(); await refresh(true);
+  const closeLiveRevisions = subscribeToContentRevisions({
+    getRevision: () => contentRevision,
+    onChange: () => refresh(),
+    onStatus: status => {
+      liveStatus = status;
+      updateLiveRefresh();
+    }
+  });
+  window.addEventListener('beforeunload', closeLiveRevisions, { once: true });
+  setInterval(() => { if (!document.hidden) refresh(); }, 30000);
+  setInterval(async () => {
+    if (!writable || sync.state !== 'running' || document.hidden) return;
+    try { const previous = sync.state; const response = await fetch('/api/sync'); if (!response.ok) return; sync = await response.json(); renderSync(); if (previous === 'running' && sync.state !== 'running') await refresh(); } catch { /* The next poll retries without losing current content. */ }
+  }, 2000);
+}
