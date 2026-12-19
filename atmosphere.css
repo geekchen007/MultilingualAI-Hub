@@ -1,7 +1,7 @@
 @charset "UTF-8";
 
 [data-public-site] :is(.service-banner, .sidebar-sync, .sidebar-bottom, .reading-card, .batch-bar, .card-controls, .note-editor),
-[data-public-site] .saved-nav:is([href="#blog"], [href="#saved"], [href="#trash"]),
+[data-public-site] .saved-nav:is([href="#saved"], [href="#trash"]),
 [data-public-site] .item-actions :is([data-read], [data-trash]),
 [data-public-site] .code-check:has(#unread-only) { display: none; }
 

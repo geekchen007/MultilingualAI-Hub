@@ -19,7 +19,7 @@ const date = value => value ? new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' 
 const title = item => locale === 'zh' ? item.titleZh || item.title : item.titleEn || item.title;
 const summary = item => locale === 'zh' ? item.insight?.summaryZh || item.summaryZh || item.summary : item.insight?.summaryEn || item.summaryEn || item.github?.descriptionEn || T('synopsisPending');
 const publicSite = document.documentElement.dataset.publicSite === 'true';
-const views = ['overview', 'news', 'ranking', 'papers', 'projects', ...(publicSite ? [] : ['blog'])];
+const views = ['overview', 'news', 'ranking', 'papers', 'projects', 'blog'];
 const kinds = { papers: 'paper', projects: 'project', news: 'news' };
 const state = { view: 'overview', category: 'all', query: '', collection: 'all', type: 'all', sort: 'newest', codeOnly: false, unreadOnly: false, page: 1 };
 const pageSize = 20;
@@ -268,7 +268,7 @@ function renderMarkdown(markdown) {
 }
 
 function renderBlog() {
-  const article = blogPosts.find(post => post.id === blogArticleId);
+  const article = blogPosts.find(post => post.id === blogArticleId && post.body);
   if (article) return renderBlogArticle(article);
   const query = blogQuery.trim().toLocaleLowerCase();
   const posts = blogPosts.filter(post => {
@@ -280,8 +280,8 @@ function renderBlog() {
   const categoriesInPosts = [...new Set(blogPosts.map(post => locale === 'zh' ? post.categoryZh : post.categoryEn))];
   return `<section class="blog-landing" id="blog-content" tabindex="-1" aria-label="${T('blog')}">
     <div class="blog-tools"><label class="blog-search"><span aria-hidden="true">⌕</span><input id="blog-search" type="search" placeholder="${locale === 'zh' ? '搜索专题、技术或关键词' : 'Search topics and keywords'}" value="${esc(blogQuery)}"></label><select id="blog-category" aria-label="${locale === 'zh' ? '文章类别' : 'Article category'}"><option value="all">${locale === 'zh' ? '全部专题' : 'All topics'}</option>${categoriesInPosts.map(category => `<option value="${esc(category)}" ${blogCategory === category ? 'selected' : ''}>${esc(category)}</option>`).join('')}</select><span><b id="blog-count">${posts.length}</b> ${locale === 'zh' ? '篇文章' : 'articles'}</span></div>
-    <div class="blog-grid" id="blog-grid">${posts.length ? posts.map(post => `<article class="item-card blog-card"><div class="blog-card-top"><span>${esc(locale === 'zh' ? post.categoryZh : post.categoryEn)}</span><span>${esc(post.languageLabel)}</span></div><h3 class="item-title"><a href="#blog?article=${encodeURIComponent(post.id)}">${esc(locale === 'zh' ? post.titleZh : post.titleEn)}</a></h3><p>${esc(locale === 'zh' ? post.summaryZh : post.summaryEn)}</p><div class="blog-topics">${post.topics.map(topic => `<span>${esc(topic)}</span>`).join('')}</div><div class="blog-card-foot"><span>${Math.max(1, Math.ceil(post.wordCount / 400))} ${locale === 'zh' ? '分钟阅读' : 'min read'}</span><span>${post.wordCount.toLocaleString(locale)} ${locale === 'zh' ? '字' : 'chars'}</span><a href="#blog?article=${encodeURIComponent(post.id)}">${locale === 'zh' ? '阅读全文' : 'Read article'} <span aria-hidden="true">→</span></a></div></article>`).join('') : `<div class="blog-empty"><h3>${locale === 'zh' ? '没有匹配的专题' : 'No matching articles'}</h3><p>${locale === 'zh' ? '换一个关键词，或切换到全部专题。' : 'Try another keyword or select all topics.'}</p></div>`}</div>
-    <p class="blog-provenance">${locale === 'zh' ? `当前导入 ${blogPosts.length} 篇本地 Codex 研究工作区中的长文。文章保留中文原文；英文界面提供英文标题与导读。` : `${blogPosts.length} long-form articles imported from the local Codex research workspace. Full text remains in Chinese; English titles and summaries are provided.`}</p>
+    <div class="blog-grid" id="blog-grid">${posts.length ? posts.map(post => `<article class="item-card blog-card"><div class="blog-card-top"><span>${esc(locale === 'zh' ? post.categoryZh : post.categoryEn)}</span><span>${esc(post.languageLabel)}</span></div><h3 class="item-title"><a href="${esc(post.page || "#blog?article=" + encodeURIComponent(post.id))}">${esc(locale === 'zh' ? post.titleZh : post.titleEn)}</a></h3><p>${esc(locale === 'zh' ? post.summaryZh : post.summaryEn)}</p><div class="blog-topics">${post.topics.map(topic => `<span>${esc(topic)}</span>`).join('')}</div><div class="blog-card-foot"><span>${Math.max(1, Math.ceil(post.wordCount / 400))} ${locale === 'zh' ? '分钟阅读' : 'min read'}</span><span>${post.wordCount.toLocaleString(locale)} ${locale === 'zh' ? '字' : 'chars'}</span><a href="${esc(post.page || "#blog?article=" + encodeURIComponent(post.id))}">${locale === 'zh' ? '阅读全文' : 'Read article'} <span aria-hidden="true">→</span></a></div></article>`).join('') : `<div class="blog-empty"><h3>${locale === 'zh' ? '没有匹配的专题' : 'No matching articles'}</h3><p>${locale === 'zh' ? '换一个关键词，或切换到全部专题。' : 'Try another keyword or select all topics.'}</p></div>`}</div>
+    <p class="blog-provenance">${locale === 'zh' ? '正文为中文，英文界面提供英文标题和导读。' : 'Full articles are in Chinese, with English titles and summaries.'}</p>
   </section>`;
 }
 
@@ -337,7 +337,7 @@ function render() {
       <section class="sidebar-sync" id="sync-card"></section><div class="sidebar-bottom"><a class="text-button" href="/archive" target="_blank" rel="noopener">${locale === 'zh' ? '内容归档' : 'Content archive'}</a> · <button class="text-button" data-about>${T('about')}</button><br>v1.1 · ${T('persisted')}</div>
     </aside><main>
       ${!writable && !loading ? `<div class="service-banner">${T('apiUnavailable')}</div>` : ''}
-      ${state.view === 'blog' && blogArticleId ? '' : `<div class="page-heading"><div><div class="eyebrow">MULTILINGUAL INTELLIGENCE FORESIGHT SYSTEM · GLOBAL SIGNALS</div><h1>${state.category === 'all' ? T(headingKey) : esc(D(state.category))}</h1><p>${T(state.view === 'blog' ? 'blogSubhead' : 'subhead')}</p></div><span class="snapshot">${T('snapshot')}<b>${date(content.generatedAt)}</b>${T('localPapers', { n: content.localImport?.importedPapers || 0 })}</span></div>`}
+      ${!publicSite && state.view === 'blog' && blogArticleId ? '' : `<div class="page-heading"><div><div class="eyebrow">MULTILINGUAL INTELLIGENCE FORESIGHT SYSTEM · GLOBAL SIGNALS</div><h1>${state.category === 'all' ? T(headingKey) : esc(D(state.category))}</h1><p>${T(state.view === 'blog' ? 'blogSubhead' : 'subhead')}</p></div><span class="snapshot">${T('snapshot')}<b>${date(content.generatedAt)}</b>${T('localPapers', { n: content.localImport?.importedPapers || 0 })}</span></div>`}
       ${state.view === 'overview' && state.category === 'all' ? globalAtlas() : ''}
       ${state.view === 'overview' && state.category === 'all' ? dailySignals() : ''}
       ${state.view === 'blog' ? renderBlog() : ''}
@@ -751,6 +751,7 @@ if (publicSite) {
   try {
     const embedded = $('#public-snapshot');
     content = embedded ? JSON.parse(embedded.textContent) : await fetchArchive('./data/content.json');
+    blogPosts = content.blogPosts || [];
     loading = false;
     render();
   } catch {

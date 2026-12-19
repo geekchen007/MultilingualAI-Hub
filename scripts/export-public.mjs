@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { safeUrl } from '../core.mjs';
 import { writePublicSnapshot } from './public-snapshot.mjs';
+import { exportPublicBlog } from './public-blog.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, '.local/public-site');
@@ -34,7 +35,8 @@ const assets = [
   'vendor/marked.mjs', 'data/SOURCE-LICENSE.txt', 'data/SOURCE-NOTICE.md',
 ];
 await Promise.all(['data', 'vendor'].map(folder => mkdir(path.join(output, folder), { recursive: true })));
-const snapshot = { source: 'Multilingual Intelligence Foresight System', generatedAt: content.generatedAt, items };
+const blogPosts = await exportPublicBlog();
+const snapshot = { source: 'Multilingual Intelligence Foresight System', generatedAt: content.generatedAt, items, blogPosts };
 await Promise.all([
   ...assets.map(file => copyFile(path.join(root, file), path.join(output, file))),
   writePublicSnapshot(snapshot),
