@@ -273,6 +273,7 @@ function frontierNotes(lang) {
     ['2603.11593','Hui Zhang · WeChat AI / Fudan / SYSU','WeEdit 把字形条件和强化学习串起来，同时优化指令、文字清晰度和背景。','WeEdit combines glyph supervision with rewards for instruction following, text clarity and preservation.'],
     ['2605.08163','Liwei Cheng & Zirui Song · HIT / Alibaba','MultiTextEdit 在相同底图上更换语言。论文中 12 个系统的非英语均分均低于英语，检查文字细节比看整图相似度更有用。','MultiTextEdit varies language on matched images. All 12 systems scored lower outside English. Inspect scripts alongside image similarity.'],
     ['2610.23751','Houyuan Chen & Fanzhou Wang · SenseTime / HKUST','MTEdit 在训练数据构造时联合生成连续修改轨迹，减少逐轮生成带来的偏差。它研究多轮一致性，未证明所有文字都能准确生成。','MTEdit builds training trajectories jointly to reduce accumulated drift. It tests sequential editing, not every script.'],
+    ['2612.18943','Shengming Yin · Qwen-Image','Qwen-Image-2.1 将多图编辑与透明图生成整合到同一框架。它是通用编辑方向的新工作，未参加前述 5 月的多语评测。','Qwen-Image-2.1 unifies multi-image editing and transparent output. This December release was outside the May multilingual comparison.'],
     ['2612.14437','Xingyuan Li · Zhejiang University','多张参考图连续改稿时，按需检索历史视觉信息来维持身份。迁移到多语言海报后，仍需逐语种复测。','Cross-turn retrieval helps preserve identity across references. Multilingual posters still require script-specific validation.']
   ];
   return `<details class="edit-frontier" open><summary>${lang ? '2026 research · Authors, teams and evidence' : '2026 前沿研究 · 作者、团队与证据'}</summary>

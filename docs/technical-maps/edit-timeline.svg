@@ -43,9 +43,12 @@
 <rect x="1066" y="526" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
 <text x="1078" y="558" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="1078" dy="0">EditMGT</tspan></text>
 <text x="1078" y="592" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="start"><tspan x="1078" dy="0">掩码生成变换器 → 精确局部编辑</tspan></text>
-<rect x="1360" y="477" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
-<text x="1372" y="509" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="1372" dy="0">EditBridge</tspan></text>
-<text x="1372" y="543" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="start"><tspan x="1372" dy="0">高分辨率桥接 → 保真超高清编辑</tspan></text>
+<rect x="1360" y="428" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="1372" y="460" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="1372" dy="0">EditBridge</tspan></text>
+<text x="1372" y="494" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="start"><tspan x="1372" dy="0">高分辨率桥接 → 保真超高清编辑</tspan></text>
+<rect x="1360" y="526" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="1372" y="558" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="1372" dy="0">Qwen-Image-2.1</tspan></text>
+<text x="1372" y="593" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="1372" dy="0">对齐 RGB 与 RGBA → 多图编辑</tspan></text>
 <rect x="32" y="641" width="1626" height="209" rx="16" fill="#f6f2ff" fill-opacity="1" stroke="#e7edf5" stroke-width="2"/>
 <text x="48" y="748" fill="#72508f" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="21" font-weight="650" text-anchor="start"><tspan x="48" dy="0">图层与多轮</tspan></text>
 <rect x="478" y="700" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>

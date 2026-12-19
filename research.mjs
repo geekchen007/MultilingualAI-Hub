@@ -215,7 +215,8 @@ export const research = {
         work("2404.12382", "LazyDiffusion", "局部掩码变换器 → 高效局部更新", "Masked transformer → efficient local updates"),
         work("2502.17363", "KV-Edit", "复用 KV 缓存 → 锁定未编辑背景", "KV cache reuse → background preservation"),
         work("2512.11715", "EditMGT", "掩码生成变换器 → 精确局部编辑", "Masked generative transformer → localized editing"),
-        work("2608.18063", "EditBridge", "高分辨率桥接 → 保真超高清编辑", "Resolution bridge → faithful ultra-high-resolution editing")),
+        work("2608.18063", "EditBridge", "高分辨率桥接 → 保真超高清编辑", "Resolution bridge → faithful ultra-high-resolution editing"),
+        work("2612.18943", "Qwen-Image-2.1", "对齐 RGB 与 RGBA → 多图编辑", "Aligned RGB/RGBA → multi-image editing")),
       lane("图层与多轮", "Layers and memory",
         work("2311.16974", "COLE", "分层生成 → 可编辑平面设计", "Layer hierarchy → editable design"),
         work("2506.10890", "CreatiPoster", "多层布局 → 可控海报编辑", "Multi-layer layout → controllable posters"),
@@ -241,6 +242,7 @@ export const research = {
 };
 
 export const references = {
+  "2612.18943": {"author":"Shengming Yin","title":"Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model","date":"2026-12-11"},
   "2311.03054": {"author":"Yuxiang Tuo","title":"AnyText: Multilingual Visual Text Generation And Editing","date":"2023-11-06"},
   "2410.10133": {"author":"Weichao Zeng","title":"TextCtrl: Diffusion-based Scene Text Editing with Prior Guidance Control","date":"2024-10-14"},
   "2411.15245": {"author":"Yuxiang Tuo","title":"AnyText2: Visual Text Generation and Editing With Customizable Attributes","date":"2024-11-22"},
