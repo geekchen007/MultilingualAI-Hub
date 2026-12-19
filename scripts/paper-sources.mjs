@@ -21,12 +21,11 @@ export function parseArxivFeed(xml, now = new Date().toISOString(), curatedCateg
     const abstract = field('summary');
     const categories = curatedCategories[rawId] || historyCategories(`${title} ${abstract}`);
     if (!categories.length) continue;
-    const excerpt = abstract.split(/\s+/u).slice(0, 20).join(' ');
+    const words = abstract ? abstract.split(/\s+/u) : [];
+    const excerpt = words.slice(0, 20).join(' ') + (words.length > 20 ? '…' : '');
     output.push({
       id: `arxiv:${rawId}`, kind: 'paper', title, titleEn: title,
-      summary: '新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。',
-      summaryEn: `${excerpt}${abstract.split(/\s+/u).length > 20 ? '…' : ''}`,
-      abstractExcerptEn: `${excerpt}…`, excerptOnly: true,
+      ...(excerpt ? { summaryEn: excerpt, abstractExcerptEn: excerpt, excerptOnly: true } : {}),
       authors: [...entry.matchAll(/<author>\s*<name>([\s\S]*?)<\/name>/gu)].map(author => decodeText(author[1])),
       categories, date: field('published').slice(0, 10), dateType: 'publication',
       archivedOn: now.slice(0, 10), addedAt: now, sourceFile: 'online/arxiv.json',

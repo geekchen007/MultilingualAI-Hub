@@ -12,7 +12,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const output = path.join(root, '.local/public-site');
 const content = JSON.parse(await readFile(path.join(root, 'data/content.json'), 'utf8'));
 const fields = [
-  'id', 'kind', 'title', 'titleZh', 'titleEn', 'summary', 'summaryZh', 'summaryEn',
+  'id', 'kind', 'title', 'titleZh', 'titleEn', 'summary', 'summaryZh', 'summaryEn', 'abstractExcerptEn', 'excerptOnly',
   'categories', 'authors', 'date', 'dateType', 'archivedOn', 'addedAt', 'collection',
   'venue', 'repository', 'license', 'metadataStatus',
 ];
@@ -33,7 +33,7 @@ const items = content.items
   });
 
 const assets = [
-  'home-overview.mjs', 'omni-system.mjs', 'reading.css',
+  'home-overview.mjs', 'omni-system.mjs', 'paper-summary.mjs', 'reading.css',
   'community.html', 'community.css', 'community.mjs', 'site-palette.css', 'subpage.css', 'subpage-theme.js', 'paper-trends.mjs', 'styles.css', 'observatory.css', 'atmosphere.css', 'app.mjs', 'core.mjs',
   'i18n.mjs', 'icons.mjs', 'technical-maps.mjs', 'research.mjs', 'data/leaderboards.json', 'docs/technical-maps/edit.excalidraw', ...categories.map(({ id }) => `docs/technical-maps/${id}-timeline.excalidraw`), 'live-client.mjs', 'favicon.svg',
   'vendor/marked.mjs', 'data/SOURCE-LICENSE.txt', 'data/SOURCE-NOTICE.md',

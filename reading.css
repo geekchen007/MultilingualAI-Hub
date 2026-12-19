@@ -7,6 +7,19 @@
   --reading-subheading: 1.125rem;
 }
 
+.paper-summary {
+  margin: 10px 0 14px;
+  padding-inline-start: 12px;
+  border-inline-start: 2px solid var(--atm-line-strong);
+}
+.paper-summary-label {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--atm-blue);
+  font-size: .8125rem;
+  font-weight: 650;
+}
+
 :is(.page-heading h1, .blog-index-head h1, .article-hero h1, #community h1) {
   font-size: var(--reading-page);
   line-height: 1.2;

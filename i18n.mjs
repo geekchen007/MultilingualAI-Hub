@@ -42,6 +42,9 @@ messages.product = ['产品观察', 'Product briefs'];
 messages.productTakeaway = ['产品启发', 'Product takeaway'];
 messages.researchDate = ['调研日期', 'Research date'];
 messages.sourceDate = ['来源更新', 'Source updated'];
+messages.paperSummary = ['摘要', 'Summary'];
+messages.paperSummaryZh = ['中文摘要', 'Chinese summary'];
+messages.paperSummaryEn = ['英文摘要', 'English summary'];
 messages.startupError = ['暂时打不开研究资料，请重试。', 'The research archive is temporarily unavailable. Please try again.'];
 
 export function t(locale, key, values = {}) {

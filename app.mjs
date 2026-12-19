@@ -1,8 +1,9 @@
 import { globalAtlas, productBriefSection } from './home-overview.mjs';
 import { renderOmniSystem } from './omni-system.mjs';
+import { paperSummary } from './paper-summary.mjs';
 import { paperTrend, paperTerms, isPaperDate, matchesPaperTrend } from './paper-trends.mjs';
 import { categories, hotScore, rankHotItems, selectItems, safeUrl, toBibtex } from './core.mjs';
-import { t, direction } from './i18n.mjs?v=product1';
+import { t, direction } from './i18n.mjs?v=abstract1';
 import { icon } from './icons.mjs';
 import { research, references, benchmarks, feeds, modelIndex, complementary } from './research.mjs';
 import { technicalMaps } from './technical-maps.mjs';
@@ -22,6 +23,19 @@ const external = (url, label, className = '') => safeUrl(url) ? `<a class="${cla
 const date = value => value ? new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'zh-CN', { year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(value.length === 4 ? `${value}-01-01` : value)) : T('notProvided');
 const title = item => locale === 'zh' ? item.titleZh || item.title : item.titleEn || item.title;
 const summary = item => locale === 'zh' ? item.insight?.summaryZh || item.summaryZh || item.summary : item.insight?.summaryEn || item.summaryEn || item.github?.descriptionEn || T('synopsisPending');
+function renderPaperSummary(item, synopsis = paperSummary(item, locale)) {
+  if (!synopsis) {
+    return `<p class="item-summary">${T('synopsisPending')} ${external(item.url, T('original'))}</p>`;
+  }
+  const label = synopsis.excerpt ? T('abstractExcerpt')
+    : synopsis.lang === 'zh-CN' && locale === 'en' ? T('paperSummaryZh')
+    : synopsis.lang === 'en' && locale === 'zh' ? T('paperSummaryEn')
+    : T('paperSummary');
+  return `<div class="paper-summary">
+    <span class="paper-summary-label">${label}</span>
+    <p class="item-summary" lang="${synopsis.lang}">${esc(synopsis.text)}</p>
+  </div>`;
+}
 const publicSite = document.documentElement.dataset.publicSite === 'true';
 const blogHref = publicSite ? './blog/?v=home3' : '#blog';
 const extraViews = ['trends', 'keywords'];
@@ -543,7 +557,7 @@ function card(item, position = 0, featured = false) {
   return `<article class="item-card ${featured ? 'is-featured' : ''} ${rank ? `is-ranked rank-${Math.min(rank, 10)}` : ''} ${read ? 'is-read' : ''}" style="--signal-color:${signalColor};--card-order:${Math.min(position, 8)}"><span class="card-beam" aria-hidden="true"></span><div class="card-controls"><input class="select-item" type="checkbox" data-select="${esc(item.id)}" ${selected.has(item.id) ? 'checked' : ''} aria-label="${esc(T('selectItem') + ': ' + title(item))}"><button class="icon-button save-button ${saved ? 'saved' : ''}" data-save="${esc(item.id)}" ${disabled()} aria-label="${esc((saved ? T('unsave') : T('save')) + ': ' + title(item))}" aria-pressed="${saved}">${icon('save')}</button></div>
     <div class="item-meta">${rank ? `<span class="ranking-position">#${rank}</span>` : ''}${featured ? `<span class="lead-signal"><i aria-hidden="true"></i>${locale === 'zh' ? '重点信号' : 'LEAD SIGNAL'}</span>` : ''}<span class="kind-label">${T(product ? 'product' : item.kind)}</span>${item.collection === 'local' ? `<span class="metadata-tag">${T('local')}</span>` : ''}${read ? `<span class="read-state">${T('read')}</span>` : ''}${tags(item)}${rank ? `<span class="hot-score"><b>${item.score}</b>${locale === 'zh' ? '热度' : 'score'}</span>` : ''}<span class="item-date">${product ? T(item.dateType === 'research-update' ? 'researchDate' : 'sourceDate') + ' ' : ''}${item.date ? date(item.date) : item.publicationYear ? T('yearOnly', { year: item.publicationYear }) : T('dateUnknown')}</span></div>
     <h3 class="item-title">${external(item.url, esc(project ? item.repository : title(item)))}</h3>
-    <p class="item-summary">${esc(summary(item) || T('synopsisPending'))}</p>
+    ${item.kind === 'paper' ? renderPaperSummary(item) : `<p class="item-summary">${esc(summary(item) || T('synopsisPending'))}</p>`}
     <p class="card-authors"><span>${item.kind === 'news' ? (locale === 'zh' ? '发布 / 调研来源' : 'Publisher / research source') : T('authors')}</span> ${item.kind === 'news' ? esc(item.venue || item.source || T('notProvided')) : names}</p>
     ${project ? `<div class="project-facts">${metric}<span>${T('owner')}: ${external(github?.ownerUrl || `https://github.com/${item.repository.split('/')[0]}`, esc(github?.ownerName || item.repository.split('/')[0]))}</span><span>${T('license')}: ${esc(github?.license || (item.license && item.license !== '未在归档中提供' ? item.license : T('unknown')))}</span>${github?.archived ? `<span>${T('archivedRepo')}</span>` : ''}</div><p class="card-team">${T('affiliations')}: ${affiliation || T('unknown')}</p>${github?.observedAt ? `<p class="metric-date">${T('observed')}: ${date(github.observedAt)} · ${T('repositoryActivity')}: ${date(github.pushedAt)}</p>` : ''}` : metric}
     <div class="item-bottom"><span class="item-source">${esc(item.venue?.replace(' · 本地阅读', locale === 'en' ? ' · Local reading' : ' · 本地阅读') || T(item.collection || 'hub'))}</span><div class="item-actions"><button data-detail="${esc(item.id)}">${T('details')}</button>${item.kind === 'paper' ? `<button data-cite="${esc(item.id)}">${T('citation')}</button>` : ''}${state.view === 'trash' ? `<button data-restore="${esc(item.id)}" ${disabled()}>${T('restore')}</button>` : `<button data-read="${esc(item.id)}" ${disabled()}>${read ? T('markUnread') : T('markRead')}</button><button data-trash="${esc(item.id)}" ${disabled()}>${T('batchTrash')}</button>`}</div></div></article>`;
@@ -607,9 +621,11 @@ function showDetail(id) {
   const insight = item.insight;
   const affiliation = insight?.affiliations?.map(value => external(value.sourceUrl, esc(locale === 'zh' ? value.zh : value.en))).join('<br>');
   const field = (name, value) => `<dt>${T(name)}</dt><dd>${value || T('notProvided')}</dd>`;
-  dialog(`${tags(item)}<h2 class="dialog-title" id="dialog-title">${esc(title(item))}</h2>${locale === 'zh' && item.titleZh && item.titleEn ? `<p class="original-title">${esc(item.titleEn)}</p>` : ''}<p class="dialog-summary">${esc(summary(item) || T('synopsisPending'))}</p>
+  const synopsis = item.kind === 'paper' ? paperSummary(item, locale) : null;
+  dialog(`${tags(item)}<h2 class="dialog-title" id="dialog-title">${esc(title(item))}</h2>${locale === 'zh' && item.titleZh && item.titleEn ? `<p class="original-title">${esc(item.titleEn)}</p>` : ''}
+    ${item.kind === 'paper' ? renderPaperSummary(item, synopsis) : `<p class="dialog-summary">${esc(summary(item) || T('synopsisPending'))}</p>`}
     ${insight ? `<div class="insight-box"><h3>${T('evidence')}</h3><p>${esc(locale === 'zh' ? insight.evidenceZh : insight.evidenceEn)}</p><h3>${T('constraints')}</h3><p>${esc(locale === 'zh' ? insight.constraintsZh : insight.constraintsEn)}</p>${external(insight.sourceUrl, T('evidenceSource'))}<small>${T('reported')}</small></div>` : ''}
-    ${item.abstractExcerptEn ? `<blockquote class="abstract-excerpt"><span>${T('abstractExcerpt')}</span><p lang="en">${esc(item.abstractExcerptEn)}</p></blockquote>` : ''}
+    ${item.abstractExcerptEn && !synopsis?.excerpt ? `<blockquote class="abstract-excerpt"><span>${T('abstractExcerpt')}</span><p lang="en">${esc(item.abstractExcerptEn)}</p></blockquote>` : ''}
     <dl class="dialog-fields">${field('authors', esc(item.authors?.join(', ') || T('unknown')))}${field('affiliations', affiliation || T('unknown'))}${item.repository ? field('owner', external(github.ownerUrl || `https://github.com/${item.repository.split('/')[0]}`, esc(github.ownerName || item.repository.split('/')[0])) + `<small class="field-note">${T('ownerHint')}</small>`) : ''}${field('published', item.date ? date(item.date) : item.publicationYear ? T('yearOnly', { year: item.publicationYear }) : T('dateUnknown'))}${field('collected', date(item.archivedOn))}
     ${item.repository ? `${field('repositoryActivity', date(github.pushedAt))}${field('stars', github.stars != null ? Number(github.stars).toLocaleString(locale) : T('unknown'))}${field('sevenDays', github.stars7d != null ? String(github.stars7d) : T('noBaseline'))}${field('forks', github.forks != null ? String(github.forks) : T('unknown'))}${field('issues', github.openIssues != null ? String(github.openIssues) : T('unknown'))}${field('license', esc(github.license || T('unknown')))}${field('observed', date(github.observedAt))}${field('metadataSource', external(github.sourceUrl, 'GitHub API'))}` : ''}
     ${field('sourceRef', esc(item.collection === 'local' ? item.localSourceRefs?.map(source => source.id).join(', ') || T('local') : item.sourceFile))}${field('metadataSource', item.metadataStatus === 'verified' ? external(item.metadataUrl, T('verified')) : T('archiveStatus'))}</dl><p class="field-note">${T('metadataHint')}</p>
