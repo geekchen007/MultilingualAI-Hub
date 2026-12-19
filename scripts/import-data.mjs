@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { classify, uniqueItems, safeUrl } from '../core.mjs';
 import { mergePapers } from './history-core.mjs';
 import { repositoryLink } from './paper-sources.mjs';
+import { readProductBriefs } from './product-briefs.mjs';
 import { readJson, writeJson } from '../storage.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -153,6 +154,7 @@ const overseasNews = overseasBundle.items.map(product => ({
   occurrenceCount: product.occurrenceCount || 1,
 }));
 const importedNews = uniqueItems([
+  ...await readProductBriefs(),
   ...overseasNews,
   ...news.map(item => ({ ...item, titleZh: item.title, ...newsTranslations[item.id], collection: 'hub' })),
 ]);

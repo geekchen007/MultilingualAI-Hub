@@ -104,7 +104,10 @@ for (const paper of papers) {
   const github = metrics.get(paper.repository?.toLowerCase());
   if (github) paper.github = github;
 }
-const news = uniqueItems(carried.filter(item => item.kind === 'news'));
+const news = uniqueItems([
+  ...base.items.filter(item => item.kind === 'news' && item.collection === 'product' && safeUrl(item.url)),
+  ...carried.filter(item => item.kind === 'news'),
+]);
 await writePublicSnapshot({
   ...base, generatedAt: now,
   update: { arxivSucceeded: arxivOk, projectsRefreshed: updated },

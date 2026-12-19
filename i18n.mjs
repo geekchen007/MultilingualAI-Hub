@@ -38,6 +38,10 @@ messages.localPapers = ['{n} 篇个人研究记录论文', '{n} papers from pers
 messages.blogTitle = ['个人技术博客 · 综述与专题', 'Technical Blog · Reviews & Special Topics'];
 messages.blogSubhead = ['围绕多语言语音、翻译与多模态技术的长篇研究笔记。', 'Long-form research notes on multilingual speech, translation, and multimodal AI.'];
 messages.selectedPapers = ['代表论文精选', 'Selected papers'];
+messages.product = ['产品观察', 'Product briefs'];
+messages.productTakeaway = ['产品启发', 'Product takeaway'];
+messages.researchDate = ['调研日期', 'Research date'];
+messages.sourceDate = ['来源更新', 'Source updated'];
 messages.startupError = ['暂时打不开研究资料，请重试。', 'The research archive is temporarily unavailable. Please try again.'];
 
 export function t(locale, key, values = {}) {
