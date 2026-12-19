@@ -1200,6 +1200,27 @@
 .review-nav { display:flex; gap:clamp(12px,3vw,38px); border-bottom:1px solid var(--review-edge); margin:12px 0 20px; }
 .review-nav button { background:none; padding:12px 0; font-size:14px; color:var(--review-body); border:0; border-bottom:3px solid transparent; font-weight:600; }
 .review-nav button:is(:hover,[aria-pressed=true]) { color:var(--review-accent); border-bottom-color:currentColor; }
+
+.omni-system { color: var(--review-ink); }
+.omni-system h3 { font-size: var(--reading-section, 1.5rem); line-height: 1.35; margin: 0 0 10px; }
+.omni-system h4 { font-size: var(--reading-entry, 1.25rem); margin: 22px 0 10px; }
+.omni-system h5 { font-size: var(--reading-subheading, 1.125rem); margin: 0 0 7px; }
+.omni-system p, .omni-system dd { font-size: var(--reading-text, 1rem); line-height: var(--reading-leading, 1.75); color: var(--review-body); }
+.omni-system-layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 10px; }
+.omni-system-layers section { padding: 14px; border: 1px solid var(--review-edge); border-radius: 10px; background: var(--review-tint); }
+.omni-system-table { overflow-x: auto; border: 1px solid var(--review-edge); border-radius: 8px; }
+.omni-system-table table { width: 100%; min-width: 620px; border-collapse: collapse; text-align: start; }
+.omni-system-table :is(th, td) { padding: 10px 12px; text-align: start; vertical-align: top; border-bottom: 1px solid var(--review-edge); }
+.omni-system-table thead { background: var(--review-tint); }
+.omni-system-table tbody tr:last-child > * { border-bottom: 0; }
+.omni-system a { color: var(--review-accent); text-decoration: underline; text-underline-offset: .18em; }
+.omni-system-checks { display: grid; grid-template-columns: minmax(96px, 16%) 1fr; gap: 10px 16px; margin: 0 0 16px; }
+.omni-system-checks dt { font-weight: 650; padding-top: 6px; }
+.omni-system-checks dd { padding: 6px 0 10px; margin: 0; border-bottom: 1px solid var(--review-edge); }
+.omni-system-links { display: flex; flex-wrap: wrap; gap: 7px 16px; }
+@media (max-width: 570px) {
+  .omni-system-checks { grid-template-columns: 1fr; gap: 2px; }
+}
 .review-copy { color:var(--review-body); font-size:14px; line-height:1.85; margin:0 0 16px; max-width:90ch; }
 .review-title { color:var(--review-ink); font-size:19px; margin:0 0 6px; }
 .matrix-scroll { overflow:auto; border:1px solid var(--review-edge); border-radius:10px; }

@@ -1,4 +1,5 @@
 import { globalAtlas, productBriefSection } from './home-overview.mjs';
+import { renderOmniSystem } from './omni-system.mjs';
 import { paperTrend, paperTerms, isPaperDate, matchesPaperTrend } from './paper-trends.mjs';
 import { categories, hotScore, rankHotItems, selectItems, safeUrl, toBibtex } from './core.mjs';
 import { t, direction } from './i18n.mjs?v=product1';
@@ -66,6 +67,7 @@ function readRoute() {
   const availableViews = [...views, ...extraViews, ...(publicSite ? [] : ['saved', 'trash'])];
   state.view = availableViews.includes(view) ? view : 'overview';
   state.category = categories.some(item => item.id === params.get('direction')) ? params.get('direction') : 'all';
+  if (mapView === 'system' && state.category !== 'omni') mapView = 'history';
   state.query = params.get('q') || '';
   state.from = isPaperDate(params.get('from')) ? params.get('from') : '';
   state.through = isPaperDate(params.get('through')) ? params.get('through') : '';
@@ -167,6 +169,7 @@ function kindLabel(item) {
 const mapViews = {
   history: ['技术演进', 'Evolution'],
   architecture: ['架构概览', 'Architecture'],
+  system: ['系统方案', 'System design'],
   challenges: ['五大挑战', 'Five challenges'],
   scores: ['评测与榜单', 'Benchmarks']
 };
@@ -250,7 +253,7 @@ function reviewSection(id, lang) {
   const years = [...new Set(lanes.flatMap(lane => lane.works.map(w => w.year)))].sort();
   const label = (zh, en) => lang ? en : zh;
   const panel = key => `data-panel="${key}" ${mapView === key ? '' : 'hidden'}`;
-  const tabs = Object.entries(mapViews).map(([key, names]) =>
+  const tabs = Object.entries(mapViews).filter(([key]) => key !== 'system' || id === 'omni').map(([key, names]) =>
     `<button data-map-view="${key}" aria-pressed="${mapView === key}">${names[lang]}</button>`).join('');
   const rows = lanes.map(lane => `<tr><th scope="row">${esc(lane.label[lang])}</th>${years.map(year => {
     const works = lane.works.filter(w => w.year === year);
@@ -274,6 +277,7 @@ function reviewSection(id, lang) {
     <div ${panel('challenges')}>
       ${challengeSection(issues, lang)}
     </div>
+    ${id === 'omni' ? `<div ${panel('system')}>${renderOmniSystem(lang)}</div>` : ''}
     <div ${panel('scores')}>
       ${benchmarkSection(id, lang)}
     </div>`;
