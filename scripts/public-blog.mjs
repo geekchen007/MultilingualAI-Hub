@@ -5,6 +5,12 @@ import { safeUrl } from '../core.mjs';
 
 const root = new URL('../', import.meta.url);
 const output = new URL('.local/public-site/blog/', root);
+const readingControls = `<label class="subpage-setting">主题
+      <select data-subpage-theme><option value="light">浅色</option><option value="dark">深色</option></select>
+    </label>
+    <label class="subpage-setting">字号
+      <select data-reading-size><option value="small">小</option><option value="default" selected>标准</option><option value="large">大</option></select>
+    </label>`;
 const editions = {
   'field-notes-01': '模型选型要同时看语言覆盖、流式延迟和实际语音质量。本文把模型路线、数据集、评测指标与历史榜单放在同一框架中比较。',
   'field-notes-03': '把译文放回图片时，译得准、字形正确和版面协调是三个不同的目标。本文沿文字编码、位置控制、训练数据和后训练四条路线展开。',
@@ -72,7 +78,7 @@ function renderShelf({ id, title, posts }, entries) {
   const rows = posts.map(postId => {
     const post = entries.get(postId);
     return `<li><article class="blog-index-card">
-      <h3><a href="./${escape(post.id)}.html">${escape(post.titleZh)} <span aria-hidden="true">↗</span></a></h3>
+      <h3><a href="./${escape(post.id)}.html?v=ui3">${escape(post.titleZh)} <span aria-hidden="true">↗</span></a></h3>
       <p class="blog-index-description">${escape(post.summaryZh)}</p>
       <ul class="blog-row-meta" aria-label="文章信息">
         ${post.topics.map(topic => `<li>${escape(topic)}</li>`).join('')}
@@ -106,18 +112,18 @@ export async function exportPublicBlog() {
   <meta name="description" content="${escape(post.summaryZh)}">
   <title>${escape(post.titleZh)} · 多语言智能先知系统</title>
   <link rel="icon" href="../favicon.svg?v=owl1" type="image/svg+xml" sizes="any">
-  <script src="../subpage-theme.js"></script>
+  <script src="../subpage-theme.js?v=ui3"></script>
   <link rel="stylesheet" href="../site-palette.css">
-  <link rel="stylesheet" href="../subpage.css">
-  <link rel="stylesheet" href="./article.css?v=theme2">
+  <link rel="stylesheet" href="../subpage.css?v=ui3">
+  <link rel="stylesheet" href="./article.css?v=ui3">
 </head>
 <body>
   <a class="skip" href="#article-body">跳至正文</a>
   <header class="subpage-bar">
-    <a href="../#overview" class="subpage-brand"><span class="subpage-mark" aria-hidden="true">MIFS</span>?????????</a>
+    <a href="../?v=ui3#overview" class="subpage-brand"><span class="subpage-mark" aria-hidden="true">MIFS</span>多语言智能先知系统</a>
     <div class="subpage-actions">
-      <button type="button" class="subpage-theme-toggle" data-subpage-theme hidden>??</button>
-      <a href="./">? ??????</a>
+      ${readingControls}
+      <a href="./?v=ui3">← 返回技术博客</a>
     </div>
   </header>
   <main class="article-frame">
@@ -133,7 +139,7 @@ export async function exportPublicBlog() {
       <ol>${sections.map(({ id, title }) => `<li><a href="#${id}">${title.replace(/<[^>]+>/gu, '')}</a></li>`).join('')}</ol>
     </nav>
     <article class="article-body" id="article-body">${html}</article>
-    <footer class="article-footer"><a href="./">← 返回技术博客</a><a href="#top">回到开头 ↑</a></footer>
+    <footer class="article-footer"><a href="./?v=ui3">← 返回技术博客</a><a href="#top">回到开头 ↑</a></footer>
   </main>
 </body>
 </html>
@@ -142,7 +148,7 @@ export async function exportPublicBlog() {
     await writeFile(fileURLToPath(new URL(filename, output)), page);
     const { id, titleZh, titleEn, summaryZh, summaryEn, categoryZh, categoryEn, topics } = post;
     return { id, titleZh, titleEn, summaryZh, summaryEn, categoryZh, categoryEn, topics, wordCount,
-      languageLabel: '中文原文 · Chinese original', page: `./blog/${filename}` };
+      languageLabel: '中文原文 · Chinese original', page: `./blog/${filename}?v=ui3` };
   }));
   const publishedById = new Map(published.map(post => [post.id, post]));
   const index = `<!doctype html>
@@ -153,17 +159,17 @@ export async function exportPublicBlog() {
   <meta name="description" content="多语言语音、机器翻译与多模态智能的技术综述与专题文章。">
   <title>技术博客 · 多语言智能先知系统</title>
   <link rel="icon" href="../favicon.svg?v=owl1" type="image/svg+xml" sizes="any">
-  <script src="../subpage-theme.js"></script>
+  <script src="../subpage-theme.js?v=ui3"></script>
   <link rel="stylesheet" href="../site-palette.css">
-  <link rel="stylesheet" href="../subpage.css">
-  <link rel="stylesheet" href="./article.css?v=theme2">
+  <link rel="stylesheet" href="../subpage.css?v=ui3">
+  <link rel="stylesheet" href="./article.css?v=ui3">
 </head>
 <body>
   <header class="subpage-bar">
-    <a href="../#overview" class="subpage-brand"><span class="subpage-mark" aria-hidden="true">MIFS</span>?????????</a>
+    <a href="../?v=ui3#overview" class="subpage-brand"><span class="subpage-mark" aria-hidden="true">MIFS</span>多语言智能先知系统</a>
     <div class="subpage-actions">
-      <button type="button" class="subpage-theme-toggle" data-subpage-theme hidden>??</button>
-      <a href="../">? ??????</a>
+      ${readingControls}
+      <a href="../?v=ui3#overview">← 返回首页</a>
     </div>
   </header>
   <main class="blog-index">

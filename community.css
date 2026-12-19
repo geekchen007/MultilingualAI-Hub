@@ -1,8 +1,8 @@
 main { max-width:1130px; margin:auto; padding:28px 20px 58px; }
 main > header { margin-bottom:22px; }
 nav, .community-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; }
-h1 { margin:24px 0 14px; font-size:clamp(27px,5vw,42px); line-height:1.2; }
-h2 { margin:0 0 8px; font-size:23px; }
+h1 { margin:24px 0 14px; font-size:var(--page-title-size); line-height:1.28; letter-spacing:-.025em; }
+h2 { margin:0 0 8px; font-size:1.45rem; }
 p { margin:0 0 14px; color:var(--muted); }
 a { color:var(--accent); text-underline-offset:4px; }
 nav a, .community-actions a { padding:6px 11px; border:1px solid var(--line); border-radius:7px; text-decoration:none; }

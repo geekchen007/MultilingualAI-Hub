@@ -20,7 +20,7 @@ export async function writePublicSnapshot(snapshot) {
   const embedded = JSON.stringify(snapshot).replaceAll('<', '\\u003c');
   const page = source.replace('<html ', '<html data-public-site="true" ')
     .replace('class="startup-preview" aria-busy="true"', 'class="startup-preview"')
-    .replace('<header class="header startup-header">', '<header class="header startup-header"><a class="startup-blog-link" href="./blog/">技术博客</a>')
+    .replace('<header class="header startup-header">', '<header class="header startup-header"><a class="startup-blog-link" href="./blog/?v=ui3">技术博客</a>')
     .replace('<!-- public-first-view -->', () => firstView)
     .replace('</body>', () => `<script type="application/json" id="public-snapshot">${embedded}</script>\n  </body>`);
   await Promise.all([

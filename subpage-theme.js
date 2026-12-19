@@ -1,38 +1,43 @@
 (() => {
   const root = document.documentElement;
   const key = 'lingua-theme';
+  const sizeKey = 'lingua-reading-size';
+  const sizes = ['small', 'default', 'large'];
 
-  function applyTheme(theme) {
-    root.dataset.theme = theme;
-    const button = document.querySelector('[data-subpage-theme]');
-    if (!button) return;
-    const english = root.lang === 'en';
-    const dark = theme === 'dark';
-    button.textContent = dark ? (english ? 'Light' : '浅色') : (english ? 'Dark' : '深色');
-    button.setAttribute('aria-label', dark
-      ? (english ? 'Switch to light theme' : '切换到浅色主题')
-      : (english ? 'Switch to dark theme' : '切换到深色主题'));
-    button.hidden = false;
+  function syncControls() {
+    const theme = document.querySelector('[data-subpage-theme]');
+    const size = document.querySelector('select[data-reading-size]');
+    if (theme) theme.value = root.dataset.theme;
+    if (size) size.value = root.dataset.readingSize;
   }
 
-  function syncTheme() {
+  function syncSettings() {
     try {
-      applyTheme(localStorage.getItem(key) === 'dark' ? 'dark' : 'light');
-    } catch {
-      applyTheme(root.dataset.theme || 'light');
-    }
+      root.dataset.theme = localStorage.getItem(key) === 'dark' ? 'dark' : 'light';
+      const size = localStorage.getItem(sizeKey);
+      root.dataset.readingSize = sizes.includes(size) ? size : 'default';
+    } catch { /* Use the current page settings when storage is unavailable. */ }
+    syncControls();
   }
 
-  syncTheme();
-  document.addEventListener('DOMContentLoaded', syncTheme);
-  window.addEventListener('pageshow', syncTheme);
+  root.dataset.readingSize = 'default';
+  syncSettings();
+  document.addEventListener('DOMContentLoaded', syncSettings);
+  window.addEventListener('pageshow', syncSettings);
   window.addEventListener('storage', event => {
-    if (event.key === key || event.key === null) syncTheme();
+    if ([key, sizeKey, null].includes(event.key)) syncSettings();
   });
-  document.addEventListener('click', event => {
-    if (!event.target.closest('[data-subpage-theme]')) return;
-    const theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    applyTheme(theme);
-    try { localStorage.setItem(key, theme); } catch { /* Keep the current page interactive. */ }
+  document.addEventListener('change', ({ target }) => {
+    let setting;
+    if (target.matches('[data-subpage-theme]')) {
+      root.dataset.theme = target.value;
+      setting = key;
+    } else if (target.matches('[data-reading-size]')) {
+      root.dataset.readingSize = target.value;
+      setting = sizeKey;
+    }
+    if (setting) {
+      try { localStorage.setItem(setting, target.value); } catch { /* Keep the current page interactive. */ }
+    }
   });
 })();

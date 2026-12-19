@@ -16,11 +16,16 @@ const sections = [
 document.documentElement.lang = t('zh-CN', 'en');
 document.title = t('社区 · 多语言智能先知系统', 'Community · Multilingual Intelligence Foresight System');
 main.insertAdjacentHTML('beforebegin', `<header class="subpage-bar">
-  <a class="subpage-brand" href="./#overview"><span class="subpage-mark" aria-hidden="true">MIFS</span>
-    ${t('?????????', 'Multilingual Intelligence Foresight System')}</a>
+  <a class="subpage-brand" href="./?v=ui3#overview"><span class="subpage-mark" aria-hidden="true">MIFS</span>
+    ${t('多语言智能先知系统', 'Multilingual Intelligence Foresight System')}</a>
   <div class="subpage-actions">
-    <button type="button" class="subpage-theme-toggle" data-subpage-theme hidden>${t('??', 'Dark')}</button>
-    <a id="community-language" href="?lang=${t('en','zh')}">${t('English','??')}</a>
+    <label class="subpage-setting">${t('主题', 'Theme')}
+      <select data-subpage-theme><option value="light">${t('浅色', 'Light')}</option><option value="dark">${t('深色', 'Dark')}</option></select>
+    </label>
+    <label class="subpage-setting">${t('字号', 'Text size')}
+      <select data-reading-size><option value="small">${t('小', 'Small')}</option><option value="default" selected>${t('标准', 'Standard')}</option><option value="large">${t('大', 'Large')}</option></select>
+    </label>
+    <a id="community-language" href="?lang=${t('en','zh')}">${t('English','中文')}</a>
   </div>
 </header>`);
 
@@ -53,7 +58,7 @@ main.innerHTML = `<header>
 </section>`;
 
 function updateLanguageLink() {
-  document.getElementById('community-language').href = '?lang=' + t('en','zh') + location.hash;
+  document.getElementById('community-language').href = '?lang=' + t('en','zh') + '&v=ui3' + location.hash;
 }
 updateLanguageLink();
 window.addEventListener('hashchange', updateLanguageLink);

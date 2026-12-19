@@ -5,8 +5,17 @@
   --accent: var(--atm-blue);
   --line: var(--atm-line);
   --tint: color-mix(in srgb, var(--atm-blue) 8%, var(--atm-bg));
+  --page-title-size: clamp(2.25rem, 3.5vw, 3.375rem);
   background: var(--atm-bg);
   font-family: "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+}
+
+:root[data-reading-size="small"] { font-size: 14px; }
+:root[data-reading-size="large"] { font-size: 19px; }
+
+main h1 {
+  font-family: "Bahnschrift", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+  font-weight: 620;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -40,7 +49,7 @@ body {
   align-items: center;
   gap: 10px;
   color: var(--ink);
-  font: 650 clamp(.85rem, 2.4vw, 1.25rem)/1.3 "Bahnschrift", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
+  font: 650 clamp(15px, 3vw, 25px)/1.3 "Bahnschrift", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
   text-decoration: none;
 }
 
@@ -62,25 +71,31 @@ body {
 }
 
 .subpage-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
-.subpage-actions a { font-size: .8rem; }
-.subpage-theme-toggle {
+.subpage-actions a { font-size: 13px; }
+.subpage-setting {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.subpage-setting select {
   padding: 6px 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--atm-surface);
   color: var(--ink);
   font: inherit;
-  font-size: .78rem;
   cursor: pointer;
-  white-space: nowrap;
 }
-.subpage-theme-toggle[hidden] { display: none; }
-.subpage-theme-toggle:hover { border-color: var(--accent); }
+.subpage-setting select:hover { border-color: var(--accent); }
+.subpage-setting option { background: var(--atm-bg); color: var(--ink); }
 .subpage-bar :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 @media (max-width: 570px) {
-  .subpage-bar { padding-inline: 12px; }
+  :root { --page-title-size: 2.125rem; }
+  .subpage-bar { flex-wrap: wrap; padding-inline: 12px; }
   .subpage-brand { gap: 7px; }
   .subpage-mark { flex-basis: 34px; height: 34px; }
-  .subpage-actions { justify-content: flex-end; }
 }
