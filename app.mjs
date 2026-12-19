@@ -22,6 +22,15 @@ const title = item => locale === 'zh' ? item.titleZh || item.title : item.titleE
 const summary = item => locale === 'zh' ? item.insight?.summaryZh || item.summaryZh || item.summary : item.insight?.summaryEn || item.summaryEn || item.github?.descriptionEn || T('synopsisPending');
 const publicSite = document.documentElement.dataset.publicSite === 'true';
 const blogHref = publicSite ? './blog/' : '#blog';
+const extraViews = ['trends', 'keywords'];
+const moreLinks = [
+  ['github', 'GitHub', 'GitHub', 'code'],
+  ['subscribe', '邮件订阅', 'Email subscription', 'news'],
+  ['changes', '更新日志', 'Changelog', 'sync'],
+  ['thanks', '致谢', 'Acknowledgements', 'star'],
+  ['feedback', '反馈', 'Feedback', 'note'],
+  ['visitors', '访客星球', 'Visitor planet', 'globe'],
+];
 const views = ['overview', 'news', 'ranking', 'papers', 'projects', 'blog'];
 const kinds = { papers: 'paper', projects: 'project', news: 'news' };
 const state = { view: 'overview', category: 'all', query: '', from: '', through: '', term: '', collection: 'all', type: 'all', sort: 'newest', codeOnly: false, unreadOnly: false, page: 1 };
@@ -54,7 +63,7 @@ function readRoute() {
   const params = new URLSearchParams(query);
   mapView = Object.hasOwn(mapViews, params.get('map')) ? params.get('map') : 'history';
   blogArticleId = view === 'blog' ? params.get('article') || '' : '';
-  const availableViews = publicSite ? views : [...views, 'saved', 'trash'];
+  const availableViews = [...views, ...extraViews, ...(publicSite ? [] : ['saved', 'trash'])];
   state.view = availableViews.includes(view) ? view : 'overview';
   state.category = categories.some(item => item.id === params.get('direction')) ? params.get('direction') : 'all';
   state.query = params.get('q') || '';
@@ -453,67 +462,88 @@ function renderBlogArticle(post) {
 let trendDays = 90;
 function paperTrendSection() {
   const result = paperTrend(activeItems(), categories, trendDays);
+  const keywords = state.view === 'keywords';
   if (!result) return '';
   const zh = locale === 'zh';
   const max = Math.max(1, ...result.directions.flatMap(row => [row.current, row.previous]));
   const paperLink = (key, value) => '#papers?' + new URLSearchParams({
     from: result.from, through: result.through, [key]: value,
   });
-  return `<section class="paper-trends">
-    <div class="trend-heading"><div><h2>${zh ? '论文往哪走' : 'Where research is heading'}</h2>
+  return `<section class="paper-trends" id="paper-analysis" tabindex="-1">
+    <div class="trend-heading"><div><h1>${keywords ? (zh ? '论文热词云' : 'Paper keyword cloud') : (zh ? '论文往哪走' : 'Where research is heading')}</h1>
     <p>${result.from} – ${result.through} · ${zh ? '近' : 'Last '}${trendDays}${zh ? ' 天' : ' days'} · ${result.recent} ${zh ? '篇论文' : 'papers'}</p></div>
     <label>${zh ? '时间范围' : 'Date range'} <select id="trend-days">${[30,90,180].map(days =>
       `<option value="${days}" ${trendDays === days ? 'selected' : ''}>${days} ${zh ? '天' : 'days'}</option>`).join('')}</select></label></div>
     <div class="trend-panels">
+      ${!keywords ? `
       <div class="trend-direction">
         <p class="trend-legend">${zh ? '本期 / 前一期（同等天数）' : 'Current / preceding period (same length)'}</p>
         ${result.directions.map(({id,color,current,previous}) => `<a href="${paperLink('direction',id)}" class="trend-row" style="--direction-ink:${color}" aria-label="${esc(D(id))}: ${current} / ${previous}">
           <strong>${esc(D(id))}</strong><div class="trend-bars"><i style="width:${current/max*100}%"></i><i style="width:${previous/max*100}%"></i></div><span>${current} / ${previous}</span></a>`).join('')}
       </div>
-      <div class="trend-terms"><h3>${zh ? '论文热词云' : 'Paper keyword cloud'}</h3>
+      ` : `<div class="trend-terms">
         <div class="trend-cloud">${result.terms.map(({id,count}) => `<a href="${paperLink('term',id)}" style="--term-size:${(0.85 + 1.2*Math.sqrt(count/result.terms[0].count)).toFixed(2)}rem">
           ${esc(paperTerms[id][zh ? 0 : 1])} <small>${count}</small></a>`).join('') || (zh ? '本期暂无匹配热词' : 'No tracked terms in this period')}</div>
-      </div>
+      </div>`}
     </div>
     <p class="trend-note">${zh ? '时间范围截至站内最新论文日期，按发布日期或 arXiv 公告日期计。论文可归入多个方向。热词统计匹配中英文标题的论文数。' : 'Periods end on the latest paper date in the archive and use publication or arXiv announcement dates. A paper may belong to multiple areas. Keywords count matches in Chinese and English titles.'}</p>
   </section>`;
 }
 
+function sidebarExtras() {
+  const zh = locale === 'zh';
+  const researchLinks = [
+    ['trends', '论文往哪走', 'Research trends', 'hot'],
+    ['keywords', '论文热词云', 'Paper keyword cloud', 'search'],
+  ];
+  return `<div class="sidebar-divider"></div>
+    <nav class="sidebar-extras" aria-label="${zh ? '论文分析' : 'Paper analysis'}">
+      <h2>${zh ? '论文分析' : 'Paper analysis'}</h2>
+      ${researchLinks.map(([id, titleZh, titleEn, glyph]) =>
+        `<a href="#${id}" ${state.view === id ? 'aria-current="page"' : ''}>${icon(glyph)}<span>${zh ? titleZh : titleEn}</span></a>`).join('')}
+    </nav>
+    <nav class="sidebar-extras" aria-label="${zh ? '更多功能' : 'More features'}">
+      <h2>${zh ? '更多功能' : 'More features'}</h2>
+      ${moreLinks.map(([id, titleZh, titleEn, glyph]) => {
+        const href = id === 'github' ? 'https://github.com/geekchen007/MultilingualAI-Hub' : './community.html?lang=' + locale + '#' + id;
+        return `<a href="${href}">${icon(glyph)}<span>${zh ? titleZh : titleEn}</span></a>`;
+      }).join('')}
+    </nav>`;
+}
+
 function render() {
+  const analysisView = extraViews.includes(state.view);
   document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en';
   document.title = `${T('brand')} · ${T('title')}`;
   const headingKey = ({ overview: 'headline', papers: 'papersTitle', projects: 'projectsTitle', news: 'newsTitle', ranking: 'rankingTitle', blog: 'blogTitle', saved: 'savedTitle', trash: 'trashTitle' })[state.view];
   const total = activeItems().length;
   $('#app').innerHTML = `
-    <a class="skip-link" href="#results">${T('skip')}</a>
+    <a class="skip-link" href="${analysisView ? '#paper-analysis' : '#results'}">${T('skip')}</a>
     <header class="header"><a class="brand" href="#overview"><span class="brand-mark">MIFS</span><span>${T('brand')}${locale === 'zh' ? '<span class="brand-en">MULTILINGUAL INTELLIGENCE FORESIGHT SYSTEM</span>' : ''}</span></a>
       <nav class="top-nav" aria-label="${T('research')}">${views.map(view => `<a href="${view === 'blog' ? blogHref : `#${view}`}" ${state.view === view ? 'class="active" aria-current="page"' : ''}>${T(view)}</a>`).join('')}</nav>
       <div class="header-end"><button class="theme-toggle" type="button" data-theme-toggle aria-label="${theme === 'light' ? (locale === 'zh' ? '切换到暗色主题' : 'Switch to dark theme') : (locale === 'zh' ? '切换到浅色主题' : 'Switch to light theme')}">${icon(theme === 'light' ? 'moon' : 'sun')}<span>${theme === 'light' ? (locale === 'zh' ? '暗色' : 'Dark') : (locale === 'zh' ? '浅色' : 'Light')}</span></button><button class="command-trigger" type="button" data-command aria-label="${T('searchLabel')}">${icon('search')}<span>${T('searchLabel')}</span><kbd>/</kbd></button><label class="sr-only" for="language">${T('language')}</label><select id="language" class="language-select"><option value="zh" ${locale === 'zh' ? 'selected' : ''}>中文</option><option value="en" ${locale === 'en' ? 'selected' : ''}>English</option></select><button class="icon-button menu-toggle" id="menu-toggle" aria-label="${T('menu')}" aria-expanded="false">${icon('menu')}</button></div>
     </header>
       <div class="layout"><aside class="sidebar" id="sidebar"><div class="sidebar-label">${T('research')}<span>RESEARCH</span></div><nav aria-label="${T('research')}">${[{ id: 'all', color: '#3ed8c4' }, ...categories].map(category => `<button class="category-button ${state.category === category.id ? 'active' : ''}" data-category="${category.id}" aria-pressed="${state.category === category.id}" title="${category.id === 'all' ? T('allDirections') : D(category.id)}"><span class="category-icon" style="--category-color:${category.color}">${icon(category.id === 'all' ? 'grid' : category.id)}</span><span>${category.id === 'all' ? T('allDirections') : D(category.id)}</span><span class="nav-count">${countDirection(category.id)}</span></button>`).join('')}</nav>
       <div class="sidebar-divider"></div><a class="saved-nav ranking-nav ${state.view === 'ranking' ? 'active' : ''}" href="#ranking">${icon('hot')}<span>${T('ranking')}</span><span>${activeItems().length}</span></a><a class="saved-nav ${state.view === 'news' ? 'active' : ''}" href="#news">${icon('news')}<span>${T('news')}</span><span>${activeItems().filter(item => item.kind === 'news').length}</span></a><a class="saved-nav ${state.view === 'blog' ? 'active' : ''}" href="${blogHref}">${icon('book')}<span>${T('blog')}</span><span>${blogPosts.length}</span></a>${['saved', 'trash'].map(view => `<a class="saved-nav ${state.view === view ? 'active' : ''}" href="#${view}" title="${T(view)}">${icon(view === 'saved' ? 'save' : 'trash')}<span>${T(view)}</span><span>${view === 'saved' ? activeItems().filter(item => library.saved.includes(item.id)).length : content.items.filter(item => library.deleted[item.id]).length}</span></a>`).join('')}
+      ${sidebarExtras()}
       <section class="sidebar-sync" id="sync-card"></section><div class="sidebar-bottom"><a class="text-button" href="/archive" target="_blank" rel="noopener">${locale === 'zh' ? '内容归档' : 'Content archive'}</a> · <button class="text-button" data-about>${T('about')}</button><br>v1.1 · ${T('persisted')}</div>
     </aside><main>
       ${!writable && !loading ? `<div class="service-banner">${T('apiUnavailable')}</div>` : ''}
-      ${!publicSite && state.view === 'blog' && blogArticleId ? '' : `<div class="page-heading"><div><div class="eyebrow">MULTILINGUAL INTELLIGENCE FORESIGHT SYSTEM · GLOBAL SIGNALS</div><h1>${state.category === 'all' ? T(headingKey) : esc(D(state.category))}</h1><p>${T(state.view === 'blog' ? 'blogSubhead' : 'subhead')}</p></div><span class="snapshot">${T('snapshot')}<b>${date(content.generatedAt)}</b>${T('localPapers', { n: content.localImport?.importedPapers || 0 })}</span></div>`}
+      ${analysisView || !publicSite && state.view === 'blog' && blogArticleId ? '' : `<div class="page-heading"><div><div class="eyebrow">MULTILINGUAL INTELLIGENCE FORESIGHT SYSTEM · GLOBAL SIGNALS</div><h1>${state.category === 'all' ? T(headingKey) : esc(D(state.category))}</h1><p>${T(state.view === 'blog' ? 'blogSubhead' : 'subhead')}</p></div><span class="snapshot">${T('snapshot')}<b>${date(content.generatedAt)}</b>${T('localPapers', { n: content.localImport?.importedPapers || 0 })}</span></div>`}
       ${state.view === 'overview' && state.category === 'all' ? globalAtlas() : ''}
       ${state.view === 'overview' && state.category === 'all' ? dailySignals() : ''}
       ${state.view === 'blog' ? renderBlog() : ''}
       ${state.view === 'overview' ? `<section class="direction-grid" aria-label="${T('research')}">${categories.map(category => `<button class="direction-card ${state.category === category.id ? 'active' : ''}" data-category="${category.id}" style="--category-color:${category.color}" aria-pressed="${state.category === category.id}"><div class="direction-top">${icon(category.id)}<span class="direction-code">${category.short}</span></div><h3>${D(category.id)}</h3><p><b>${countDirection(category.id)}</b><span>${T('total')}</span></p><span class="direction-map-label">${locale === 'zh' ? '地图 →' : 'MAP →'}</span></button>`).join('')}</section>` : ''}
-      ${state.view === 'overview' && state.category === 'all' ? paperTrendSection() : ''}
+      ${analysisView ? paperTrendSection() : ''}
       ${state.view === 'overview' && state.category !== 'all' ? technicalMapSection(state.category) : ''}
       ${state.view === 'ranking' ? rankingOverview() : ''}
-      <div class="content-layout" ${state.view === 'blog' ? 'hidden' : ''}><section class="content-section" id="results" tabindex="-1"><div class="section-heading"><div><span class="section-mark"></span><h2>${T(state.view === 'overview' ? 'library' : state.view)}</h2><span id="result-count" class="count"></span></div><button class="text-button" id="export-button">${T('export')}</button></div>
+      <div class="content-layout" ${state.view === 'blog' || analysisView ? 'hidden' : ''}><section class="content-section" id="results" tabindex="-1"><div class="section-heading"><div><span class="section-mark"></span><h2>${T(state.view === 'overview' ? 'library' : state.view)}</h2><span id="result-count" class="count"></span></div><button class="text-button" id="export-button">${T('export')}</button></div>
         <div class="search-box">${icon('search')}<input id="search" type="search" placeholder="${T('search')}" aria-label="${T('searchLabel')}" value="${esc(state.query)}"><kbd>/</kbd></div>
         <div class="filter-bar"><div class="type-tabs" ${kinds[state.view] ? 'hidden' : ''}>${['all', 'paper', 'project', 'news'].map(kind => `<button class="type-tab ${state.type === kind ? 'active' : ''}" data-type="${kind}" aria-pressed="${state.type === kind}">${T(kind)}</button>`).join('')}</div><div class="sort-options"><select id="collection" aria-label="${T('source')}">${(publicSite ? ['all', 'selected', 'hub', 'online'] : ['all', 'local', 'hub', 'online']).map(source => `<option value="${source}" ${state.collection === source ? 'selected' : ''}>${T(source === 'all' ? 'allSources' : source === 'selected' ? 'selectedPapers' : source)}</option>`).join('')}</select><label class="code-check"><input id="code-only" type="checkbox" ${state.codeOnly ? 'checked' : ''}>${T('codeOnly')}</label><label class="code-check"><input id="unread-only" type="checkbox" ${state.unreadOnly ? 'checked' : ''}>${T('unreadOnly')}</label><select id="sort" aria-label="${T('sort')}" ${state.view === 'ranking' ? 'disabled' : ''}>${['newest', 'oldest', 'title', 'stars', 'updated', 'added'].map(sort => `<option value="${sort}" ${state.sort === sort ? 'selected' : ''}>${T(sort === 'title' ? 'alphabetical' : sort)}</option>`).join('')}</select></div></div>
         <div id="active-filter"></div><div class="batch-bar" id="batch-bar"></div><div class="item-list" id="item-list" aria-live="polite"></div><div class="pagination" id="pagination"></div>
       </section><aside class="right-rail"><section class="rail-card"><div class="rail-heading"><h2>${T('research')}</h2><span>${T('total')} ${total}</span></div>${categories.map(category => `<div class="coverage-row"><div class="coverage-label"><span>${D(category.id)}</span><strong>${countDirection(category.id)}</strong></div><div class="coverage-bar" style="--category-color:${category.color}"><i style="width:${countDirection(category.id) / Math.max(1, ...categories.map(item => countDirection(item.id))) * 100}%"></i></div></div>`).join('')}<p class="rail-note">${T('statsHint')}</p></section>
         <section class="rail-card reading-card"><div class="rail-heading"><h2>${T('readingTitle')}</h2>${icon('book')}</div><p>${T('readingCopy')}</p><a class="secondary-button" href="#saved">${T('saved')}<span>${library.saved.length}</span></a><small>${T('persisted')}</small></section><section class="source-note"><h3>${T('sourceTitle')}</h3><p>${T('sourceCopy')}</p><button class="text-button" data-about>${T('about')}</button></section>
-      </aside></div><footer>${T('brand')} · MULTILINGUAL INTELLIGENCE FORESIGHT SYSTEM<span>${T('footer')}</span><nav class="community-footer" aria-label="${locale === 'en' ? 'Community' : '社区'}">${[
-    ['visitors', '访客星球', 'Visitor planet'], ['feedback', '反馈', 'Feedback'],
-    ['thanks', '致谢', 'Acknowledgements'], ['changes', '更新日志', 'Changelog'],
-    ['subscribe', '邮件订阅', 'Email subscription']
-  ].map(([id, zh, en]) => `<a href="./community.html?lang=${locale}#${id}">${locale === 'en' ? en : zh}</a>`).join('')}</nav></footer>
+      </aside></div><footer>${T('brand')} · MULTILINGUAL INTELLIGENCE FORESIGHT SYSTEM<span>${T('footer')}</span></footer>
     </main></div><dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow">${locale === 'zh' ? 'INTELLIGENCE DOSSIER · 情报档案' : 'INTELLIGENCE DOSSIER'}</span><button class="icon-button" data-close aria-label="${T('close')}">${icon('close')}</button></div><div id="dialog-content"></div></dialog><div id="toast" class="toast" role="status"></div>`;
   syncCardSignature = ''; renderSync(); renderResults();
 }
@@ -670,6 +700,11 @@ document.addEventListener('click', async event => {
     const heading = document.getElementById(target.dataset.blogSection);
     heading?.focus({ preventScroll: true });
     heading?.scrollIntoView({ block: 'start' });
+    return;
+  }
+  if (target.matches('a[href="#paper-analysis"]')) {
+    event.preventDefault();
+    $('#paper-analysis')?.focus();
     return;
   }
   if (target.matches('a[href="#results"]')) {
