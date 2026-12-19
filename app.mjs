@@ -1,7 +1,7 @@
 import { categories, hotScore, rankHotItems, selectItems, safeUrl, toBibtex } from './core.mjs';
 import { t, direction } from './i18n.mjs';
 import { icon } from './icons.mjs';
-import { research } from './research.mjs';
+import { research, references, benchmarks, feeds, modelIndex, complementary } from './research.mjs';
 import { technicalMaps } from './technical-maps.mjs';
 import { subscribeToContentRevisions } from './live-client.mjs';
 import { marked } from './vendor/marked.mjs';
@@ -203,49 +203,114 @@ function kindLabel(item) {
 const mapViews = {
   history: ['技术演进', 'Evolution'],
   architecture: ['架构概览', 'Architecture'],
-  challenges: ['五大挑战', 'Top 5 challenges'],
+  challenges: ['五大挑战', 'Five challenges'],
   scores: ['评测与榜单', 'Benchmarks']
 };
 let mapView = 'history';
 
+function rankingTable(rows, metric, lang) {
+  const labels = lang ? ['Model', 'Rank'] : ['模型', '名次'];
+  return `<table class="review-board"><thead><tr><th>${labels[1]}</th><th>${labels[0]}</th><th>${esc(metric)}</th></tr></thead>
+    <tbody>${rows.map(([model, value]) => `<tr><td>${rows.findIndex(row => row[1] === value) + 1}</td><th scope="row">${esc(model)}</th><td>${esc(value)}</td></tr>`).join('')}</tbody></table>`;
+}
+
+function paperRanking(board, lang) {
+  const source = `https://arxiv.org/html/${board.id}v1#S${board.section}.T${board.table}`;
+  const stamp = '20' + board.id.slice(0, 2) + '-' + board.id.slice(2, 4);
+  return `<section class="rank-group"><div class="review-foot"><span>${lang ? 'Paper snapshot' : '论文快照'} · ${stamp}</span>
+    ${external(source, (lang ? 'Source table ' : '查看原表 ') + board.table + ' ↗')}</div>
+    <h3 class="review-title">${esc(board.name)}</h3><p class="review-copy">${esc(board.scope[lang])}</p>
+    ${rankingTable(board.scores, board.metric, lang)}</section>`;
+}
+
+let snapshots = {};
+function feedRanking(id, lang) {
+  const snapshot = snapshots[id];
+  if (!snapshot || !feeds[id]) return '';
+  const [name, metric, url, zh, en, languages] = feeds[id];
+  const when = new Date(snapshot.at).toISOString().slice(0, 16).replace('T', ' ');
+  return `<section class="rank-group"><div class="review-foot"><span>${lang ? 'Last fetched' : '最近抓取'} · ${when} UTC</span>
+    ${external(url, 'Hugging Face ↗')}</div>
+    <h3 class="review-title">${esc(name)}</h3>
+    <p class="review-copy">${esc(lang ? en : zh)}${languages ? '<br>' + languages : ''}</p>
+    ${rankingTable(snapshot.rows, metric, lang)}</section>`;
+}
+
+function benchmarkSection(id, lang) {
+  const links = benchmarks[id] || [];
+  return `<div class="benchmark-head"><h3 class="review-title">${lang ? 'Leaderboards & evaluation suites' : '动态榜单与评测项目'}</h3>
+    ${external(modelIndex, (lang ? 'Artificial Analysis · All models' : 'Artificial Analysis · 模型总榜') + ' ↗')}</div>
+    <div class="benchmark-links">${links.map(item => external(item.url,
+      `<strong>${esc(item.name)} ↗</strong><span>${esc(item.scope[lang])}</span>`)).join('')}</div>
+    <p class="benchmark-hint">${lang ? 'Open each source for the latest results. Tables below use separate test protocols.' : '点击上方来源查看最新结果。下方各表的测试条件不同，请在同一张表内比较。'}</p>
+    <div data-feed="${id}">${feedRanking(id, lang)}</div>
+    ${[research[id].board, complementary[id]].filter(Boolean).map(board => paperRanking(board, lang)).join('')}`;
+}
+
+function challengeSection(issues, lang) {
+  return `<p class="review-copy">${lang
+    ? 'Five issues selected by the editors, in no particular order. Each note summarizes the cited study. The authors did not rank this list.'
+    : '这五项由本站根据下列研究选编，序号仅方便查阅。每条附第一作者或团队及论文原文，文献作者未对这五项统一排名。'}</p>
+    <ol class="review-issues">${issues.map(({ref, title, detail}, i) => {
+      const paper = references[ref];
+      return `<li><b>0${i+1}</b><strong>${esc(title[lang])}</strong><span>${esc(detail[lang])}
+        ${external('https://arxiv.org/abs/' + ref, `<strong>${esc(paper.author)} · ${paper.date.slice(0,4)}</strong> ${esc(paper.title)} ↗`, 'paper-credit')}</span></li>`;
+    }).join('')}</ol>`;
+}
+
+function editRoutes(map, lang) {
+  const works = research.edit.lanes.flatMap(l => l.works);
+  return `<div class="review-foot"><span>${lang ? 'Follow one route per row' : '每行是一条可独立采用的编辑路线'}</span>
+    <a href="./docs/technical-maps/edit.excalidraw" download>${lang ? 'Download architecture' : '下载可编辑架构图'} ↓</a></div>
+    <div class="edit-routes">${map.routes.map((ref, i) => `<div class="edit-route">${map.stages.map((stage, j) =>
+      `<div><small>${esc(stage.label[lang])}</small><strong>${esc(stage.nodes[i][lang])}</strong>
+      ${j === 2 ? external('https://arxiv.org/abs/' + ref, esc(works.find(w => w.id === ref).name) + ' ↗') : ''}</div>`
+    ).join('')}</div>`).join('')}</div>`;
+}
+
+function frontierNotes(lang) {
+  const notes = [
+    ['2603.11593','Hui Zhang · WeChat AI / Fudan / SYSU','WeEdit 把字形条件和强化学习串起来，同时优化指令、文字清晰度和背景。','WeEdit combines glyph supervision with rewards for instruction following, text clarity and preservation.'],
+    ['2605.08163','Liwei Cheng & Zirui Song · HIT / Alibaba','MultiTextEdit 在相同底图上更换语言。论文中 12 个系统的非英语均分均低于英语，检查文字细节比看整图相似度更有用。','MultiTextEdit varies language on matched images. All 12 systems scored lower outside English. Inspect scripts alongside image similarity.'],
+    ['2610.23751','Houyuan Chen & Fanzhou Wang · SenseTime / HKUST','MTEdit 在训练数据构造时联合生成连续修改轨迹，减少逐轮生成带来的偏差。它研究多轮一致性，未证明所有文字都能准确生成。','MTEdit builds training trajectories jointly to reduce accumulated drift. It tests sequential editing, not every script.'],
+    ['2612.14437','Xingyuan Li · Zhejiang University','多张参考图连续改稿时，按需检索历史视觉信息来维持身份。迁移到多语言海报后，仍需逐语种复测。','Cross-turn retrieval helps preserve identity across references. Multilingual posters still require script-specific validation.']
+  ];
+  return `<details class="edit-frontier" open><summary>${lang ? '2026 research · Authors, teams and evidence' : '2026 前沿研究 · 作者、团队与证据'}</summary>
+    <div>${notes.map(([id,who,zh,en])=>`<article>${external('https://arxiv.org/abs/'+id, references[id].date + ' · ' + esc(who) + ' ↗')}<p>${esc(lang ? en : zh)}</p></article>`).join('')}</div></details>`;
+}
+
+
 function reviewSection(id, lang) {
-  const { takeaway, lanes, issues, board } = research[id];
+  const { takeaway, lanes, issues } = research[id];
   const years = [...new Set(lanes.flatMap(lane => lane.works.map(w => w.year)))].sort();
   const label = (zh, en) => lang ? en : zh;
   const panel = key => `data-panel="${key}" ${mapView === key ? '' : 'hidden'}`;
-  const source = `https://arxiv.org/html/${board.id}v1#S${board.section}.T${board.table}`;
-  const stamp = '20' + board.id.slice(0, 2) + '-' + board.id.slice(2, 4);
   const tabs = Object.entries(mapViews).map(([key, names]) =>
     `<button data-map-view="${key}" aria-pressed="${mapView === key}">${names[lang]}</button>`).join('');
   const rows = lanes.map(lane => `<tr><th scope="row">${esc(lane.label[lang])}</th>${years.map(year => {
     const works = lane.works.filter(w => w.year === year);
     return `<td>${works.map(w => external('https://arxiv.org/abs/' + w.id,
-      `<strong>${esc(w.name)} ↗</strong><span>${esc(w.path[lang])}</span>`, 'milestone')).join('') || '·'}</td>`;
+      `<strong>${esc(w.name)} ↗</strong><span>${esc(w.path[lang])}</span><small>${esc(references[w.id].author)} · ${references[w.id].date.slice(0,7)}</small>`, 'milestone')).join('') || '·'}</td>`;
   }).join('')}</tr>`).join('');
   return `<div class="review-nav" role="group" aria-label="${label('地图视图','Map views')}">${tabs}</div>
     <div ${panel('history')}>
       <p class="review-copy">${esc(takeaway[lang])}</p>
+      <div class="review-count">2022 – 2026　·　${lanes.flatMap(lane => lane.works).length} ${label('项代表工作','selected works')}　·　${lanes.length} ${label('条技术路线','research tracks')}</div>
       <div class="matrix-scroll" tabindex="0" role="region" aria-label="${label('代表工作时间轴','Research timeline')}">
         <table class="matrix" style="--years:${years.length}">
           <thead><tr><th scope="col">${label('技术路线','Paradigm')}</th>${years.map(y => `<th scope="col">${y}</th>`).join('')}</tr></thead>
           <tbody>${rows}</tbody>
         </table>
       </div>
+      ${id === 'edit' ? frontierNotes(lang) : ''}
       <div class="review-foot">${label('年份按预印本首次发布计算，点击工作名称查看原文。','Years mark first preprints. Select a work to read the paper.')}
       <a href="./docs/technical-maps/${id}-timeline.excalidraw" download>${label('下载可编辑图','Download diagram')} ↓</a></div>
     </div>
     <div ${panel('challenges')}>
-      <ol class="review-issues">${issues.map((pair,i) => `<li><b>0${i+1}</b><strong>${esc(pair[lang*2])}</strong><span>${esc(pair[lang*2+1])}</span></li>`).join('')}</ol>
+      ${challengeSection(issues, lang)}
     </div>
     <div ${panel('scores')}>
-      <h3 class="review-title">${esc(board.name)}</h3>
-      <p class="review-copy">${esc(board.scope[lang])}</p>
-      <table class="review-board"><thead><tr><th>#</th><th>${label('模型','Model')}</th><th>${esc(board.metric)}</th></tr></thead>
-        <tbody>${board.scores.map(([model,value],i) => `<tr><td>${i+1}</td><th scope="row">${esc(model)}</th><td>${esc(value)}</td></tr>`).join('')}</tbody>
-      </table>
-      <div class="review-foot">${stamp} · ${label('论文榜单快照，非实时总榜','Paper snapshot, not a live ranking')} · ${board.metric.endsWith('↓') ? label('越低越好','Lower is better') : label('越高越好','Higher is better')}
-        ${external(source, label('查看原表','Source table') + ' ' + board.table + ' ↗')}
-      </div>
+      ${benchmarkSection(id, lang)}
     </div>`;
 }
 
@@ -268,7 +333,7 @@ function technicalMapSection(categoryId) {
     </header>
     ${reviewSection(categoryId, language)}
     <div data-panel="architecture" ${mapView === "architecture" ? "" : "hidden"}>
-    <div class="technology-map-flow">${stages}</div>
+    ${map.routes ? editRoutes(map, language) : `<div class="technology-map-flow">${stages}</div>`}
     <div class="technology-map-notes">
       <div class="map-notes-head">${icon('book')}<span>${locale === 'zh' ? '选型与验证关注' : 'SELECTION & VALIDATION'}</span></div>
       <ol>${checks}</ol>
@@ -812,6 +877,14 @@ document.documentElement.lang = locale === 'en' ? 'en' : 'zh-CN';
 const startupBrand = $('#startup-brand');
 if (startupBrand) startupBrand.textContent = T('brand');
 initAtmosphere();
+fetch('./data/leaderboards.json', { cache: 'no-cache' })
+  .then(response => response.ok ? response.json() : {})
+  .then(data => {
+    snapshots = data;
+    const region = $('[data-feed]');
+    if (region) region.innerHTML = feedRanking(region.dataset.feed, locale === 'en' ? 1 : 0);
+  })
+  .catch(() => { /* Source links and paper tables remain usable offline. */ });
 readRoute();
 if (publicSite) {
   try {

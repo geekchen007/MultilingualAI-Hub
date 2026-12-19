@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+  <defs><marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3b82f6"/></marker></defs>
+  <rect width="1200" height="820" fill="#ffffff"/>
+  <text x="40" y="57" fill="#123959" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="32" font-weight="650" text-anchor="start"><tspan x="40" dy="0">多语言图像编辑  /  四条技术路线</tspan></text>
+<text x="40" y="104" fill="#415e76" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="40" dy="0">同一条换字指令有两种语言要核对：用户下指令的语言，以及最终写入图像的文字。先标出要改和要保留的区域，再选择编辑方法。</tspan></text>
+<text x="40" y="175" fill="#45647b" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="40" dy="0">01   编辑任务  /  TASK</tspan></text>
+<rect x="40" y="203" width="244" height="88" rx="16" fill="#edf4ff" fill-opacity="1" stroke="#edf4ff" stroke-width="2"/>
+<text x="53" y="237" fill="#244f93" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="19" font-weight="500" text-anchor="start"><tspan x="53" dy="0">招牌换字</tspan></text>
+<text x="53" y="267" fill="#435c71" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="53" dy="0">Replace sign text</tspan></text>
+<line x1="290" y1="247" x2="315" y2="247" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="40" y="314" width="244" height="88" rx="16" fill="#e4f7f2" fill-opacity="1" stroke="#e4f7f2" stroke-width="2"/>
+<text x="53" y="348" fill="#08675f" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="19" font-weight="500" text-anchor="start"><tspan x="53" dy="0">局部修图</tspan></text>
+<text x="53" y="378" fill="#435c71" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="53" dy="0">Retouch a region</tspan></text>
+<line x1="290" y1="358" x2="315" y2="358" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="40" y="425" width="244" height="88" rx="16" fill="#f5f0ff" fill-opacity="1" stroke="#f5f0ff" stroke-width="2"/>
+<text x="53" y="459" fill="#744795" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="19" font-weight="500" text-anchor="start"><tspan x="53" dy="0">海报改版</tspan></text>
+<text x="53" y="489" fill="#435c71" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="53" dy="0">Revise a poster</tspan></text>
+<line x1="290" y1="469" x2="315" y2="469" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="40" y="536" width="244" height="88" rx="16" fill="#fff5e6" fill-opacity="1" stroke="#fff5e6" stroke-width="2"/>
+<text x="53" y="570" fill="#8b5021" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="19" font-weight="500" text-anchor="start"><tspan x="53" dy="0">多轮修改</tspan></text>
+<text x="53" y="600" fill="#435c71" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="53" dy="0">Edit over several turns</tspan></text>
+<line x1="290" y1="580" x2="315" y2="580" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<text x="328" y="175" fill="#45647b" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="328" dy="0">02   控制条件  /  CONDITION</tspan></text>
+<rect x="328" y="203" width="244" height="88" rx="16" fill="#edf4ff" fill-opacity="1" stroke="#edf4ff" stroke-width="2"/>
+<text x="341" y="237" fill="#244f93" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="19" font-weight="500" text-anchor="start"><tspan x="341" dy="0">目标字形与文字框</tspan></text>
+<text x="341" y="267" fill="#435c71" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="341" dy="0">Target glyphs and boxes</tspan></text>
+<line x1="578" y1="247" x2="603" y2="247" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="328" y="314" width="244" height="88" rx="16" fill="#e4f7f2" fill-opacity="1" stroke="#e4f7f2" stroke-width="2"/>
+<text x="341" y="348" fill="#08675f" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="19" font-weight="500" text-anchor="start"><tspan x="341" dy="0">区域蒙版与原图</tspan></text>
+<text x="341" y="378" fill="#435c71" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="341" dy="0">Mask and source image</tspan></text>
+<line x1="578" y1="358" x2="603" y2="358" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="328" y="425" width="244" height="88" rx="16" fill="#f5f0ff" fill-opacity="1" stroke="#f5f0ff" stroke-width="2"/>
+<text x="341" y="459" fill="#744795" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="19" font-weight="500" text-anchor="start"><tspan x="341" dy="0">图层顺序与透明度</tspan></text>
+<text x="341" y="489" fill="#435c71" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="341" dy="0">Layer order and opacity</tspan></text>
+<line x1="578" y1="469" x2="603" y2="469" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="328" y="536" width="244" height="88" rx="16" fill="#fff5e6" fill-opacity="1" stroke="#fff5e6" stroke-width="2"/>
+<text x="341" y="570" fill="#8b5021" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="19" font-weight="500" text-anchor="start"><tspan x="341" dy="0">参考图与历史指令</tspan></text>
+<text x="341" y="600" fill="#435c71" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="341" dy="0">References and edit history</tspan></text>
+<line x1="578" y1="580" x2="603" y2="580" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<text x="616" y="175" fill="#45647b" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="616" dy="0">03   编辑机制  /  METHOD</tspan></text>
+<rect x="616" y="203" width="244" height="88" rx="16" fill="#edf4ff" fill-opacity="1" stroke="#edf4ff" stroke-width="2"/>
+<text x="629" y="237" fill="#244f93" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="19" font-weight="500" text-anchor="start"><tspan x="629" dy="0">字形引导生成</tspan></text>
+<text x="629" y="267" fill="#435c71" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="629" dy="0">WeEdit</tspan></text>
+<line x1="866" y1="247" x2="891" y2="247" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="616" y="314" width="244" height="88" rx="16" fill="#e4f7f2" fill-opacity="1" stroke="#e4f7f2" stroke-width="2"/>
+<text x="629" y="348" fill="#08675f" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="19" font-weight="500" text-anchor="start"><tspan x="629" dy="0">复用未编辑区特征</tspan></text>
+<text x="629" y="378" fill="#435c71" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="629" dy="0">KV-Edit</tspan></text>
+<line x1="866" y1="358" x2="891" y2="358" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="616" y="425" width="244" height="88" rx="16" fill="#f5f0ff" fill-opacity="1" stroke="#f5f0ff" stroke-width="2"/>
+<text x="629" y="459" fill="#744795" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="19" font-weight="500" text-anchor="start"><tspan x="629" dy="0">分层后替换并合成</tspan></text>
+<text x="629" y="489" fill="#435c71" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="629" dy="0">Qwen-Image-Layered</tspan></text>
+<line x1="866" y1="469" x2="891" y2="469" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="616" y="536" width="244" height="88" rx="16" fill="#fff5e6" fill-opacity="1" stroke="#fff5e6" stroke-width="2"/>
+<text x="629" y="570" fill="#8b5021" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="19" font-weight="500" text-anchor="start"><tspan x="629" dy="0">检索跨轮视觉记忆</tspan></text>
+<text x="629" y="600" fill="#435c71" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="629" dy="0">Memory Fusion</tspan></text>
+<line x1="866" y1="580" x2="891" y2="580" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<text x="904" y="175" fill="#45647b" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="904" dy="0">04   独立验证  /  VERIFY</tspan></text>
+<rect x="904" y="203" width="244" height="88" rx="16" fill="#edf4ff" fill-opacity="1" stroke="#edf4ff" stroke-width="2"/>
+<text x="917" y="237" fill="#244f93" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="19" font-weight="500" text-anchor="start"><tspan x="917" dy="0">拼写、变音符与方向</tspan></text>
+<text x="917" y="267" fill="#435c71" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="917" dy="0">Spelling, marks and direction</tspan></text>
+<rect x="904" y="314" width="244" height="88" rx="16" fill="#e4f7f2" fill-opacity="1" stroke="#e4f7f2" stroke-width="2"/>
+<text x="917" y="348" fill="#08675f" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="19" font-weight="500" text-anchor="start"><tspan x="917" dy="0">目标完成与背景保真</tspan></text>
+<text x="917" y="378" fill="#435c71" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="917" dy="0">Task success and preservation</tspan></text>
+<rect x="904" y="425" width="244" height="88" rx="16" fill="#f5f0ff" fill-opacity="1" stroke="#f5f0ff" stroke-width="2"/>
+<text x="917" y="459" fill="#744795" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="19" font-weight="500" text-anchor="start"><tspan x="917" dy="0">遮挡关系与版面</tspan></text>
+<text x="917" y="489" fill="#435c71" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="917" dy="0">Occlusion and layout</tspan></text>
+<rect x="904" y="536" width="244" height="88" rx="16" fill="#fff5e6" fill-opacity="1" stroke="#fff5e6" stroke-width="2"/>
+<text x="917" y="570" fill="#8b5021" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="19" font-weight="500" text-anchor="start"><tspan x="917" dy="0">身份与历史约束</tspan></text>
+<text x="917" y="600" fill="#435c71" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="917" dy="0">Identity and prior constraints</tspan></text>
+<text x="40" y="692" fill="#123959" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="40" dy="0">验收时同时检查</tspan></text>
+<text x="40" y="736" fill="#355572" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="40" dy="0">同一张底图，固定指令语义，只更换目标文字。</tspan><tspan x="40" dy="18.75">按语种复核拼写、字形和书写方向。</tspan></text>
+<text x="423" y="736" fill="#355572" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="423" dy="0">同时记录指令成功率和蒙版外差异，防止几乎没</tspan><tspan x="423" dy="18.75">改图的系统仅凭保真度胜出。</tspan></text>
+<text x="806" y="736" fill="#355572" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="806" dy="0">多轮测试保留原图与每次修改，逐轮复查人物身</tspan><tspan x="806" dy="18.75">份、未改文字和已完成的要求。</tspan></text>
+  </svg>

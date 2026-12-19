@@ -5,7 +5,7 @@ import { readFile } from 'node:fs/promises';
 const bundle = JSON.parse(await readFile(new URL('../data/overseas-products.json', import.meta.url), 'utf8'));
 const content = JSON.parse(await readFile(new URL('../data/content.json', import.meta.url), 'utf8'));
 const ids = new Set(content.items.map(item => item.id));
-const allowedCategories = new Set(['asr', 'tts', 'omni', 'speech', 'text', 'image']);
+const allowedCategories = new Set(['asr', 'tts', 'omni', 'speech', 'text', 'image', 'edit', 'llm']);
 
 test('出海产品归档包含 12 个可公开核验的产品且不包含原始聊天字段', () => {
   assert.equal(bundle.items.length, 12);

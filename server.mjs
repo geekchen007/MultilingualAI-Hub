@@ -45,7 +45,7 @@ await sync.init();
 try { lastContentRevision = (await contentStore.revision()).revision; }
 catch { /* The content error is reported when a client requests content. */ }
 const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.txt': 'text/plain; charset=utf-8', '.md': 'text/plain; charset=utf-8' };
-const publicFiles = new Set(['index.html', 'styles.css', 'observatory.css', 'atmosphere.css', 'app.mjs', 'core.mjs', 'i18n.mjs', 'icons.mjs', 'technical-maps.mjs', 'research.mjs', ...categories.map(({ id }) => `docs/technical-maps/${id}-timeline.excalidraw`), 'live-client.mjs', 'favicon.svg', 'data/content.json', 'data/blog-posts.json', 'vendor/marked.mjs', 'data/SOURCE-LICENSE.txt', 'data/SOURCE-NOTICE.md']);
+const publicFiles = new Set(['index.html', 'styles.css', 'observatory.css', 'atmosphere.css', 'app.mjs', 'core.mjs', 'i18n.mjs', 'icons.mjs', 'technical-maps.mjs', 'research.mjs', 'data/leaderboards.json', 'docs/technical-maps/edit.excalidraw', ...categories.map(({ id }) => `docs/technical-maps/${id}-timeline.excalidraw`), 'live-client.mjs', 'favicon.svg', 'data/content.json', 'data/blog-posts.json', 'vendor/marked.mjs', 'data/SOURCE-LICENSE.txt', 'data/SOURCE-NOTICE.md']);
 const headers = {
   'Cache-Control': 'no-cache', 'X-Content-Type-Options': 'nosniff',
   'Content-Security-Policy': "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'",

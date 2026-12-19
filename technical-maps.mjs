@@ -196,6 +196,25 @@ export const technicalMaps = {
       ['阅读顺序、遮挡、表格和公式错误往往比 OCR 字面准确率更致命。', 'Reading order, occlusion, tables, and formulas often matter more than raw OCR accuracy.'],
       ['自动指标只能初筛，最终要逐区域检查漏译、错位、字体和背景。', 'Use automated metrics for triage, then inspect omissions, alignment, fonts, and background by region.']
     ]
+  },
+  edit: {
+    title: ['多语言图像编辑技术地图', 'Multilingual image editing technology map'],
+    summary: [
+      '同一条换字指令有两种语言要核对：用户下指令的语言，以及最终写入图像的文字。先标出要改和要保留的区域，再选择编辑方法。',
+      'The instruction language and the script rendered in the image may differ. Mark what should change and what must stay before selecting a method.'
+    ],
+    stages: [
+      {label:['编辑任务','TASK'],nodes:[['招牌换字','Replace sign text'],['局部修图','Retouch a region'],['海报改版','Revise a poster'],['多轮修改','Edit over several turns']]},
+      {label:['控制条件','CONDITION'],nodes:[['目标字形与文字框','Target glyphs and boxes'],['区域蒙版与原图','Mask and source image'],['图层顺序与透明度','Layer order and opacity'],['参考图与历史指令','References and edit history']]},
+      {label:['编辑机制','METHOD'],nodes:[['字形引导生成','Glyph-conditioned generation'],['复用未编辑区特征','Reuse protected features'],['分层后替换并合成','Decompose, replace, compose'],['检索跨轮视觉记忆','Retrieve visual memory']]},
+      {label:['独立验证','VERIFY'],nodes:[['拼写、变音符与方向','Spelling, marks and direction'],['目标完成与背景保真','Task success and preservation'],['遮挡关系与版面','Occlusion and layout'],['身份与历史约束','Identity and prior constraints']]}
+    ],
+    routes: ['2603.11593','2502.17363','2512.15603','2612.14437'],
+    checks: [
+      ['同一张底图，固定指令语义，只更换目标文字。按语种复核拼写、字形和书写方向。','Hold the image and intent fixed. Vary the target language and check spelling, glyphs and reading direction.'],
+      ['同时记录指令成功率和蒙版外差异，防止几乎没改图的系统仅凭保真度胜出。','Report task success and change outside the mask together so unchanged outputs cannot win on preservation alone.'],
+      ['多轮测试保留原图与每次修改，逐轮复查人物身份、未改文字和已完成的要求。','Save the original and each revision. Recheck identity, protected text and earlier requests after every turn.']
+    ]
   }
 };
 

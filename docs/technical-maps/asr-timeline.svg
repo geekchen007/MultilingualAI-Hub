@@ -1,31 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+<svg xmlns="http://www.w3.org/2000/svg" width="1690" height="1020" viewBox="0 0 1690 1020">
   <defs><marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3b82f6"/></marker></defs>
-  <rect width="1200" height="820" fill="#ffffff"/>
+  <rect width="1690" height="1020" fill="#ffffff"/>
   <text x="36" y="60" fill="#183550" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="34" font-weight="650" text-anchor="start"><tspan x="36" dy="0">多语言 ASR  · 技术演进</tspan></text>
 <text x="38" y="108" fill="#536880" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="18" font-weight="500" text-anchor="start"><tspan x="38" dy="0">研究范式   /   代表工作与关键机制                                      首次发布年份  →</tspan></text>
-<line x1="182" y1="170" x2="1152" y2="170" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<line x1="182" y1="170" x2="1642" y2="170" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
 <text x="196" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="196" dy="0">2022</tspan></text>
-<text x="441" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="441" dy="0">2023</tspan></text>
-<text x="686" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="686" dy="0">2025</tspan></text>
-<text x="931" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="931" dy="0">2026</tspan></text>
-<rect x="32" y="195" width="1136" height="209" rx="16" fill="#f0f5ff" fill-opacity="1" stroke="#e7edf5" stroke-width="2"/>
+<text x="490" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="490" dy="0">2023</tspan></text>
+<text x="784" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="784" dy="0">2024</tspan></text>
+<text x="1078" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="1078" dy="0">2025</tspan></text>
+<text x="1372" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="1372" dy="0">2026</tspan></text>
+<rect x="32" y="195" width="1626" height="209" rx="16" fill="#f0f5ff" fill-opacity="1" stroke="#e7edf5" stroke-width="2"/>
 <text x="48" y="302" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="21" font-weight="650" text-anchor="start"><tspan x="48" dy="0">声学表征</tspan></text>
-<rect x="429" y="254" width="231" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
-<text x="441" y="286" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="441" dy="0">MMS</tspan></text>
-<text x="441" y="321" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="441" dy="0">自监督语音 → 多语 CTC</tspan></text>
-<rect x="674" y="254" width="231" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
-<text x="686" y="286" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="686" dy="0">Omnilingual ASR</tspan></text>
-<text x="686" y="319" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="686" dy="0">共享编码器 → 长尾语种扩展</tspan></text>
-<rect x="32" y="418" width="1136" height="209" rx="16" fill="#edf9f6" fill-opacity="1" stroke="#e7edf5" stroke-width="2"/>
+<rect x="478" y="205" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="490" y="237" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="490" dy="0">Google USM</tspan></text>
+<text x="490" y="272" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="490" dy="0">自监督预训练 → 多语微调</tspan></text>
+<rect x="478" y="303" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="490" y="335" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="490" dy="0">MMS</tspan></text>
+<text x="490" y="370" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="490" dy="0">自监督语音 → 多语 CTC</tspan></text>
+<rect x="772" y="254" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="784" y="286" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="784" dy="0">OWSM-CTC</tspan></text>
+<text x="784" y="321" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="784" dy="0">纯编码器 → 多任务 CTC</tspan></text>
+<rect x="1066" y="254" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="1078" y="286" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="1078" dy="0">Omnilingual ASR</tspan></text>
+<text x="1078" y="321" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="1078" dy="0">共享编码器 → 长尾语种扩展</tspan></text>
+<rect x="32" y="418" width="1626" height="209" rx="16" fill="#edf9f6" fill-opacity="1" stroke="#e7edf5" stroke-width="2"/>
 <text x="48" y="525" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="21" font-weight="650" text-anchor="start"><tspan x="48" dy="0">生成式转写</tspan></text>
-<rect x="184" y="477" width="231" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<rect x="184" y="477" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
 <text x="196" y="509" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="196" dy="0">Whisper</tspan></text>
 <text x="196" y="544" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="196" dy="0">弱标注音频 → 序列解码</tspan></text>
-<rect x="674" y="477" width="231" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
-<text x="686" y="509" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="686" dy="0">FireRedASR-LLM</tspan></text>
-<text x="686" y="544" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="686" dy="0">声学编码 → 大模型转写</tspan></text>
-<rect x="919" y="477" width="231" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
-<text x="931" y="509" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="931" dy="0">Qwen3-ASR</tspan></text>
-<text x="931" y="544" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="931" dy="0">音频理解 → 多语转写</tspan></text>
-<text x="38" y="686" fill="#324b64" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="38" dy="0">Whisper 用大规模弱标注直接学习转写，MMS 先从无标注语音学习声学表示。后续系统逐步把语言模型接入解码端，</tspan><tspan x="38" dy="25">让上下文参与生僻词识别，也带来幻觉风险。</tspan></text>
+<rect x="772" y="428" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="784" y="460" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="784" dy="0">OWSM v3.1</tspan></text>
+<text x="784" y="495" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="784" dy="0">E-Branchformer → 开放转写</tspan></text>
+<rect x="772" y="526" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="784" y="558" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="784" dy="0">Canary</tspan></text>
+<text x="784" y="593" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="784" dy="0">精选数据 → 识别与翻译</tspan></text>
+<rect x="1066" y="477" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="1078" y="509" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="1078" dy="0">FireRedASR-LLM</tspan></text>
+<text x="1078" y="544" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="1078" dy="0">声学编码 → 大模型转写</tspan></text>
+<rect x="1360" y="477" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="1372" y="509" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="1372" dy="0">Qwen3-ASR</tspan></text>
+<text x="1372" y="544" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="1372" dy="0">音频理解 → 多语转写</tspan></text>
+<rect x="32" y="641" width="1626" height="209" rx="16" fill="#f6f2ff" fill-opacity="1" stroke="#e7edf5" stroke-width="2"/>
+<text x="48" y="748" fill="#72508f" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="21" font-weight="650" text-anchor="start"><tspan x="48" dy="0">误差分析</tspan></text>
+<rect x="478" y="700" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="490" y="732" fill="#72508f" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="490" dy="0">WER Standardization</tspan></text>
+<text x="490" y="767" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="490" dy="0">文本变体 → 评分规范化</tspan></text>
+<rect x="1066" y="651" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="1078" y="683" fill="#72508f" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="1078" dy="0">Whisper Hallucinations</tspan></text>
+<text x="1078" y="718" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="1078" dy="0">非语音输入 → 幻觉检测</tspan></text>
+<rect x="1066" y="749" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="1078" y="781" fill="#72508f" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="1078" dy="0">HiKE</tspan></text>
+<text x="1078" y="816" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="1078" dy="0">分层混语标注 → 切换评测</tspan></text>
+<rect x="1360" y="700" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="1372" y="732" fill="#72508f" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="1372" dy="0">HALAS</tspan></text>
+<text x="1372" y="767" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="1372" dy="0">人工标注 → 幻觉分析</tspan></text>
+<text x="38" y="910" fill="#324b64" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="38" dy="0">Whisper 用大规模弱标注直接学习转写，MMS 先从无标注语音学习声学表示。后续系统逐步把语言模型接入解码端，让上下文参与生僻词识别，也带来幻觉风险。</tspan></text>
   </svg>

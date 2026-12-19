@@ -1,0 +1,227 @@
+{
+  "llm": {
+    "at": "2026-12-19T08:42+00:00",
+    "rows": [
+      [
+        "anthropic/claude-opus-4.8",
+        99.0
+      ],
+      [
+        "google/gemma-4-31b-it-20260402",
+        98.33
+      ],
+      [
+        "anthropic/claude-opus-4.7",
+        98.0
+      ],
+      [
+        "openai/gpt-5.5",
+        97.0
+      ],
+      [
+        "google/gemini-3.1-pro-preview",
+        96.78
+      ],
+      [
+        "deepseek/deepseek-v4-flash-20260423",
+        96.25
+      ],
+      [
+        "anthropic/claude-sonnet-4.5",
+        96.0
+      ],
+      [
+        "openai/gpt-5.3-chat-20260303",
+        96.0
+      ],
+      [
+        "qwen/qwen3.6-plus-04-02",
+        96.0
+      ],
+      [
+        "anthropic/claude-sonnet-4.6",
+        95.56
+      ]
+    ]
+  },
+  "text": {
+    "at": "2026-12-19T08:42+00:00",
+    "rows": [
+      [
+        "google/gemini-3.1-flash-lite",
+        55.14
+      ],
+      [
+        "google/gemini-3.1-pro-preview",
+        54.99
+      ],
+      [
+        "google/gemini-2.5-pro",
+        54.46
+      ],
+      [
+        "google/translate-v2",
+        53.98
+      ],
+      [
+        "anthropic/claude-sonnet-4.5",
+        53.41
+      ],
+      [
+        "anthropic/claude-opus-4.8",
+        53.31
+      ],
+      [
+        "google/gemini-2.5-flash",
+        53.01
+      ],
+      [
+        "anthropic/claude-opus-4.7",
+        52.81
+      ],
+      [
+        "openai/gpt-5.5",
+        52.66
+      ],
+      [
+        "anthropic/claude-sonnet-4",
+        51.78
+      ]
+    ]
+  },
+  "asr": {
+    "at": "2026-12-19T08:42+00:00",
+    "rows": [
+      [
+        "assemblyai/assemblyai-stt-3-7 · 11/11",
+        6.82
+      ],
+      [
+        "gemini/gemini-transcribe-1 · 11/11",
+        8.64
+      ],
+      [
+        "microsoft/azure-speech-09-2026 · 10/11",
+        11.55
+      ],
+      [
+        "openai/gpt-transcribe · 11/11",
+        13.36
+      ],
+      [
+        "eesi-ai/nur-v1 · 10/11",
+        13.91
+      ],
+      [
+        "yoob/yoob-asr-pro-v1 · 10/11",
+        15.0
+      ],
+      [
+        "speechmatics/melia-1 · 10/11",
+        18.55
+      ],
+      [
+        "modulate/multilingual · 11/11",
+        19.27
+      ],
+      [
+        "soniox/stt-async-v5 · 10/11",
+        21.45
+      ],
+      [
+        "SperoAI/odesa-1-pro · 9/11",
+        21.73
+      ]
+    ]
+  },
+  "speech": {
+    "at": "2026-12-19T08:42+00:00",
+    "rows": [
+      [
+        "gpt-6-luna",
+        98.19
+      ],
+      [
+        "deepseek-v4.1-flash",
+        97.41
+      ],
+      [
+        "gemini-3.1-flash-lite",
+        97.35
+      ],
+      [
+        "gemma-4-31b",
+        96.55
+      ],
+      [
+        "gemma-4-26b",
+        96.09
+      ],
+      [
+        "gemini-2.5-flash-lite",
+        94.39
+      ],
+      [
+        "claude-haiku-5.5",
+        93.7
+      ],
+      [
+        "gpt-oss-120b",
+        93.51
+      ],
+      [
+        "soniox",
+        91.26
+      ],
+      [
+        "gpt-oss-20b",
+        88.16
+      ]
+    ]
+  },
+  "image": {
+    "at": "2026-12-19T08:42+00:00",
+    "rows": [
+      [
+        "Minicpm-V 2.6",
+        852.0
+      ],
+      [
+        "granite-vision-3.3-2b",
+        824.0
+      ],
+      [
+        "MiniMonkey",
+        806.0
+      ],
+      [
+        "H2OVL-Mississippi-2B",
+        782.0
+      ],
+      [
+        "InternVL2-1B",
+        779.0
+      ],
+      [
+        "InternVL2-4B",
+        776.0
+      ],
+      [
+        "InternVL2-2B",
+        768.0
+      ],
+      [
+        "H2OVL-Mississippi-0.8B",
+        751.0
+      ],
+      [
+        "Qwen-VL-Max",
+        723.0
+      ],
+      [
+        "Qwen-VL-Plus",
+        694.0
+      ]
+    ]
+  }
+}

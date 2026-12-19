@@ -91,9 +91,9 @@ const localPapers = localData.items.map(item => {
   const excerpt = official?.abstract?.split(/\s+/u).slice(0, 20).join(' ');
   return { ...item, ...(link || {}), summaryEn: excerpt ? `${excerpt}…` : null, abstractExcerptEn: excerpt ? `${excerpt}…` : null, excerptOnly: true };
 });
-const llmSelection = selected.items.filter(item => item.categories.includes('llm'))
+const curatedSelection = selected.items.filter(item => item.categories.some(id => ['llm', 'edit'].includes(id)))
   .map(item => ({ ...item, curated: true }));
-const merged = mergePapers(uniqueItems([...llmSelection, ...papers, ...onlineHubPapers, ...online.items]), localPapers);
+const merged = mergePapers(uniqueItems([...curatedSelection, ...papers, ...onlineHubPapers, ...online.items]), localPapers);
 const uniquePapers = uniqueItems(merged).map(item => {
   const github = item.repository ? projectMetadata[item.repository] || item.metrics?.github || null : null;
   const insight = item.repository ? insights[item.repository] || null : null;
@@ -156,7 +156,19 @@ const importedNews = uniqueItems([
   ...overseasNews,
   ...news.map(item => ({ ...item, titleZh: item.title, ...newsTranslations[item.id], collection: 'hub' })),
 ]);
-const items = [...uniquePapers, ...allProjects, ...importedNews];
+const items = [...uniquePapers, ...allProjects, ...importedNews].map(item => {
+  const inferred = classify([
+    item.title,
+    item.titleZh,
+    item.titleEn,
+    item.summary,
+    item.summaryZh,
+    item.summaryEn,
+  ].filter(Boolean).join(' '));
+  return inferred.length
+    ? { ...item, categories: [...new Set([...(item.categories || []), ...inferred])] }
+    : item;
+});
 const output = {
   source: '多语言智能先知系统 · 本地阅读与 Hub 归档', sourceUrl: 'https://mmaihot.com',
   archiveThrough: [...paperArchives, ...newsArchives].map(x => x.date).sort().at(-1),

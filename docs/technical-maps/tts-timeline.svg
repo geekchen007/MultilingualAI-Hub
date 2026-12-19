@@ -1,31 +1,55 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+<svg xmlns="http://www.w3.org/2000/svg" width="1690" height="1020" viewBox="0 0 1690 1020">
   <defs><marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3b82f6"/></marker></defs>
-  <rect width="1200" height="820" fill="#ffffff"/>
+  <rect width="1690" height="1020" fill="#ffffff"/>
   <text x="36" y="60" fill="#183550" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="34" font-weight="650" text-anchor="start"><tspan x="36" dy="0">多语言 TTS  · 技术演进</tspan></text>
 <text x="38" y="108" fill="#536880" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="18" font-weight="500" text-anchor="start"><tspan x="38" dy="0">研究范式   /   代表工作与关键机制                                      首次发布年份  →</tspan></text>
-<line x1="182" y1="170" x2="1152" y2="170" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
-<text x="196" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="196" dy="0">2023</tspan></text>
-<text x="441" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="441" dy="0">2024</tspan></text>
-<text x="686" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="686" dy="0">2025</tspan></text>
-<text x="931" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="931" dy="0">2026</tspan></text>
-<rect x="32" y="195" width="1136" height="209" rx="16" fill="#f0f5ff" fill-opacity="1" stroke="#e7edf5" stroke-width="2"/>
+<line x1="182" y1="170" x2="1642" y2="170" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<text x="196" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="196" dy="0">2022</tspan></text>
+<text x="490" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="490" dy="0">2023</tspan></text>
+<text x="784" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="784" dy="0">2024</tspan></text>
+<text x="1078" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="1078" dy="0">2025</tspan></text>
+<text x="1372" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="1372" dy="0">2026</tspan></text>
+<rect x="32" y="195" width="1626" height="209" rx="16" fill="#f0f5ff" fill-opacity="1" stroke="#e7edf5" stroke-width="2"/>
 <text x="48" y="302" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="21" font-weight="650" text-anchor="start"><tspan x="48" dy="0">离散语音</tspan></text>
-<rect x="184" y="254" width="231" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
-<text x="196" y="286" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="196" dy="0">VALL-E X</tspan></text>
-<text x="196" y="320" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="start"><tspan x="196" dy="0">跨语提示 → 编码单元预测</tspan></text>
-<rect x="919" y="254" width="231" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
-<text x="931" y="286" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="931" dy="0">Qwen3-TTS</tspan></text>
-<text x="931" y="321" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="931" dy="0">多码本预测 → 流式解码</tspan></text>
-<rect x="32" y="418" width="1136" height="209" rx="16" fill="#edf9f6" fill-opacity="1" stroke="#e7edf5" stroke-width="2"/>
+<rect x="184" y="254" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="196" y="286" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="196" dy="0">AudioLM</tspan></text>
+<text x="196" y="321" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="196" dy="0">语义单元 → 声学细节</tspan></text>
+<rect x="478" y="205" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="490" y="237" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="490" dy="0">VALL-E</tspan></text>
+<text x="490" y="272" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="490" dy="0">提示音频 → 预测神经编码</tspan></text>
+<rect x="478" y="303" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="490" y="335" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="490" dy="0">VALL-E X</tspan></text>
+<text x="490" y="370" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="490" dy="0">跨语提示 → 编码单元预测</tspan></text>
+<rect x="1066" y="254" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="1078" y="286" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="1078" dy="0">IndexTTS</tspan></text>
+<text x="1078" y="321" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="1078" dy="0">语音提示 → 可控零样本合成</tspan></text>
+<rect x="1360" y="254" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="1372" y="286" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="1372" dy="0">Qwen3-TTS</tspan></text>
+<text x="1372" y="321" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="1372" dy="0">多码本预测 → 流式解码</tspan></text>
+<rect x="32" y="418" width="1626" height="209" rx="16" fill="#edf9f6" fill-opacity="1" stroke="#e7edf5" stroke-width="2"/>
 <text x="48" y="525" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="21" font-weight="650" text-anchor="start"><tspan x="48" dy="0">流匹配</tspan></text>
-<rect x="429" y="428" width="231" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
-<text x="441" y="460" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="441" dy="0">CosyVoice</tspan></text>
-<text x="441" y="495" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="441" dy="0">语音单元 → 条件流匹配</tspan></text>
-<rect x="429" y="526" width="231" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
-<text x="441" y="558" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="441" dy="0">F5-TTS</tspan></text>
-<text x="441" y="592" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="start"><tspan x="441" dy="0">填充文本 → 并行生成频谱</tspan></text>
-<rect x="674" y="477" width="231" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
-<text x="686" y="509" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="686" dy="0">CosyVoice 3</tspan></text>
-<text x="686" y="544" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="686" dy="0">多语分词 → 后训练优化</tspan></text>
-<text x="38" y="686" fill="#324b64" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="38" dy="0">语音编码器把声音压成离散单元，便于语言模型逐步预测。流匹配则能并行还原连续声学细节。CosyVoice 将两者串</tspan><tspan x="38" dy="25">联，说明这两条路线可以互补。</tspan></text>
+<rect x="478" y="477" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="490" y="509" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="490" dy="0">Voicebox</tspan></text>
+<text x="490" y="544" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="490" dy="0">上下文补全 → 多语语音</tspan></text>
+<rect x="772" y="428" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="784" y="460" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="784" dy="0">CosyVoice</tspan></text>
+<text x="784" y="495" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="784" dy="0">语音单元 → 条件流匹配</tspan></text>
+<rect x="772" y="526" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="784" y="558" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="784" dy="0">F5-TTS</tspan></text>
+<text x="784" y="593" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="784" dy="0">填充文本 → 并行生成频谱</tspan></text>
+<rect x="1066" y="477" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="1078" y="509" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="1078" dy="0">CosyVoice 3</tspan></text>
+<text x="1078" y="544" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="1078" dy="0">多语分词 → 后训练优化</tspan></text>
+<rect x="32" y="641" width="1626" height="209" rx="16" fill="#f6f2ff" fill-opacity="1" stroke="#e7edf5" stroke-width="2"/>
+<text x="48" y="748" fill="#72508f" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="21" font-weight="650" text-anchor="start"><tspan x="48" dy="0">韵律与长文</tspan></text>
+<rect x="184" y="700" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="196" y="732" fill="#72508f" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="196" dy="0">Multi-sentence TTS</tspan></text>
+<text x="196" y="767" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="196" dy="0">多句上下文 → 韵律连贯</tspan></text>
+<rect x="1360" y="651" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="1372" y="683" fill="#72508f" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="1372" dy="0">Boundary-aware TTS</tspan></text>
+<text x="1372" y="718" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="1372" dy="0">韵律边界 → 增量生成</tspan></text>
+<rect x="1360" y="749" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="1372" y="781" fill="#72508f" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="1372" dy="0">LACI</tspan></text>
+<text x="1372" y="816" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="1372" dy="0">检测长文错误 → 回退重生成</tspan></text>
+<text x="38" y="910" fill="#324b64" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="38" dy="0">语音编码器把声音压成离散单元，便于语言模型逐步预测。流匹配则能并行还原连续声学细节。CosyVoice 将两者串联，说明这两条路线可以互补。</tspan></text>
   </svg>

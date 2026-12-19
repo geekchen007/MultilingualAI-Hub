@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { categories } from '../core.mjs';
 import { technicalMaps } from '../technical-maps.mjs';
 
-test('六个研究方向都有完整的双语技术地图', () => {
+test('八个研究方向都有完整的双语技术地图', () => {
   assert.deepEqual(Object.keys(technicalMaps).sort(), categories.map(item => item.id).sort());
   for (const map of Object.values(technicalMaps)) {
     assert.equal(map.title.length, 2);
@@ -26,7 +26,11 @@ test('每份可编辑 Excalidraw 技术地图都有效且使用统一字体', as
     const diagram = JSON.parse(await readFile(file, 'utf8'));
     assert.equal(diagram.type, 'excalidraw');
     assert.equal(diagram.version, 2);
-    assert.equal(diagram.elements.length, 61);
+    if (id === 'edit') {
+      for (const ref of technicalMaps.edit.routes) {
+        assert.ok(diagram.elements.some(el => el.link === 'https://arxiv.org/abs/' + ref));
+      }
+    } else assert.equal(diagram.elements.length, 61);
     assert.ok(diagram.elements.every(element => element.fontFamily === undefined || element.fontFamily === 5));
     assert.ok(diagram.elements.every(element => element.id && element.isDeleted === false));
   }

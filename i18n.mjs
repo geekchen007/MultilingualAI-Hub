@@ -31,7 +31,7 @@ export const messages = {
   localPapers: ['{n} 篇本地论文', '{n} papers from local reading'], snapshot: ['资料库更新', 'Library updated'], statsHint: ['全库统计，不随当前筛选变化；同一条目可关联多个方向。', 'Entire-library counts, independent of filters. An item may have multiple directions.'], readingTitle: ['你的研究清单', 'Your reading list'], readingCopy: ['收藏、已读、笔记与回收站，让每次阅读留下可继续的线索。', 'Use saved items, reading status, notes, and trash to keep research moving.'], persisted: ['保存在本地服务中', 'Stored on your local server'],
   sourceTitle: ['有来源，才有判断依据。', 'Evidence before judgement.'], sourceCopy: ['Stars 附采集时间，研究解读附原始来源；未知信息明确标记。', 'Stars include observation dates; insights link to evidence. Unknown fields stay explicit.'],
   close: ['关闭', 'Close'], language: ['界面语言', 'Interface language'], menu: ['切换方向导航', 'Toggle direction navigation'], skip: ['跳至内容', 'Skip to content'],
-  footer: ['为研究而整理，为探索而连接。', 'Organized for research. Connected for discovery.'], signal: ['听见 · 理解 · 连接', 'LISTEN · UNDERSTAND · CONNECT'], signalCopy: ['让声音、文字与画面跨越语言的边界。', 'Connect speech, text, and vision across languages.'], sixDirections: ['六个研究方向', 'Six research directions'],
+  footer: ['为研究而整理，为探索而连接。', 'Organized for research. Connected for discovery.'], signal: ['听见 · 理解 · 连接', 'LISTEN · UNDERSTAND · CONNECT'], signalCopy: ['让声音、文字与画面跨越语言的边界。', 'Connect speech, text, and vision across languages.'], sixDirections: ['八个研究方向', 'Eight research directions'],
 };
 messages.local = ['个人研究记录', 'Personal research history'];
 messages.localPapers = ['{n} 篇个人研究记录论文', '{n} papers from personal research history'];
@@ -47,6 +47,6 @@ export function t(locale, key, values = {}) {
 export const directionNames = {
   llm: ['多语言 LLM', 'Multilingual LLMs'],
   asr: ['多语言 ASR', 'Multilingual ASR'], tts: ['多语言 TTS', 'Multilingual TTS'], omni: ['全双工 OMNI', 'Full-duplex OMNI'],
-  speech: ['live translate', 'live translate'], text: ['文本翻译', 'Text translation'], image: ['图像翻译', 'Image translation'],
+  speech: ['live translate', 'live translate'], text: ['文本翻译', 'Text translation'], image: ['图像翻译', 'Image translation'], edit: ['多语言图像编辑', 'Multilingual Image Editing'],
 };
 export function direction(locale, id) { return directionNames[id]?.[locale === 'en' ? 1 : 0] || id; }

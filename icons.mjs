@@ -7,6 +7,7 @@ const paths = {
   speech: '<path d="M4 4h16v12H9l-5 4V4Z"/><path d="M8 8v4M12 6v8M16 8v4"/>',
   text: '<path d="M3 5h12M9 2v3M6 5c0 6 5 10 7 11M13 5c0 6-5 10-9 12M14 21l4-10 4 10M15 18h6"/>',
   image: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/>',
+  edit: '<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 16 1-4 7.5-7.5a1.4 1.4 0 0 1 2 2L10 14l-3 2Z"/><path d="m14 6 4 4"/>',
   save: '<path d="M6 3h12v19l-6-4-6 4V3Z"/>', search: '<circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/>',
   book: '<path d="M12 5c-3-2-7-2-10-1v15c4-1 7-1 10 1 3-2 6-2 10-1V4c-3-1-7-1-10 1Zm0 0v15"/>',
   close: '<path d="m6 6 12 12M6 18 18 6"/>', menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',

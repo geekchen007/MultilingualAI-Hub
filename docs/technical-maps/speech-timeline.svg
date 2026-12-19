@@ -1,30 +1,52 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+<svg xmlns="http://www.w3.org/2000/svg" width="1690" height="1020" viewBox="0 0 1690 1020">
   <defs><marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3b82f6"/></marker></defs>
-  <rect width="1200" height="820" fill="#ffffff"/>
+  <rect width="1690" height="1020" fill="#ffffff"/>
   <text x="36" y="60" fill="#183550" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="34" font-weight="650" text-anchor="start"><tspan x="36" dy="0">live translate  · 技术演进</tspan></text>
 <text x="38" y="108" fill="#536880" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="18" font-weight="500" text-anchor="start"><tspan x="38" dy="0">研究范式   /   代表工作与关键机制                                      首次发布年份  →</tspan></text>
-<line x1="182" y1="170" x2="1152" y2="170" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
-<text x="196" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="196" dy="0">2023</tspan></text>
-<text x="522.6666666666667" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="522.6666666666667" dy="0">2024</tspan></text>
-<text x="849.3333333333334" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="849.3333333333334" dy="0">2025</tspan></text>
-<rect x="32" y="195" width="1136" height="209" rx="16" fill="#f0f5ff" fill-opacity="1" stroke="#e7edf5" stroke-width="2"/>
+<line x1="182" y1="170" x2="1642" y2="170" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<text x="196" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="196" dy="0">2022</tspan></text>
+<text x="490" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="490" dy="0">2023</tspan></text>
+<text x="784" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="784" dy="0">2024</tspan></text>
+<text x="1078" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="1078" dy="0">2025</tspan></text>
+<text x="1372" y="152" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="22" font-weight="650" text-anchor="start"><tspan x="1372" dy="0">2026</tspan></text>
+<rect x="32" y="195" width="1626" height="209" rx="16" fill="#f0f5ff" fill-opacity="1" stroke="#e7edf5" stroke-width="2"/>
 <text x="48" y="302" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="21" font-weight="650" text-anchor="start"><tspan x="48" dy="0">语音直译</tspan></text>
-<rect x="184" y="254" width="312.6666666666667" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
-<text x="196" y="286" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="196" dy="0">SeamlessM4T</tspan></text>
-<text x="196" y="321" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="196" dy="0">源语音 → 译文 → 语音单元</tspan></text>
-<rect x="837.3333333333334" y="254" width="312.6666666666667" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
-<text x="849.3333333333334" y="286" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="849.3333333333334" dy="0">Hibiki</tspan></text>
-<text x="849.3333333333334" y="321" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="849.3333333333334" dy="0">双流解码 → 译文与语音</tspan></text>
-<rect x="32" y="418" width="1136" height="209" rx="16" fill="#edf9f6" fill-opacity="1" stroke="#e7edf5" stroke-width="2"/>
+<rect x="478" y="205" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="490" y="237" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="490" dy="0">SeamlessM4T</tspan></text>
+<text x="490" y="272" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="490" dy="0">源语音 → 译文 → 语音单元</tspan></text>
+<rect x="478" y="303" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="490" y="335" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="490" dy="0">Seamless</tspan></text>
+<text x="490" y="370" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="490" dy="0">流式翻译与表达保留</tspan></text>
+<rect x="1066" y="254" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="1078" y="286" fill="#334f9c" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="1078" dy="0">Hibiki</tspan></text>
+<text x="1078" y="321" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="1078" dy="0">双流解码 → 译文与语音</tspan></text>
+<rect x="32" y="418" width="1626" height="209" rx="16" fill="#edf9f6" fill-opacity="1" stroke="#e7edf5" stroke-width="2"/>
 <text x="48" y="525" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="21" font-weight="650" text-anchor="start"><tspan x="48" dy="0">读写策略</tspan></text>
-<rect x="510.6666666666667" y="477" width="312.6666666666667" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
-<text x="522.6666666666667" y="509" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="522.6666666666667" dy="0">StreamSpeech</tspan></text>
-<text x="522.6666666666667" y="544" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="522.6666666666667" dy="0">多任务对齐 → 增量输出</tspan></text>
-<rect x="837.3333333333334" y="428" width="312.6666666666667" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
-<text x="849.3333333333334" y="460" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="849.3333333333334" dy="0">SimulS2S-LLM</tspan></text>
-<text x="849.3333333333334" y="495" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="849.3333333333334" dy="0">推理期调度 → 同传语音</tspan></text>
-<rect x="837.3333333333334" y="526" width="312.6666666666667" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
-<text x="849.3333333333334" y="558" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="849.3333333333334" dy="0">StreamUni</tspan></text>
-<text x="849.3333333333334" y="593" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="849.3333333333334" dy="0">长音频 → 截断与生成决策</tspan></text>
-<text x="38" y="686" fill="#324b64" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="38" dy="0">同传的关键决策是何时提交译文。StreamSpeech 从对齐信号学习读写时机，Hibiki 同步建模两条语音流。遇到语</tspan><tspan x="38" dy="25">序倒置时，两者都要为尚未出现的关键词预留时间。</tspan></text>
+<rect x="184" y="477" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="196" y="509" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="196" dy="0">CIF SimulST</tspan></text>
+<text x="196" y="544" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="196" dy="0">累积声学证据 → 自适应输出</tspan></text>
+<rect x="478" y="477" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="490" y="509" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="490" dy="0">Blockwise Search</tspan></text>
+<text x="490" y="544" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="490" dy="0">分块束搜索 → 调节延迟</tspan></text>
+<rect x="772" y="477" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="784" y="509" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="784" dy="0">StreamSpeech</tspan></text>
+<text x="784" y="544" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="784" dy="0">多任务对齐 → 增量输出</tspan></text>
+<rect x="1066" y="428" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="1078" y="460" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="1078" dy="0">SimulS2S-LLM</tspan></text>
+<text x="1078" y="495" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="1078" dy="0">推理期调度 → 同传语音</tspan></text>
+<rect x="1066" y="526" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="1078" y="558" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="1078" dy="0">StreamUni</tspan></text>
+<text x="1078" y="593" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="1078" dy="0">长音频 → 截断与生成决策</tspan></text>
+<rect x="1360" y="477" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="1372" y="509" fill="#11695e" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="1372" dy="0">Streaming SpeechLLM</tspan></text>
+<text x="1372" y="544" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="1372" dy="0">对齐监督 → 学习等待或输出</tspan></text>
+<rect x="32" y="641" width="1626" height="209" rx="16" fill="#f6f2ff" fill-opacity="1" stroke="#e7edf5" stroke-width="2"/>
+<text x="48" y="748" fill="#72508f" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="21" font-weight="650" text-anchor="start"><tspan x="48" dy="0">部署与保真</tspan></text>
+<rect x="184" y="700" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="196" y="732" fill="#72508f" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="196" dy="0">Person Names in ST</tspan></text>
+<text x="196" y="767" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="196" dy="0">人名提取 → 实体保真评测</tspan></text>
+<rect x="1066" y="700" width="280" height="90" rx="16" fill="#ffffff" fill-opacity="1" stroke="#dae6ee" stroke-width="2"/>
+<text x="1078" y="732" fill="#72508f" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="1078" dy="0">On-device ST</tspan></text>
+<text x="1078" y="767" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="17" font-weight="500" text-anchor="start"><tspan x="1078" dy="0">流式识别 → 对齐驱动翻译</tspan></text>
+<text x="38" y="910" fill="#324b64" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="38" dy="0">同传的关键决策是何时提交译文。StreamSpeech 从对齐信号学习读写时机，Hibiki 同步建模两条语音流。遇到语序倒置时，两者都要为尚未出现的关键词预留时间</tspan><tspan x="38" dy="25">。</tspan></text>
   </svg>

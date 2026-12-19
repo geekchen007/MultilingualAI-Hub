@@ -2,12 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { classify, selectItems, uniqueItems, toBibtex, safeUrl } from '../core.mjs';
 
-test('六类业务可独立分类，避免普通图像生成进入图像翻译', () => {
+test('八类业务可独立分类，避免普通图像生成进入图像翻译或图像编辑', () => {
   assert.deepEqual(classify('Multilingual speech recognition ASR'), ['asr']);
   assert.deepEqual(classify('全双工流式 Omni 对话'), ['omni']);
   assert.deepEqual(classify('端到端语音翻译'), ['speech']);
   assert.deepEqual(classify('Neural machine translation'), ['text']);
   assert.deepEqual(classify('OCR image translation'), ['image']);
+  assert.deepEqual(classify('multilingual image editing with scene text control'), ['edit']);
+  assert.deepEqual(classify('局部修图与图像修复'), ['edit']);
   assert.deepEqual(classify('image generation'), []);
 });
 

@@ -32,7 +32,7 @@ const items = content.items
 
 const assets = [
   'styles.css', 'observatory.css', 'atmosphere.css', 'app.mjs', 'core.mjs',
-  'i18n.mjs', 'icons.mjs', 'technical-maps.mjs', 'research.mjs', ...categories.map(({ id }) => `docs/technical-maps/${id}-timeline.excalidraw`), 'live-client.mjs', 'favicon.svg',
+  'i18n.mjs', 'icons.mjs', 'technical-maps.mjs', 'research.mjs', 'data/leaderboards.json', 'docs/technical-maps/edit.excalidraw', ...categories.map(({ id }) => `docs/technical-maps/${id}-timeline.excalidraw`), 'live-client.mjs', 'favicon.svg',
   'vendor/marked.mjs', 'data/SOURCE-LICENSE.txt', 'data/SOURCE-NOTICE.md',
 ];
 await Promise.all(['data', 'vendor', 'docs/technical-maps'].map(folder => mkdir(path.join(output, folder), { recursive: true })));

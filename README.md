@@ -18,7 +18,7 @@ npm start
 ## 已实现
 
 - 总览、热点新闻、完整热点榜、论文、开源项目、我的收藏。
-- 六类业务筛选、分词关键词检索、含代码过滤、三种排序。
+- 八类业务筛选、分词关键词检索、含代码过滤、三种排序。
 - “我的本地阅读 / Hub 归档”来源筛选，元数据核对状态与公开来源编号。
 - 综合热度榜按新鲜度、方向交叉、证据出现次数与 GitHub Stars 透明计算；首页今日信号和完整榜共用同一排序。
 - 详情展示原文、作者、日期语义、来源归档文件；论文 BibTeX 复制。
@@ -82,10 +82,10 @@ npm run import:history
 
 - `index.html`、`styles.css`、`observatory.css`、`atmosphere.css`、`app.mjs`：页面、交互、浅色大气层、深海暗色主题与多语言轨道仪。
 - `core.mjs`：分类、检索、去重、URL 检查和引用生成。
-- `technical-maps.mjs`：六个研究方向的双语技术地图与选型关注点。
+- `technical-maps.mjs`：八个研究方向的双语技术地图与选型关注点。
 - `content-store.mjs`、`live-client.mjs`：内容归档哈希版本、文件变化检测与前台实时刷新。
 - `data/overseas-products.json`、`scripts/import-overseas-products.mjs`：本地 ChatGPT「终端出海&产品洞察」调研中的公开产品记录；运行 `npm run import:overseas` 可幂等刷新到热点新闻。
-- `docs/technical-maps/`：六份可编辑 `.excalidraw`、`.jpeg` 预览及总览联系表；运行 `npm run export:maps` 可重建源文件。
+- `docs/technical-maps/`：八个方向的可编辑 `.excalidraw`、演进时间线、`.jpeg` 预览及总览联系表；运行 `npm run export:maps` 可重建源文件。
 - `scripts/import-data.mjs`：本地数据导入。
 - `server.mjs`：仅监听回环地址的静态服务器，采用公开文件白名单。
 - `tests/`：核心行为与数据检查。

@@ -194,7 +194,7 @@ function escapeXml(value) {
   })[char]);
 }
 
-function renderSvg(elements) {
+function renderSvg(elements, width = 1200, height = 820) {
   const shapes = elements.map(element => {
     if (element.type === 'rectangle') {
       return `<rect x="${element.x}" y="${element.y}" width="${element.width}" height="${element.height}" rx="16" fill="${element.backgroundColor}" fill-opacity="${element.opacity / 100}" stroke="${element.strokeColor}" stroke-width="${element.strokeWidth}"/>`;
@@ -213,28 +213,56 @@ function renderSvg(elements) {
     }
     return '';
   }).join('\n');
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
   <defs><marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="${colors.accent}"/></marker></defs>
-  <rect width="1200" height="820" fill="#ffffff"/>
+  <rect width="${width}" height="${height}" fill="#ffffff"/>
   ${shapes}
   </svg>`;
+}
+
+function editArchitecture(map) {
+  const elements = [
+    text('title',40,25,1120,46,'多语言图像编辑  /  四条技术路线',32,{strokeColor:'#123959'}),
+    text('summary',40,87,1120,50,wrapText(map.summary[0],62),17,{strokeColor:'#415e76'})
+  ];
+  const colors = ['#244f93','#08675f','#744795','#8b5021'];
+  const tints = ['#edf4ff','#e4f7f2','#f5f0ff','#fff5e6'];
+  map.stages.forEach((stage,j) => {
+    const x = 40 + j*288;
+    elements.push(text('head'+j,x,158,248,32,'0'+(j+1)+'   '+stage.label[0]+'  /  '+stage.label[1],17,{strokeColor:'#45647b'}));
+    stage.nodes.forEach((node,i) => {
+      const y=203+i*111;
+      const key='route-'+i+'-'+j;
+      elements.push(rectangle(key,x,y,244,88,{strokeColor:tints[i],backgroundColor:tints[i]}));
+      elements.push(text(key+'-name',x+13,y+15,220,27,node[0],19,{strokeColor:colors[i]}));
+      const work=research.edit.lanes.flatMap(l=>l.works).find(w=>w.id===map.routes[i]);
+      const caption=j===2 ? work.name : node[1];
+      elements.push({...text(key+'-note',x+13,y+50,220,24,caption,14,{strokeColor:'#435c71'}),link:j===2?'https://arxiv.org/abs/'+work.id:null});
+      if(j<3) elements.push(arrow(key+'-arrow',x+250,y+44,25));
+    });
+  });
+  elements.push(text('verify',40,672,1080,30,'验收时同时检查',20,{strokeColor:'#123959'}));
+  map.checks.forEach((check,i) => {
+    elements.push(text('check'+i,40+i*383,721,350,86,wrapText(check[0],21),15,{strokeColor:'#355572'}));
+  });
+  return elements;
 }
 
 function timeline(id, map) {
   const { lanes, takeaway } = research[id];
   const years = [...new Set(lanes.flatMap(l => l.works.map(w => w.year)))].sort();
-  const width = 980 / years.length;
+  const width = 1470 / years.length;
   const out = [
     text('heading', 36, 26, 1080, 48, map.title[0].replace('技术地图', ' · 技术演进'), 34, { strokeColor: '#183550' }),
     text('sub', 38, 90, 1080, 30, '研究范式   /   代表工作与关键机制                                      首次发布年份  →', 18, { strokeColor: '#536880' }),
-    arrow('time', 182, 170, 970)
+    arrow('time', 182, 170, 1460)
   ];
   years.forEach((year, i) => out.push(text('year'+i, 196 + i*width, 130, 100, 30, String(year), 22, {strokeColor:colors.title})));
   lanes.forEach((lane, i) => {
     const y = 195 + i*223;
-    const ink = i ? '#11695e' : '#334f9c';
-    out.push(rectangle('lane'+i, 32, y, 1136, 209, {strokeColor:'#e7edf5',backgroundColor:i ? '#edf9f6':'#f0f5ff'}));
-    out.push(text('label'+i, 48, y+86, 130, 32, lane.label[0], 21, {strokeColor:ink}));
+    const ink = i === 2 ? "#72508f" : i === 3 ? "#8b5021" : i ? '#11695e' : '#334f9c';
+    out.push(rectangle('lane'+i, 32, y, 1626, 209, {strokeColor:'#e7edf5',backgroundColor:['#f0f5ff','#edf9f6','#f6f2ff','#fff6ec'][i]}));
+    out.push(text('label'+i, 48, y+86, 135, 32, lane.label[0], Math.min(21,Math.floor(130/lane.label[0].length)), {strokeColor:ink}));
     years.forEach((year, j) => {
       const x = 184 + j * width;
       const works = lane.works.filter(w => w.year === year);
@@ -246,7 +274,7 @@ function timeline(id, map) {
       });
     });
   });
-  out.push(text('summary',38,666,1090,110,wrapText(takeaway[0],52),20,{strokeColor:'#324b64'}));
+  out.push(text('summary',38,221+lanes.length*223,1580,110,wrapText(takeaway[0],74),20,{strokeColor:'#324b64'}));
   return out;
 }
 
@@ -255,7 +283,7 @@ const timelines = process.argv.includes('--timelines');
 const requested = new Set(process.argv.slice(2).filter(arg => arg !== '--timelines'));
 for (const [id, map] of Object.entries(technicalMaps)) {
   if (requested.size && !requested.has(id)) continue;
-  const elements = timelines ? timeline(id, map) : buildElements(id, map);
+  const elements = timelines ? timeline(id, map) : map.routes ? editArchitecture(map) : buildElements(id, map);
   const name = timelines ? id + '-timeline' : id;
   const document = {
     type: 'excalidraw',
@@ -269,6 +297,6 @@ for (const [id, map] of Object.entries(technicalMaps)) {
     files: {}
   };
   await writeFile(path.join(outputDirectory, `${name}.excalidraw`), `${JSON.stringify(document, null, 2)}\n`, 'utf8');
-  await writeFile(path.join(outputDirectory, `${name}.svg`), renderSvg(elements), 'utf8');
+  await writeFile(path.join(outputDirectory, `${name}.svg`), timelines ? renderSvg(elements, 1690, 351 + 223 * research[id].lanes.length) : renderSvg(elements), 'utf8');
   console.log(`${id}: ${elements.length} elements`);
 }
