@@ -563,6 +563,7 @@ window.addEventListener('hashchange', () => {
   const wasBlog = state.view === 'blog';
   readRoute();
   selected.clear();
+  if (loading) return;
   render();
   if (wasBlog || state.view === 'blog') {
     $('#blog-content')?.focus({ preventScroll: true });
@@ -603,8 +604,8 @@ async function refresh(initial = false) {
     }
   } catch {
     if (initial) {
-      try { const response = await fetch('/data/content.json'); if (!response.ok) throw new Error(); content = await response.json(); loading = false; render(); }
-      catch { loading = false; render(); $('#item-list').innerHTML = `<div class="empty-state">${T('loadFailed')}</div>`; }
+      try { content = await fetchArchive('/data/content.json'); loading = false; render(); }
+      catch { showStartupError(); }
     }
   } finally {
     polling = false;
@@ -613,6 +614,24 @@ async function refresh(initial = false) {
       refresh();
     }
   }
+}
+
+async function fetchArchive(url) {
+  const response = await fetch(url, { signal: AbortSignal.timeout(10000) });
+  if (!response.ok) throw new Error('archive_unavailable');
+  const archive = await response.json();
+  if (!Array.isArray(archive.items)) throw new Error('invalid_archive');
+  return archive;
+}
+
+function showStartupError() {
+  const preview = $('.startup-preview');
+  preview.setAttribute('aria-busy', 'false');
+  $('#startup-status').remove();
+  const message = $('.startup-content');
+  message.removeAttribute('aria-hidden');
+  message.innerHTML = `<div class="startup-error" role="alert"><p>${T('startupError')}</p><button type="button" class="secondary-button" id="startup-retry">${T('retry')}</button></div>`;
+  $('#startup-retry').addEventListener('click', () => location.reload());
 }
 
 function updateLiveRefresh() {
@@ -725,26 +744,25 @@ function initAtmosphere() {
   }, { passive: true });
 }
 
+document.documentElement.lang = locale === 'en' ? 'en' : 'zh-CN';
+$('#startup-brand').textContent = T('brand');
+$('#startup-status').textContent = T('startupStatus');
 initAtmosphere();
+readRoute();
 if (publicSite) {
-  readRoute();
   try {
-    const response = await fetch('./data/content.json');
-    if (!response.ok) throw new Error('archive_unavailable');
-    content = await response.json();
+    content = await fetchArchive('./data/content.json');
     loading = false;
     render();
   } catch {
-    loading = false;
-    render();
-    $('#item-list').textContent = T('loadFailed');
+    showStartupError();
   }
 } else {
   try {
-    const response = await fetch('/data/blog-posts.json');
+    const response = await fetch('/data/blog-posts.json', { signal: AbortSignal.timeout(4000) });
     if (response.ok) blogPosts = (await response.json()).posts || [];
   } catch { /* The blog remains available with an empty state if its archive is offline. */ }
-  readRoute(); render(); await refresh(true);
+  await refresh(true);
   const closeLiveRevisions = subscribeToContentRevisions({
     getRevision: () => contentRevision,
     onChange: () => refresh(),
