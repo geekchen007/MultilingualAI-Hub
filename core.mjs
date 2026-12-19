@@ -5,6 +5,7 @@ export const categories = [
   { id: 'speech', short: 'S2T / S2S', name: 'live translate', description: '跨语言听懂与表达，关注同传、延迟与语音生成。', color: '#168c87' },
   { id: 'text', short: 'MT', name: '文本翻译', description: '连接不同语言，跟踪机器翻译与跨语言理解。', color: '#c17a24' },
   { id: 'image', short: 'OCR / MT', name: '图像翻译', description: '理解画面里的语言，关注文字识别与版面还原。', color: '#c45b82' },
+  { id: 'llm', short: 'LLM', name: '多语言 LLM', description: '跟踪多语基座、训练语料、跨语迁移与分语言评测。', color: '#6d56b3' },
 ];
 
 export function classify(text) {
@@ -15,6 +16,7 @@ export function classify(text) {
     ['speech', /speech.to.speech translation|speech translation|语音翻译|同声传译|同传|simultaneous translation/iu],
     ['text', /machine translation|text translation|文本翻译|机器翻译|翻译大模型|qwen.?mt/iu],
     ['image', /image translation|图像翻译|图片翻译|视觉翻译|文档翻译|document translation/iu],
+    ['llm', /(?:multilingual|cross.lingual)\s+(?:large\s+)?(?:language models?|llms?)\b|多语言(?:基座|大模型|语言模型|\s*LLMs?)|\b(?:LLMs?|large language models?)\b.{0,32}\bmultilinguality\b/iu],
   ];
   return rules.filter(([, rule]) => rule.test(text)).map(([id]) => id);
 }

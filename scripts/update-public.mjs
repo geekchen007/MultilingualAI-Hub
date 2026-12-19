@@ -28,7 +28,7 @@ if (!Array.isArray(current.items) || !current.items.length) {
 let discovered = [];
 let arxivOk = false;
 try {
-  const query = '(all:multilingual AND (all:"speech recognition" OR all:"text-to-speech" OR all:"machine translation")) OR all:"full-duplex" OR all:"simultaneous speech translation" OR all:"in-image machine translation"';
+  const query = '(all:multilingual AND (all:"speech recognition" OR all:"text-to-speech" OR all:"machine translation" OR all:"large language model" OR all:LLM)) OR all:"full-duplex" OR all:"simultaneous speech translation" OR all:"in-image machine translation"';
   const params = new URLSearchParams({
     search_query: query, sortBy: 'submittedDate', sortOrder: 'descending', max_results: '60',
   });

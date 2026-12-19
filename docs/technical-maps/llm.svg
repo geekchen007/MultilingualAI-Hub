@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820">
+  <defs><marker id="arrowhead" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#3b82f6"/></marker></defs>
+  <rect width="1200" height="820" fill="#ffffff"/>
+  <text x="50" y="63" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="28" font-weight="650" text-anchor="start"><tspan x="50" dy="0">多语言 LLM 技术地图</tspan></text>
+<text x="50" y="100" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="18" font-weight="500" text-anchor="start"><tspan x="50" dy="0">追踪大模型如何分配不同语言的训练资源，以及低资源语种、方言和本地文化知识能否从通用基座中受益。</tspan></text>
+<line x1="50" y1="143" x2="1150" y2="143" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="50" y="163" width="250" height="418" rx="16" fill="#dbe4ff" fill-opacity="0.42" stroke="#94a3b8" stroke-width="2"/>
+<text x="67" y="197" fill="#3b82f6" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="start"><tspan x="67" dy="0">01</tspan></text>
+<text x="67" y="227" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="67" dy="0">语料</tspan></text>
+<text x="67" y="254" fill="#3b82f6" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="67" dy="0">DATA</tspan></text>
+<rect x="67" y="276" width="216" height="56" rx="16" fill="#a5d8ff" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="175" y="310" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="175" dy="0">语种覆盖</tspan></text>
+<rect x="67" y="348" width="216" height="56" rx="16" fill="#d3f9d8" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="175" y="382" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="175" dy="0">语料去重</tspan></text>
+<rect x="67" y="420" width="216" height="56" rx="16" fill="#e5dbff" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="175" y="454" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="175" dy="0">语种配比</tspan></text>
+<rect x="67" y="492" width="216" height="56" rx="16" fill="#fff3bf" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="175" y="526" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="175" dy="0">本地语料来源</tspan></text>
+<line x1="296" y1="193" x2="332" y2="193" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="340" y="163" width="250" height="418" rx="16" fill="#e5dbff" fill-opacity="0.42" stroke="#94a3b8" stroke-width="2"/>
+<text x="357" y="197" fill="#3b82f6" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="start"><tspan x="357" dy="0">02</tspan></text>
+<text x="357" y="227" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="357" dy="0">预训练</tspan></text>
+<text x="357" y="254" fill="#3b82f6" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="357" dy="0">PRETRAIN</tspan></text>
+<rect x="357" y="276" width="216" height="56" rx="16" fill="#d3f9d8" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="465" y="310" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="465" dy="0">共享词表</tspan></text>
+<rect x="357" y="348" width="216" height="56" rx="16" fill="#e5dbff" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="465" y="382" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="465" dy="0">语言采样</tspan></text>
+<rect x="357" y="420" width="216" height="56" rx="16" fill="#fff3bf" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="465" y="454" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="465" dy="0">跨语迁移</tspan></text>
+<rect x="357" y="492" width="216" height="56" rx="16" fill="#a5d8ff" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="465" y="526" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="465" dy="0">模型容量</tspan></text>
+<line x1="586" y1="193" x2="622" y2="193" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="630" y="163" width="250" height="418" rx="16" fill="#d3f9d8" fill-opacity="0.42" stroke="#94a3b8" stroke-width="2"/>
+<text x="647" y="197" fill="#3b82f6" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="start"><tspan x="647" dy="0">03</tspan></text>
+<text x="647" y="227" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="647" dy="0">后训练</tspan></text>
+<text x="647" y="254" fill="#3b82f6" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="647" dy="0">POST-TRAIN</tspan></text>
+<rect x="647" y="276" width="216" height="56" rx="16" fill="#e5dbff" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="755" y="310" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="755" dy="0">多语指令微调</tspan></text>
+<rect x="647" y="348" width="216" height="56" rx="16" fill="#fff3bf" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="755" y="382" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="755" dy="0">低资源适配</tspan></text>
+<rect x="647" y="420" width="216" height="56" rx="16" fill="#a5d8ff" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="755" y="454" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="755" dy="0">多语偏好优化</tspan></text>
+<rect x="647" y="492" width="216" height="56" rx="16" fill="#d3f9d8" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="755" y="526" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="755" dy="0">语码切换</tspan></text>
+<line x1="876" y1="193" x2="912" y2="193" stroke="#3b82f6" stroke-width="2" marker-end="url(#arrowhead)"/>
+<rect x="920" y="163" width="250" height="418" rx="16" fill="#ffd8a8" fill-opacity="0.42" stroke="#94a3b8" stroke-width="2"/>
+<text x="937" y="197" fill="#3b82f6" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="start"><tspan x="937" dy="0">04</tspan></text>
+<text x="937" y="227" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="937" dy="0">评测</tspan></text>
+<text x="937" y="254" fill="#3b82f6" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="15" font-weight="500" text-anchor="start"><tspan x="937" dy="0">EVALUATE</tspan></text>
+<rect x="937" y="276" width="216" height="56" rx="16" fill="#fff3bf" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="1045" y="310" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="1045" dy="0">分语种结果</tspan></text>
+<rect x="937" y="348" width="216" height="56" rx="16" fill="#a5d8ff" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="1045" y="382" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="1045" dy="0">区域文化知识</tspan></text>
+<rect x="937" y="420" width="216" height="56" rx="16" fill="#d3f9d8" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="1045" y="454" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="1045" dy="0">分词效率</tspan></text>
+<rect x="937" y="492" width="216" height="56" rx="16" fill="#e5dbff" fill-opacity="1" stroke="#3b82f6" stroke-width="1.5"/>
+<text x="1045" y="526" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="16" font-weight="500" text-anchor="middle"><tspan x="1045" dy="0">跨语安全一致性</tspan></text>
+<text x="50" y="624" fill="#1e40af" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="20" font-weight="650" text-anchor="start"><tspan x="50" dy="0">选型与验证关注</tspan></text>
+<rect x="50" y="642" width="346" height="128" rx="16" fill="#fff3bf" fill-opacity="1" stroke="#d6a84b" stroke-width="1.5"/>
+<text x="63" y="668" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="63" dy="0">01  分别核对语料覆盖、模型宣称支持的语言以及实</tspan><tspan x="63" dy="17.5">际参加评测的语言。</tspan></text>
+<rect x="420" y="642" width="346" height="128" rx="16" fill="#fff3bf" fill-opacity="1" stroke="#d6a84b" stroke-width="1.5"/>
+<text x="433" y="668" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="433" dy="0">02  按语言和任务拆看结果，重点观察低资源语言及</tspan><tspan x="433" dy="17.5">非拉丁文字。</tspan></text>
+<rect x="790" y="642" width="346" height="128" rx="16" fill="#fff3bf" fill-opacity="1" stroke="#d6a84b" stroke-width="1.5"/>
+<text x="803" y="668" fill="#374151" font-family="Noto Sans SC, Microsoft YaHei UI, sans-serif" font-size="14" font-weight="500" text-anchor="start"><tspan x="803" dy="0">03  比较部署成本时，把词表在目标语言上的分词长</tspan><tspan x="803" dy="17.5">度计入推理预算。</tspan></text>
+  </svg>

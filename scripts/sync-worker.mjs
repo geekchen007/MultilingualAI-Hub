@@ -17,7 +17,7 @@ const fetchText = async url => {
 progress('discover');
 let sourceSuccess = 0;
 try {
-  const query = '(all:"multilingual" AND (all:"speech" OR all:"translation")) OR all:"full-duplex" OR all:"text-to-speech" OR all:"document translation"';
+  const query = '(all:"multilingual" AND (all:"speech" OR all:"translation" OR all:"large language model" OR all:LLM)) OR all:"full-duplex" OR all:"text-to-speech" OR all:"document translation"';
   const xml = await fetchText(`https://export.arxiv.org/api/query?search_query=${encodeURIComponent(query)}&sortBy=submittedDate&sortOrder=descending&max_results=40`);
   if (!xml.includes('<feed')) throw new Error('invalid_feed');
   const items = parseArxivFeed(xml);

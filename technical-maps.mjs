@@ -1,4 +1,22 @@
 export const technicalMaps = {
+  llm: {
+    title: ['多语言 LLM 技术地图', 'Multilingual LLM technology map'],
+    summary: [
+      '追踪大模型如何分配不同语言的训练资源，以及低资源语种、方言和本地文化知识能否从通用基座中受益。',
+      'Track how language models allocate training resources across languages and serve low-resource languages, dialects and regional knowledge.'
+    ],
+    stages: [
+      { label: ['语料', 'DATA'], nodes: [['语种覆盖', 'Language coverage'], ['语料去重', 'Corpus deduplication'], ['语种配比', 'Language mixture'], ['本地语料来源', 'Local data sources']] },
+      { label: ['预训练', 'PRETRAIN'], nodes: [['共享词表', 'Shared vocabulary'], ['语言采样', 'Language sampling'], ['跨语迁移', 'Cross-lingual transfer'], ['模型容量', 'Model capacity']] },
+      { label: ['后训练', 'POST-TRAIN'], nodes: [['多语指令微调', 'Multilingual instruction tuning'], ['低资源适配', 'Low-resource adaptation'], ['多语偏好优化', 'Multilingual preference tuning'], ['语码切换', 'Code-switching']] },
+      { label: ['评测', 'EVALUATE'], nodes: [['分语种结果', 'Per-language results'], ['区域文化知识', 'Regional knowledge'], ['分词效率', 'Tokenization efficiency'], ['跨语安全一致性', 'Cross-language safety']] }
+    ],
+    checks: [
+      ['分别核对语料覆盖、模型宣称支持的语言以及实际参加评测的语言。', 'Check corpus coverage, claimed language support and evaluated languages separately.'],
+      ['按语言和任务拆看结果，重点观察低资源语言及非拉丁文字。', 'Break results down by language and task, especially for low-resource languages and non-Latin scripts.'],
+      ['比较部署成本时，把词表在目标语言上的分词长度计入推理预算。', 'Account for tokenization length in the target languages when comparing deployment costs.']
+    ]
+  },
   asr: {
     title: ['多语言 ASR 技术地图', 'Multilingual ASR technology map'],
     summary: [

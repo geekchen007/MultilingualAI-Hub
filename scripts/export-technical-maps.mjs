@@ -220,7 +220,9 @@ function renderSvg(elements) {
 }
 
 await mkdir(outputDirectory, { recursive: true });
+const requested = new Set(process.argv.slice(2));
 for (const [id, map] of Object.entries(technicalMaps)) {
+  if (requested.size && !requested.has(id)) continue;
   const elements = buildElements(id, map);
   const document = {
     type: 'excalidraw',

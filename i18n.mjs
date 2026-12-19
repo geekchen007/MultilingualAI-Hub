@@ -45,6 +45,7 @@ export function t(locale, key, values = {}) {
   return value.replace(/\{(\w+)\}/gu, (_, name) => String(values[name] ?? `{${name}}`));
 }
 export const directionNames = {
+  llm: ['多语言 LLM', 'Multilingual LLMs'],
   asr: ['多语言 ASR', 'Multilingual ASR'], tts: ['多语言 TTS', 'Multilingual TTS'], omni: ['全双工 OMNI', 'Full-duplex OMNI'],
   speech: ['live translate', 'live translate'], text: ['文本翻译', 'Text translation'], image: ['图像翻译', 'Image translation'],
 };

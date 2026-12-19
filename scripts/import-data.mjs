@@ -62,6 +62,7 @@ try { localData = JSON.parse(await readFile(path.join(root, 'data/local-papers.j
 catch (error) { if (error.code !== 'ENOENT') throw error; }
 const metadata = await readJson(path.join(root, '.local/paper-metadata.json'), {});
 const online = await readJson(path.join(root, 'data/online-papers.json'), { items: [] });
+const selected = await readJson(path.join(root, 'data/public-selected.json'), { items: [] });
 const onlineHub = await readJson(path.join(root, 'data/online-hub.json'), { entries: [] });
 const projectMetadata = await readJson(path.join(root, 'data/project-metadata.json'), {});
 const insights = await readJson(path.join(root, 'data/project-insights.json'), {});
@@ -90,7 +91,9 @@ const localPapers = localData.items.map(item => {
   const excerpt = official?.abstract?.split(/\s+/u).slice(0, 20).join(' ');
   return { ...item, ...(link || {}), summaryEn: excerpt ? `${excerpt}…` : null, abstractExcerptEn: excerpt ? `${excerpt}…` : null, excerptOnly: true };
 });
-const merged = mergePapers(uniqueItems([...papers, ...onlineHubPapers, ...online.items]), localPapers);
+const llmSelection = selected.items.filter(item => item.categories.includes('llm'))
+  .map(item => ({ ...item, curated: true }));
+const merged = mergePapers(uniqueItems([...llmSelection, ...papers, ...onlineHubPapers, ...online.items]), localPapers);
 const uniquePapers = uniqueItems(merged).map(item => {
   const github = item.repository ? projectMetadata[item.repository] || item.metrics?.github || null : null;
   const insight = item.repository ? insights[item.repository] || null : null;
