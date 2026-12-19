@@ -14,10 +14,6 @@ nav a, .community-actions a { padding:6px 11px; border:1px solid var(--line); bo
 nav a:hover,.community-actions a:hover { background:var(--bg); text-decoration:underline; }
 section { padding:24px; margin-block:14px; background:var(--surface); border:1px solid var(--line); border-radius:12px; scroll-margin-top:14px; }
 section:target { border-color:var(--accent); }
-.planet { padding:16px; margin:0 0 18px; border-radius:10px; background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent) 22%,var(--bg)),var(--bg) 74%); }
-.visitor-counts { display:grid; grid-template-columns:repeat(3,1fr); list-style:none; margin:0; padding:0; gap:10px; }
-.visitor-counts li { padding:7px 12px; display:flex; align-items:center; justify-content:space-between; gap:7px; }
-.visitor-counts strong { font-size:21px; color:var(--accent); }
 button,select { font:inherit; color:inherit; padding:6px 12px; border:1px solid var(--line); border-radius:6px; background:var(--surface); }
 button { color:var(--surface); background:var(--accent); cursor:pointer; }
 #recent-changes { margin:13px 0 0; padding:0; list-style:none; }
@@ -25,8 +21,6 @@ button { color:var(--surface); background:var(--accent); cursor:pointer; }
 #recent-changes time,#recent-changes code { font-size:.85rem; color:var(--muted); }
 @media(max-width:570px) {
   section { padding:17px; }
-  .visitor-counts { grid-template-columns:repeat(2,1fr); }
-  .visitor-counts li { padding:4px; flex-wrap:wrap; }
   #recent-changes li { grid-template-columns:1fr auto; }
   #recent-changes a { grid-column:1/-1; grid-row:2; overflow-wrap:anywhere; }
 }

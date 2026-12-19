@@ -510,18 +510,30 @@ function sidebarExtras() {
     </nav>`;
 }
 
-async function loadVisitorCount() {
-  const counter = $('#sidebar-visitor-count');
-  if (!counter || !publicSite) return;
+const publicHome = 'https://geekchen007.github.io/MultilingualAI-Hub/';
+let pageViewRequest;
+
+async function recordPageView() {
   try {
-    const response = await fetch('./data/community.json', { signal: AbortSignal.timeout(5000) });
-    if (!response.ok) return;
-    const data = await response.json();
-    if (!data.visitorsAvailable || !data.visitors) return;
-    counter.textContent = Object.values(data.visitors)
-      .reduce((total, count) => total + Number(count || 0), 0)
-      .toLocaleString(locale === 'zh' ? 'zh-CN' : 'en');
-  } catch { /* Keep the link available when the public snapshot is unavailable. */ }
+    const params = new URLSearchParams({ url: publicHome, output: 'json' });
+    const response = await fetch(`https://hitscounter.dev/api/hit?${params}`, {
+      cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer',
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!response.ok) return null;
+    const { total_hits: total } = await response.json();
+    return Number.isSafeInteger(total) && total >= 0 ? total : null;
+  } catch { return null; }
+}
+
+async function showPageViews() {
+  const counter = $('#sidebar-visitor-count');
+  if (!counter || !publicSite || new URL('./', location.href).href !== publicHome) return;
+  pageViewRequest ??= recordPageView();
+  const total = await pageViewRequest;
+  if (total !== null && counter.isConnected) {
+    counter.textContent = total.toLocaleString(locale === 'zh' ? 'zh-CN' : 'en');
+  }
 }
 
 function render() {
@@ -539,7 +551,9 @@ function render() {
       <div class="layout"><aside class="sidebar" id="sidebar"><div class="sidebar-label">${T('research')}<span>RESEARCH</span></div><nav aria-label="${T('research')}">${[{ id: 'all', color: '#3ed8c4' }, ...categories].map(category => `<button class="category-button ${state.category === category.id ? 'active' : ''}" data-category="${category.id}" aria-pressed="${state.category === category.id}" title="${category.id === 'all' ? T('allDirections') : D(category.id)}"><span class="category-icon" style="--category-color:${category.color}">${icon(category.id === 'all' ? 'grid' : category.id)}</span><span>${category.id === 'all' ? T('allDirections') : D(category.id)}</span><span class="nav-count">${countDirection(category.id)}</span></button>`).join('')}</nav>
       <div class="sidebar-divider"></div><a class="saved-nav ranking-nav ${state.view === 'ranking' ? 'active' : ''}" href="#ranking">${icon('hot')}<span>${T('ranking')}</span><span>${activeItems().length}</span></a><a class="saved-nav ${state.view === 'news' ? 'active' : ''}" href="#news">${icon('news')}<span>${T('news')}</span><span>${activeItems().filter(item => item.kind === 'news').length}</span></a><a class="saved-nav ${state.view === 'blog' ? 'active' : ''}" href="${blogHref}">${icon('book')}<span>${T('blog')}</span><span>${blogPosts.length}</span></a>${['saved', 'trash'].map(view => `<a class="saved-nav ${state.view === view ? 'active' : ''}" href="#${view}" title="${T(view)}">${icon(view === 'saved' ? 'save' : 'trash')}<span>${T(view)}</span><span>${view === 'saved' ? activeItems().filter(item => library.saved.includes(item.id)).length : content.items.filter(item => library.deleted[item.id]).length}</span></a>`).join('')}
       ${sidebarExtras()}
-      <section class="sidebar-sync" id="sync-card"></section><div class="visitor-widget" title="${locale === 'zh' ? '每个 GitHub 账号计一次公开签到；不是网页浏览次数' : 'One public check-in per GitHub account; this is not a page-view count'}"><span class="visitor-widget-icon">${icon('globe')}</span><strong>${locale === 'zh' ? '访客星球' : 'Visitor planet'}</strong><b id="sidebar-visitor-count" aria-live="polite">—</b></div><div class="sidebar-bottom"><a class="text-button" href="/archive" target="_blank" rel="noopener">${locale === 'zh' ? '内容归档' : 'Content archive'}</a> · <button class="text-button" data-about>${T('about')}</button><br>v1.1 · ${T('persisted')}</div>
+      <section class="sidebar-sync" id="sync-card"></section>
+      ${publicSite ? `<div class="visitor-widget"><span class="visitor-widget-icon">${icon('globe')}</span><strong>${locale === 'zh' ? '累计浏览次数' : 'Total page views'}</strong><b id="sidebar-visitor-count" aria-live="polite">—</b></div>` : ''}
+      <div class="sidebar-bottom"><a class="text-button" href="/archive" target="_blank" rel="noopener">${locale === 'zh' ? '内容归档' : 'Content archive'}</a> · <button class="text-button" data-about>${T('about')}</button><br>v1.1 · ${T('persisted')}</div>
     </aside><main>
       ${!writable && !loading ? `<div class="service-banner">${T('apiUnavailable')}</div>` : ''}
       ${analysisView || !publicSite && state.view === 'blog' && blogArticleId ? '' : `<div class="page-heading"><div><div class="eyebrow">MULTILINGUAL INTELLIGENCE FORESIGHT SYSTEM · GLOBAL SIGNALS</div><h1>${state.category === 'all' ? T(headingKey) : esc(D(state.category))}</h1><p>${T(state.view === 'blog' ? 'blogSubhead' : 'subhead')}</p></div><span class="snapshot">${T('snapshot')}<b>${date(content.generatedAt)}</b>${T('localPapers', { n: content.localImport?.importedPapers || 0 })}</span></div>`}
@@ -558,7 +572,7 @@ function render() {
         <section class="rail-card reading-card"><div class="rail-heading"><h2>${T('readingTitle')}</h2>${icon('book')}</div><p>${T('readingCopy')}</p><a class="secondary-button" href="#saved">${T('saved')}<span>${library.saved.length}</span></a><small>${T('persisted')}</small></section><section class="source-note"><h3>${T('sourceTitle')}</h3><p>${T('sourceCopy')}</p><button class="text-button" data-about>${T('about')}</button></section>
       </aside></div><footer>${T('brand')} · MULTILINGUAL INTELLIGENCE FORESIGHT SYSTEM<span>${T('footer')}</span></footer>
     </main></div><dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow">${locale === 'zh' ? 'INTELLIGENCE DOSSIER · 情报档案' : 'INTELLIGENCE DOSSIER'}</span><button class="icon-button" data-close aria-label="${T('close')}">${icon('close')}</button></div><div id="dialog-content"></div></dialog><div id="toast" class="toast" role="status"></div>`;
-  loadVisitorCount(); syncCardSignature = ''; renderSync(); renderResults();
+  showPageViews(); syncCardSignature = ''; renderSync(); renderResults();
 }
 
 function card(item, position = 0, featured = false) {
