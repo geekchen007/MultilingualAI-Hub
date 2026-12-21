@@ -2,16 +2,10 @@ import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { Marked, Renderer } from '../vendor/marked.mjs';
 import { safeUrl } from '../core.mjs';
-import { icon } from '../icons.mjs';
+import { subpageHeader } from '../subpage-header.mjs';
 
 const root = new URL('../', import.meta.url);
 const output = new URL('.local/public-site/blog/', root);
-const readingControls = `<button type="button" class="theme-toggle" data-subpage-theme>
-      <span class="theme-moon">${icon('moon')}</span><span class="theme-sun">${icon('sun')}</span><span data-theme-label>暗色</span>
-    </button>
-    <label class="subpage-setting">字号
-      <select data-reading-size><option value="small">小</option><option value="default" selected>标准</option><option value="large">大</option></select>
-    </label>`;
 const editions = {
   'field-notes-01': '模型选型要同时看语言覆盖、流式延迟和实际语音质量。本文把模型路线、数据集、评测指标与历史榜单放在同一框架中比较。',
   'field-notes-03': '把译文放回图片时，译得准、字形正确和版面协调是三个不同的目标。本文沿文字编码、位置控制、训练数据和后训练四条路线展开。',
@@ -79,7 +73,7 @@ function renderShelf({ id, title, posts }, entries) {
   const rows = posts.map(postId => {
     const post = entries.get(postId);
     return `<li><article class="blog-index-card">
-      <h3><a href="./${escape(post.id)}.html?v=home3">${escape(post.titleZh)} <span aria-hidden="true">↗</span></a></h3>
+      <h3><a href="./${escape(post.id)}.html?v=shared1">${escape(post.titleZh)} <span aria-hidden="true">↗</span></a></h3>
       <p class="blog-index-description">${escape(post.summaryZh)}</p>
       <ul class="blog-row-meta" aria-label="文章信息">
         ${post.topics.map(topic => `<li>${escape(topic)}</li>`).join('')}
@@ -113,21 +107,18 @@ export async function exportPublicBlog() {
   <meta name="description" content="${escape(post.summaryZh)}">
   <title>${escape(post.titleZh)} · 多语言前沿洞察</title>
   <link rel="icon" href="../favicon.svg?v=owl1" type="image/svg+xml" sizes="any">
-  <script src="../subpage-theme.js?v=home3"></script>
-  <link rel="stylesheet" href="../site-palette.css?v=home3">
-  <link rel="stylesheet" href="../subpage.css?v=home3">
-  <link rel="stylesheet" href="./article.css?v=home3">
+  <script src="../subpage-theme.js?v=shared1"></script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../observatory.css?v=atlas-theme1">
+  <link rel="stylesheet" href="../site-palette.css?v=ui4">
+  <link rel="stylesheet" href="../atmosphere.css?v=omni-system1">
+  <link rel="stylesheet" href="../subpage.css?v=shared1">
+  <link rel="stylesheet" href="./article.css?v=shared1">
   <link rel="stylesheet" href="../reading.css">
 </head>
 <body>
   <a class="skip" href="#article-body">跳至正文</a>
-  <header class="subpage-bar">
-    <a href="../?v=frontier1#overview" class="subpage-brand"><span class="subpage-mark" aria-hidden="true">MFI</span>多语言前沿洞察</a>
-    <div class="subpage-actions">
-      ${readingControls}
-      <a href="./?v=home3">← 返回技术博客</a>
-    </div>
-  </header>
+  ${subpageHeader({ base: '../', active: 'blog' })}
   <main class="article-frame">
     <header class="article-hero" id="top">
       <p class="article-meta"><span>${escape(post.categoryZh)}</span><span>中文 · 约 ${Math.ceil(wordCount / 400)} 分钟</span></p>
@@ -141,7 +132,7 @@ export async function exportPublicBlog() {
       <ol>${sections.map(({ id, title }) => `<li><a href="#${id}">${title.replace(/<[^>]+>/gu, '')}</a></li>`).join('')}</ol>
     </nav>
     <article class="article-body" id="article-body">${html}</article>
-    <footer class="article-footer"><a href="./?v=home3">← 返回技术博客</a><a href="#top">回到开头 ↑</a></footer>
+    <footer class="article-footer"><a href="./?v=shared1">← 返回技术博客</a><a href="#top">回到开头 ↑</a></footer>
   </main>
 </body>
 </html>
@@ -150,7 +141,7 @@ export async function exportPublicBlog() {
     await writeFile(fileURLToPath(new URL(filename, output)), page);
     const { id, titleZh, titleEn, summaryZh, summaryEn, categoryZh, categoryEn, topics } = post;
     return { id, titleZh, titleEn, summaryZh, summaryEn, categoryZh, categoryEn, topics, wordCount,
-      languageLabel: '中文原文 · Chinese original', page: `./blog/${filename}?v=home3` };
+      languageLabel: '中文原文 · Chinese original', page: `./blog/${filename}?v=shared1` };
   }));
   const publishedById = new Map(published.map(post => [post.id, post]));
   const index = `<!doctype html>
@@ -161,20 +152,17 @@ export async function exportPublicBlog() {
   <meta name="description" content="多语言语音、机器翻译与多模态智能的技术综述与专题文章。">
   <title>技术博客 · 多语言前沿洞察</title>
   <link rel="icon" href="../favicon.svg?v=owl1" type="image/svg+xml" sizes="any">
-  <script src="../subpage-theme.js?v=home3"></script>
-  <link rel="stylesheet" href="../site-palette.css?v=home3">
-  <link rel="stylesheet" href="../subpage.css?v=home3">
-  <link rel="stylesheet" href="./article.css?v=home3">
+  <script src="../subpage-theme.js?v=shared1"></script>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="../observatory.css?v=atlas-theme1">
+  <link rel="stylesheet" href="../site-palette.css?v=ui4">
+  <link rel="stylesheet" href="../atmosphere.css?v=omni-system1">
+  <link rel="stylesheet" href="../subpage.css?v=shared1">
+  <link rel="stylesheet" href="./article.css?v=shared1">
   <link rel="stylesheet" href="../reading.css">
 </head>
 <body>
-  <header class="subpage-bar">
-    <a href="../?v=frontier1#overview" class="subpage-brand"><span class="subpage-mark" aria-hidden="true">MFI</span>多语言前沿洞察</a>
-    <div class="subpage-actions">
-      ${readingControls}
-      <a href="../?v=home3#overview">← 返回首页</a>
-    </div>
-  </header>
+  ${subpageHeader({ base: '../', active: 'blog' })}
   <main class="blog-index">
     <header class="blog-index-head">
       <div>

@@ -5,7 +5,7 @@
   --accent: var(--atm-blue);
   --line: var(--atm-line);
   --tint: color-mix(in srgb, var(--atm-blue) 8%, var(--atm-bg));
-  --page-title-size: clamp(2.25rem, 3.5vw, 3.375rem);
+  --page-title-size: var(--reading-page);
   background: var(--atm-bg);
   font-family: "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
 }
@@ -18,57 +18,16 @@ main h1 {
   font-weight: 620;
 }
 
-*, *::before, *::after { box-sizing: border-box; }
-body {
-  min-height: 100vh;
-  margin: 0;
-  color: var(--ink);
-  background:
-    radial-gradient(ellipse at 84% 0%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 36rem),
-    var(--atm-bg);
-  background-attachment: fixed;
-}
-
 .subpage-bar {
-  position: sticky;
-  top: 0;
-  z-index: 3;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  min-height: 72px;
-  padding: 10px max(16px, calc((100% - 1080px) / 2));
-  background: var(--paper);
-  border-bottom: 1px solid var(--line);
-  backdrop-filter: blur(18px);
+  gap: clamp(10px, 2vw, 34px);
 }
-
-.subpage-brand {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--ink);
-  font: 650 clamp(15px, 3vw, 25px)/1.3 "Bahnschrift", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
-  text-decoration: none;
+.subpage-bar .top-nav {
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
-
-.subpage-mark {
-  display: grid;
-  place-items: center;
-  flex: 0 0 40px;
-  height: 40px;
-  border: 1px solid var(--atm-line-strong);
-  border-radius: 10px;
-  background: linear-gradient(145deg, #3689f2, #7160dc);
-  color: #fff;
-  font: 650 10px/1 "Cascadia Mono", Consolas, monospace;
-}
-
-[data-theme="dark"] .subpage-mark {
-  background: linear-gradient(145deg, #17413f, #0a232c);
-  color: var(--accent);
-}
+.subpage-bar .header-end { flex: 0 0 auto; }
+.subpage-bar .brand { text-decoration: none; }
 
 .subpage-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
 .subpage-actions a { font-size: 13px; }
@@ -81,12 +40,14 @@ body {
   white-space: nowrap;
 }
 .subpage-setting select {
-  padding: 6px 10px;
+  min-height: 36px;
+  padding: 6px 8px;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--atm-surface);
   color: var(--ink);
   font: inherit;
+  appearance: auto;
   cursor: pointer;
 }
 .subpage-setting select:hover { border-color: var(--accent); }
@@ -96,9 +57,20 @@ body {
 [data-theme="dark"] .theme-toggle .theme-moon { display: none; }
 .subpage-bar :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-@media (max-width: 570px) {
-  :root { --page-title-size: 2.125rem; }
-  .subpage-bar { flex-wrap: wrap; padding-inline: 12px; }
-  .subpage-brand { gap: 7px; }
-  .subpage-mark { flex-basis: 34px; height: 34px; }
+@media (max-width: 480px) {
+  .subpage-bar {
+    grid-template-columns: minmax(0, 1fr);
+    height: auto;
+    padding-block: 8px 0;
+    row-gap: 4px;
+  }
+  .subpage-bar .header-end {
+    grid-column: 1;
+    grid-row: 2;
+    margin-inline-start: 0;
+  }
+  .subpage-bar .top-nav {
+    grid-row: 3;
+    height: 36px;
+  }
 }

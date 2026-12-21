@@ -1,19 +1,19 @@
-main { max-width:1130px; margin:auto; padding:28px 20px 58px; }
-main > header { margin-bottom:22px; }
-nav, .community-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; }
-h1 { margin:24px 0 14px; font-size:var(--page-title-size); line-height:1.28; letter-spacing:-.025em; }
-h2 { margin:0 0 8px; font-size:1.45rem; }
-p { margin:0 0 14px; color:var(--muted); }
-a { color:var(--accent); text-underline-offset:4px; }
-nav a, .community-actions a { padding:6px 11px; border:1px solid var(--line); border-radius:7px; text-decoration:none; }
-nav a:hover,.community-actions a:hover { background:var(--tint); text-decoration:underline; }
-section { padding:24px; margin-block:14px; background:var(--paper); border:1px solid var(--line); border-radius:12px; scroll-margin-top:88px; }
-section:target { border-color:var(--accent); }
+#community { max-width:1130px; margin:auto; padding:28px 20px 58px; }
+#community > header { margin-bottom:22px; }
+#community nav, .community-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; }
+#community h1 { margin:24px 0 14px; font-size:var(--page-title-size); line-height:1.28; letter-spacing:-.025em; }
+#community h2 { margin:0 0 8px; font-size:1.45rem; }
+#community p { margin:0 0 14px; color:var(--muted); }
+#community a { color:var(--accent); text-underline-offset:4px; }
+#community nav a, .community-actions a { padding:6px 11px; border:1px solid var(--line); border-radius:7px; text-decoration:none; }
+#community nav a:hover,.community-actions a:hover { background:var(--tint); text-decoration:underline; }
+#community section { padding:24px; margin-block:14px; background:var(--paper); border:1px solid var(--line); border-radius:12px; scroll-margin-top:140px; }
+#community section:target { border-color:var(--accent); }
 #recent-changes { margin:13px 0 0; padding:0; list-style:none; }
 #recent-changes li { display:grid; grid-template-columns:7rem 1fr auto; gap:10px; padding:9px 0; border-bottom:1px solid var(--line); }
 #recent-changes time,#recent-changes code { font-size:.85rem; color:var(--muted); }
 @media(max-width:570px) {
-  section { padding:17px; }
+  #community section { padding:17px; }
   #recent-changes li { grid-template-columns:1fr auto; }
   #recent-changes a { grid-column:1/-1; grid-row:2; overflow-wrap:anywhere; }
 }

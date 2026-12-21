@@ -28,7 +28,7 @@
 :is(.page-heading p, .item-summary, .item-card.is-featured .item-summary,
     .blog-card p, .blog-index-head p, .blog-index-description, .article-lead,
     .article-alternate, .article-body, .article-table table, .blog-article-body,
-    .review-copy, .review-issues span, .milestone span, .edit-frontier p,
+    .ranking-overview-copy p, .review-copy, .review-issues span, .milestone span, .edit-frontier p,
     .dialog-summary, .insight-box p, .atlas-copy > p,
     #community section p, #community section ol, .home-products article p) {
   font-size: var(--reading-text);

@@ -1,4 +1,4 @@
-import { icon } from './icons.mjs';
+import { subpageHeader } from './subpage-header.mjs?v=shared1';
 
 const repo = 'https://github.com/geekchen007/MultilingualAI-Hub';
 const main = document.querySelector('main');
@@ -17,19 +17,11 @@ const sections = [
 ];
 document.documentElement.lang = t('zh-CN', 'en');
 document.title = t('社区 · 多语言前沿洞察', 'Community · Multilingual Frontier Insights');
-main.insertAdjacentHTML('beforebegin', `<header class="subpage-bar">
-  <a class="subpage-brand" href="./?v=frontier1#overview"><span class="subpage-mark" aria-hidden="true">MFI</span>
-    ${t('多语言前沿洞察', 'Multilingual Frontier Insights')}</a>
-  <div class="subpage-actions">
-    <button type="button" class="theme-toggle" data-subpage-theme>
-      <span class="theme-moon">${icon('moon')}</span><span class="theme-sun">${icon('sun')}</span><span data-theme-label>${t('暗色', 'Dark')}</span>
-    </button>
-    <label class="subpage-setting">${t('字号', 'Text size')}
-      <select data-reading-size><option value="small">${t('小', 'Small')}</option><option value="default" selected>${t('标准', 'Standard')}</option><option value="large">${t('大', 'Large')}</option></select>
-    </label>
-    <a id="community-language" href="?lang=${t('en','zh')}">${t('English','中文')}</a>
-  </div>
-</header>`);
+main.insertAdjacentHTML('beforebegin', subpageHeader({
+  base: './',
+  locale: t('zh', 'en'),
+  action: '<a id="community-language" href="?lang=' + t('en', 'zh') + '">' + t('English', '??') + '</a>',
+}));
 
 main.innerHTML = `<header>
   <h1>${t('社区与站点动态','Community and site updates')}</h1>
@@ -60,7 +52,7 @@ main.innerHTML = `<header>
 </section>`;
 
 function updateLanguageLink() {
-  document.getElementById('community-language').href = '?lang=' + t('en','zh') + '&v=ui4' + location.hash;
+  document.getElementById('community-language').href = '?lang=' + t('en','zh') + '&v=shared1' + location.hash;
 }
 updateLanguageLink();
 window.addEventListener('hashchange', updateLanguageLink);

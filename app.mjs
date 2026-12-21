@@ -37,7 +37,7 @@ function renderPaperSummary(item, synopsis = paperSummary(item, locale)) {
   </div>`;
 }
 const publicSite = document.documentElement.dataset.publicSite === 'true';
-const blogHref = publicSite ? './blog/?v=home3' : '#blog';
+const blogHref = publicSite ? './blog/?v=shared1' : '#blog';
 const extraViews = ['trends', 'keywords'];
 const moreLinks = [
   ['github', 'GitHub', 'GitHub', 'code'],
@@ -474,7 +474,7 @@ function sidebarExtras() {
     <nav class="sidebar-extras" aria-label="${zh ? '更多功能' : 'More features'}">
       <h2>${zh ? '更多功能' : 'More features'}</h2>
       ${moreLinks.map(([id, titleZh, titleEn, glyph]) => {
-        const href = id === 'github' ? 'https://github.com/geekchen007/MultilingualAI-Hub' : './community.html?lang=' + locale + '&v=home3#' + id;
+        const href = id === 'github' ? 'https://github.com/geekchen007/MultilingualAI-Hub' : './community.html?lang=' + locale + '&v=shared1#' + id;
         return `<a href="${href}">${icon(glyph)}<span>${zh ? titleZh : titleEn}</span></a>`;
       }).join('')}
     </nav>`;
