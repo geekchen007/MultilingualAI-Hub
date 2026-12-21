@@ -203,4 +203,4 @@ server.on('close', () => {
   eventClients.clear();
 });
 server.on('error', error => { console.error(error.code === 'EADDRINUSE' ? `Port ${port} is in use. Set PORT=4174 or stop the previous server.` : error.message); process.exitCode = 1; });
-server.listen(port, '127.0.0.1', () => console.log(`多语言智能先知系统 · Multilingual Intelligence Foresight System\nLocal: http://127.0.0.1:${server.address().port}\nCtrl+C to stop. Automatic sync runs while this server is open.`));
+server.listen(port, '127.0.0.1', () => console.log(`多语言前沿洞察 · Multilingual Frontier Insights\nLocal: http://127.0.0.1:${server.address().port}\nCtrl+C to stop. Automatic sync runs while this server is open.`));

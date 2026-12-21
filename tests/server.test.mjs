@@ -26,7 +26,7 @@ test('服务器提供页面和数据，限制非公开路径与写入请求', as
     });
     const page = await fetch(origin);
     assert.equal(page.status, 200);
-    assert.match(await page.text(), /Multilingual Intelligence Foresight System/u);
+    assert.match(await page.text(), /Multilingual Frontier Insights/u);
     const data = await fetch(`${origin}/data/content.json`);
     assert.ok(Array.isArray((await data.json()).items));
     assert.equal((await fetch(`${origin}/package.json`)).status, 404);

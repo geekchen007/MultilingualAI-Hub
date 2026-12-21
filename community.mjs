@@ -16,10 +16,10 @@ const sections = [
   ['subscribe', t('邮件订阅','Email subscription')],
 ];
 document.documentElement.lang = t('zh-CN', 'en');
-document.title = t('社区 · 多语言智能先知系统', 'Community · Multilingual Intelligence Foresight System');
+document.title = t('社区 · 多语言前沿洞察', 'Community · Multilingual Frontier Insights');
 main.insertAdjacentHTML('beforebegin', `<header class="subpage-bar">
-  <a class="subpage-brand" href="./?v=ui4#overview"><span class="subpage-mark" aria-hidden="true">MIFS</span>
-    ${t('多语言智能先知系统', 'Multilingual Intelligence Foresight System')}</a>
+  <a class="subpage-brand" href="./?v=frontier1#overview"><span class="subpage-mark" aria-hidden="true">MFI</span>
+    ${t('多语言前沿洞察', 'Multilingual Frontier Insights')}</a>
   <div class="subpage-actions">
     <button type="button" class="theme-toggle" data-subpage-theme>
       <span class="theme-moon">${icon('moon')}</span><span class="theme-sun">${icon('sun')}</span><span data-theme-label>${t('暗色', 'Dark')}</span>

@@ -111,7 +111,7 @@ export async function exportPublicBlog() {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="${escape(post.summaryZh)}">
-  <title>${escape(post.titleZh)} · 多语言智能先知系统</title>
+  <title>${escape(post.titleZh)} · 多语言前沿洞察</title>
   <link rel="icon" href="../favicon.svg?v=owl1" type="image/svg+xml" sizes="any">
   <script src="../subpage-theme.js?v=home3"></script>
   <link rel="stylesheet" href="../site-palette.css?v=home3">
@@ -122,7 +122,7 @@ export async function exportPublicBlog() {
 <body>
   <a class="skip" href="#article-body">跳至正文</a>
   <header class="subpage-bar">
-    <a href="../?v=home3#overview" class="subpage-brand"><span class="subpage-mark" aria-hidden="true">MIFS</span>多语言智能先知系统</a>
+    <a href="../?v=frontier1#overview" class="subpage-brand"><span class="subpage-mark" aria-hidden="true">MFI</span>多语言前沿洞察</a>
     <div class="subpage-actions">
       ${readingControls}
       <a href="./?v=home3">← 返回技术博客</a>
@@ -159,7 +159,7 @@ export async function exportPublicBlog() {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="多语言语音、机器翻译与多模态智能的技术综述与专题文章。">
-  <title>技术博客 · 多语言智能先知系统</title>
+  <title>技术博客 · 多语言前沿洞察</title>
   <link rel="icon" href="../favicon.svg?v=owl1" type="image/svg+xml" sizes="any">
   <script src="../subpage-theme.js?v=home3"></script>
   <link rel="stylesheet" href="../site-palette.css?v=home3">
@@ -169,7 +169,7 @@ export async function exportPublicBlog() {
 </head>
 <body>
   <header class="subpage-bar">
-    <a href="../?v=home3#overview" class="subpage-brand"><span class="subpage-mark" aria-hidden="true">MIFS</span>多语言智能先知系统</a>
+    <a href="../?v=frontier1#overview" class="subpage-brand"><span class="subpage-mark" aria-hidden="true">MFI</span>多语言前沿洞察</a>
     <div class="subpage-actions">
       ${readingControls}
       <a href="../?v=home3#overview">← 返回首页</a>

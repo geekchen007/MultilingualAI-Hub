@@ -1,8 +1,8 @@
-<p align="center"><img src="favicon.svg" width="64" alt="Multilingual Intelligence Foresight System"></p>
+<p align="center"><img src="favicon.svg" width="64" alt="Multilingual Frontier Insights"></p>
 
-<h1 align="center">多语言智能先知系统</h1>
+<h1 align="center">多语言前沿洞察</h1>
 
-<p align="center"><strong>Multilingual Intelligence Foresight System</strong></p>
+<p align="center"><strong>Multilingual Frontier Insights</strong></p>
 
 <p align="center">追踪多语言语音、翻译、全双工交互与图像智能的全球研究信号。</p>
 
@@ -13,9 +13,9 @@
   <a href="#本地归档与实时同步"><img src="https://img.shields.io/badge/Archive-live%20SSE-b4538f" alt="Live archive"></a>
 </p>
 
-<p align="center"><a href="assets/overview-zh.png"><img src="assets/overview-zh.png" width="100%" alt="多语言智能先知系统首页：固定研究方向导航、全球多语言研究总览、今日五条信号和实时归档状态。"></a></p>
+<p align="center"><a href="assets/overview-zh.png"><img src="assets/overview-zh.png" width="100%" alt="多语言前沿洞察首页：固定研究方向导航、全球多语言研究总览、今日五条信号和实时归档状态。"></a></p>
 
-**多语言智能先知系统**是一个本地优先、可离线运行的多语言 AI 情报工作台。它把论文、开源项目、热点新闻、技术动态、个人研究记录和技术地图整理到同一界面，帮助研究者从大量信号中快速判断：哪些方向正在变化、哪些论文值得深入、哪些开源项目已经形成实现基础。
+**多语言前沿洞察**是一个本地优先、可离线运行的多语言 AI 情报工作台。它把论文、开源项目、热点新闻、产品洞察、技术动态、个人研究记录和技术地图整理到同一界面，帮助研究者从大量信号中快速判断：哪些方向正在变化、哪些论文值得深入、哪些开源项目已经形成实现基础。
 
 项目默认使用明亮、通透的浅色界面，同时保留完整暗色主题。界面、轨道式研究入口、技术地图和论文时间线均由项目自身实现，不依赖外部 CDN。
 

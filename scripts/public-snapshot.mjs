@@ -11,7 +11,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/gu,
 
 export async function writePublicSnapshot(snapshot) {
   const source = await readFile(template, 'utf8');
-  const nav = ['overview', 'news', 'ranking', 'papers', 'projects', 'blog'].map(view =>
+  const nav = ['overview', 'news', 'insights', 'ranking', 'papers', 'projects', 'blog'].map(view =>
     `<a href="${view === 'blog' ? './blog/?v=home3' : `#${view}`}"${view === 'overview' ? ' class="active" aria-current="page"' : ''}>${t('zh', view)}</a>`).join('');
   const directions = categories.map(({ id, color }) => `<a class="category-button" href="#overview?direction=${id}">
     <span class="category-icon" style="--category-color:${color}">${icon(id)}</span>
@@ -27,7 +27,7 @@ export async function writePublicSnapshot(snapshot) {
       </nav>
     </aside>
     <main>
-      <div class="page-heading"><div><div class="eyebrow">MULTILINGUAL INTELLIGENCE FORESIGHT SYSTEM · GLOBAL SIGNALS</div>
+      <div class="page-heading"><div><div class="eyebrow">MULTILINGUAL FRONTIER INSIGHTS · GLOBAL SIGNALS</div>
         <h1>${t('zh', 'headline')}</h1><p>${t('zh', 'subhead')}</p>
       </div></div>
       ${globalAtlas(snapshot.items, 'zh', '#papers')}

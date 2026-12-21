@@ -41,7 +41,7 @@ const assets = [
 await Promise.all(['data', 'vendor', 'docs/technical-maps'].map(folder => mkdir(path.join(output, folder), { recursive: true })));
 const blogPosts = await exportPublicBlog();
 const productBriefs = await readProductBriefs();
-const snapshot = { source: 'Multilingual Intelligence Foresight System', generatedAt: content.generatedAt,
+const snapshot = { source: 'Multilingual Frontier Insights', generatedAt: content.generatedAt,
   items: [...items, ...productBriefs], blogPosts };
 await Promise.all([
   ...assets.map(file => copyFile(path.join(root, file), path.join(output, file))),

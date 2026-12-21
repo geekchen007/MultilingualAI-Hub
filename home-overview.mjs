@@ -61,16 +61,16 @@ export function productBriefSection(items, locale) {
   const zh = locale === 'zh';
   return `<section class="home-products" aria-labelledby="home-products-title">
     <header>
-      <h2 id="home-products-title">${zh ? '产品观察' : 'Product briefs'}</h2>
-      <a href="#news?source=product">${zh ? '查看全部' : 'View all'} ${briefs.length} ${zh ? '条' : 'briefs'} <span aria-hidden="true">↗</span></a>
+      <h2 id="home-products-title">${zh ? '产品洞察' : 'Product insights'}</h2>
+      <a href="#insights">${zh ? '进入栏目' : 'Open section'} ${briefs.length} ${zh ? '条' : 'insights'} <span aria-hidden="true">↗</span></a>
     </header>
     <ul>${briefs.slice(0, 3).map(brief => {
       const title = zh ? (brief.titleZh || brief.title) : (brief.titleEn || brief.title);
       const summary = zh ? brief.summaryZh : brief.summaryEn;
-      const query = new URLSearchParams({ source: 'product', q: title });
+      const query = new URLSearchParams({ q: title });
       return `<li><article>
         <span class="product-publisher">${esc(brief.venue)}</span>
-        <h3><a href="#news?${esc(query)}">${esc(title)}</a></h3>
+        <h3><a href="#insights?${esc(query)}">${esc(title)}</a></h3>
         <p>${esc(summary)}</p>
       </article></li>`;
     }).join('')}</ul>

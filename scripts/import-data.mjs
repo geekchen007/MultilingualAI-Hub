@@ -172,7 +172,7 @@ const items = [...uniquePapers, ...allProjects, ...importedNews].map(item => {
     : item;
 });
 const output = {
-  source: '多语言智能先知系统 · 本地阅读与 Hub 归档', sourceUrl: 'https://mmaihot.com',
+  source: '多语言前沿洞察 · 本地阅读与 Hub 归档', sourceUrl: 'https://mmaihot.com',
   archiveThrough: [...paperArchives, ...newsArchives].map(x => x.date).sort().at(-1),
   generatedAt: new Date().toISOString(),
   localImport: localData.report,
