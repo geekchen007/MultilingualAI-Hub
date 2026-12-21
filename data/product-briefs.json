@@ -175,5 +175,77 @@
       "asr"
     ],
     "archivedOn": "2026-11-30"
+  },
+  {
+    "id": "product:deepl-excel-formula-scope-2026-12-21",
+    "title": "DeepL Excel 翻译：公式保留的说明存在口径冲突",
+    "titleEn": "DeepL Excel translation: official pages differ on formula preservation",
+    "summaryZh": "DeepL 功能页称 Excel 翻译会保留公式；帮助页则说明译文文件只显示公式结果。两页的说法尚未通过实际文件对照验证，不能据此判断公式一定可继续计算。",
+    "summaryEn": "DeepL's feature page says Excel formulas are preserved, while its help page says translated files show formula results. The difference has not been resolved with a hands-on file comparison, so continued calculation should not be assumed.",
+    "productNotes": {
+      "zh": "评估表格翻译时，把文字覆盖、公式内容和译后可计算性分别验收，并保留文件版本与测试样本。",
+      "en": "Evaluate text coverage, formula content and post-translation recalculation separately, keeping the file version and test sample."
+    },
+    "venue": "DeepL",
+    "url": "https://support.deepl.com/hc/en-us/articles/10290515107612-Translate-Excel-files",
+    "categories": [
+      "text"
+    ],
+    "archivedOn": "2026-12-21"
+  },
+  {
+    "id": "product:duolingo-video-call-repair-2026-12-21",
+    "title": "Duolingo Video Call：允许用户请求重说或放慢",
+    "titleEn": "Duolingo Video Call: learners can ask the caller to repeat or slow down",
+    "summaryZh": "Duolingo 的 Lily 视频通话支持学习者要求重复或放慢语速；产品说明称通话过程中不会即时纠正语法。该交互观察不构成原生全双工或多人对话能力的证据。",
+    "summaryEn": "Duolingo says learners can ask Lily to repeat or slow down during Video Call, and that grammar is not corrected during the conversation. This interaction detail is not evidence of native full-duplex or multi-party capability.",
+    "productNotes": {
+      "zh": "在口语产品中把重说、降速和纠错设为清楚可控的动作，并区分实时对话与会后反馈。",
+      "en": "Make repeat, slow down and correction clear user-controlled actions, and distinguish live conversation from later feedback."
+    },
+    "venue": "Duolingo",
+    "url": "https://blog.duolingo.com/video-call/",
+    "categories": [
+      "speech",
+      "omni"
+    ],
+    "archivedOn": "2026-12-21",
+    "date": "2024-09-24"
+  },
+  {
+    "id": "product:duolingo-explain-answer-2026-12-21",
+    "title": "Duolingo Explain My Answer：让学习者主动查看解释",
+    "titleEn": "Duolingo Explain My Answer: learners choose when to see an explanation",
+    "summaryZh": "Duolingo 的 Explain My Answer 功能让学习者主动查看答案解释，并对照原回答与正确形式。它提供的是按需解释的交互范例，不代表自动纠错效果已获独立评测。",
+    "summaryEn": "Duolingo's Explain My Answer feature lets learners request an explanation and compare their response with the correct form. It is an example of on-demand explanation, not independent evidence of correction quality.",
+    "productNotes": {
+      "zh": "解释与自动改写分开呈现，保留用户原句，并让用户决定是否应用修改。",
+      "en": "Present explanations separately from automatic rewriting, preserve the original response and let the user decide whether to apply a change."
+    },
+    "venue": "Duolingo",
+    "url": "https://blog.duolingo.com/explain-my-answer-now-free/",
+    "categories": [
+      "text"
+    ],
+    "archivedOn": "2026-12-21",
+    "date": "2026-01-01"
+  },
+  {
+    "id": "product:google-translate-background-live-2026-12-21",
+    "title": "Google Translate Live：后台持续不等于全双工",
+    "titleEn": "Google Translate Live: background continuity is not full-duplex conversation",
+    "summaryZh": "Android 帮助说明，Live 翻译会话在切换应用、最小化或锁屏后可以继续；Conversation 模式仍要求交谈双方轮流说话。后台持续与同时收发语音是不同能力。",
+    "summaryEn": "Google's Android help says Live Translate can continue when users switch apps, minimize the app or lock the screen. Conversation mode still expects speakers to take turns, separating background continuity from simultaneous two-way speech.",
+    "productNotes": {
+      "zh": "产品与评测应分别标明后台连续性、轮次管理和重叠语音处理，不把其中一项当作全双工证明。",
+      "en": "Report background continuity, turn management and overlapping-speech handling separately; one capability does not prove full duplex."
+    },
+    "venue": "Google Translate",
+    "url": "https://support.google.com/translate/answer/6142474?co=GENIE.Platform%3DAndroid&hl=en",
+    "categories": [
+      "speech",
+      "omni"
+    ],
+    "archivedOn": "2026-12-21"
   }
 ]

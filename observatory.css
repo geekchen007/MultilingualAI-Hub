@@ -2548,3 +2548,70 @@ dialog::backdrop {
 
   .atlas-cta { transition: none; }
 }
+
+/* Keep the global atlas aligned with the site's selected theme. */
+:root[data-theme="light"] .global-atlas {
+  --atlas-ink: #17304c;
+  --atlas-soft: #4d6480;
+  --atlas-muted: #7185a0;
+  --atlas-line: rgba(49, 91, 145, 0.18);
+  --atlas-teal: #087e83;
+  --atlas-coral: #c85646;
+  border-color: rgba(56, 105, 164, 0.2);
+  background:
+    radial-gradient(circle at 82% 40%, rgba(39, 120, 232, 0.09), transparent 28rem),
+    linear-gradient(125deg, #f8fbff 0%, #eef5fc 56%, #e9f3fa 100%);
+  box-shadow: 0 22px 65px rgba(67, 112, 181, 0.12),
+    inset 0 1px rgba(255, 255, 255, 0.9);
+}
+
+:root[data-theme="light"] .atlas-map {
+  background: radial-gradient(ellipse at 55% 48%, rgba(39, 120, 232, 0.08), transparent 67%);
+}
+
+:root[data-theme="light"] .atlas-greetings span {
+  color: #36516f;
+}
+
+:root[data-theme="light"] .atlas-cta {
+  color: #fff;
+}
+
+:root[data-theme="light"] .atlas-cta:hover {
+  background: #12999b;
+}
+
+:root[data-theme="light"] .atlas-graticule {
+  stroke: rgba(66, 111, 165, 0.18);
+}
+
+:root[data-theme="light"] .atlas-land path {
+  fill: #d5e4f1;
+  stroke: #91acc7;
+}
+
+:root[data-theme="light"] .atlas-routes path {
+  opacity: 0.78;
+}
+
+:root[data-theme="light"] .atlas-leader {
+  opacity: 0.9;
+}
+
+:root[data-theme="light"] .atlas-pin-halo {
+  fill: rgba(200, 86, 70, 0.12);
+  stroke: rgba(200, 86, 70, 0.3);
+}
+
+:root[data-theme="light"] .atlas-pin {
+  stroke: #f8fbff;
+}
+
+:root[data-theme="light"] .atlas-label-bg {
+  fill: #fff;
+  stroke: rgba(200, 86, 70, 0.42);
+}
+
+:root[data-theme="light"] .atlas-label {
+  fill: #29435e;
+}
