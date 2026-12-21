@@ -2,7 +2,7 @@
   "source": "多语言智能先知系统 · 本地阅读与 Hub 归档",
   "sourceUrl": "https://mmaihot.com",
   "archiveThrough": "2026-12-19",
-  "generatedAt": "2026-12-19T09:50:01.788Z",
+  "generatedAt": "2026-12-21T00:39:27.085Z",
   "localImport": {
     "generatedAt": "2026-12-19T03:38:02.060Z",
     "scanned": {
@@ -522,8 +522,8 @@
       "curated": true,
       "titleZh": null,
       "github": {
-        "stars": 27822,
-        "forks": 2124,
+        "stars": 27828,
+        "forks": 2123,
         "openIssues": 75,
         "archived": false,
         "pushedAt": "2026-01-09T03:05:47Z",
@@ -538,11 +538,15 @@
         "ownerUrl": "https://github.com/QwenLM",
         "ownerProfileSource": "https://github.com/QwenLM",
         "homepage": null,
-        "observedAt": "2026-12-19T08:49:15.110Z",
+        "observedAt": "2026-12-21T00:39:08.659Z",
         "observations": [
           {
             "at": "2026-12-19T08:49:15.110Z",
             "stars": 27822
+          },
+          {
+            "at": "2026-12-21T00:39:08.659Z",
+            "stars": 27828
           }
         ],
         "stars7d": null,
@@ -1866,7 +1870,7 @@
       "curated": true,
       "titleZh": null,
       "github": {
-        "stars": 2377,
+        "stars": 2383,
         "forks": 181,
         "openIssues": 26,
         "archived": false,
@@ -1882,11 +1886,15 @@
         "ownerUrl": "https://github.com/QwenLM",
         "ownerProfileSource": null,
         "homepage": null,
-        "observedAt": "2026-12-19T08:49:16.013Z",
+        "observedAt": "2026-12-21T00:39:09.681Z",
         "observations": [
           {
             "at": "2026-12-19T08:49:16.013Z",
             "stars": 2377
+          },
+          {
+            "at": "2026-12-21T00:39:09.681Z",
+            "stars": 2383
           }
         ],
         "stars7d": null,
@@ -2006,7 +2014,7 @@
         "ownerUrl": "https://github.com/HengtaoWu",
         "ownerProfileSource": "https://github.com/HengtaoWu",
         "homepage": "https://hengtaowu.github.io/xlive/",
-        "observedAt": "2026-12-19T06:48:11.917Z",
+        "observedAt": "2026-12-21T00:39:10.193Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:06.407Z",
@@ -2014,6 +2022,14 @@
           },
           {
             "at": "2026-12-19T06:48:11.917Z",
+            "stars": 51
+          },
+          {
+            "at": "2026-12-19T12:51:36.760Z",
+            "stars": 51
+          },
+          {
+            "at": "2026-12-21T00:39:10.193Z",
             "stars": 51
           }
         ],
@@ -2103,15 +2119,15 @@
       "summaryZh": "基于流匹配的语音合成，支持风格控制、参考音色与多种微调方式。",
       "summaryEn": "Flow-matching speech synthesis with style control, voice references, and multiple fine-tuning options.",
       "github": {
-        "stars": 1965,
-        "forks": 212,
-        "openIssues": 23,
+        "stars": 1981,
+        "forks": 215,
+        "openIssues": 26,
         "archived": false,
-        "pushedAt": "2026-12-17T13:20:47Z",
+        "pushedAt": "2026-12-19T07:47:21Z",
         "createdAt": "2026-02-25T14:16:22Z",
         "license": "MIT",
         "licenseUrl": "https://github.com/Aratako/Irodori-TTS/blob/main/LICENSE",
-        "descriptionEn": "A Flow Matching-based Text-to-Speech Model with Emoji-driven Style Control",
+        "descriptionEn": "A Flow Matching-based Japanese Text-to-Speech Model with Voice Design and Style Control",
         "language": "Python",
         "owner": "Aratako",
         "ownerName": "Aratako",
@@ -2119,7 +2135,7 @@
         "ownerUrl": "https://github.com/Aratako",
         "ownerProfileSource": "https://github.com/Aratako",
         "homepage": "https://huggingface.co/collections/Aratako/irodori-tts",
-        "observedAt": "2026-12-19T06:48:12.870Z",
+        "observedAt": "2026-12-21T00:39:11.207Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:07.349Z",
@@ -2128,6 +2144,14 @@
           {
             "at": "2026-12-19T06:48:12.870Z",
             "stars": 1965
+          },
+          {
+            "at": "2026-12-19T12:51:37.720Z",
+            "stars": 1965
+          },
+          {
+            "at": "2026-12-21T00:39:11.207Z",
+            "stars": 1981
           }
         ],
         "stars7d": null,
@@ -2231,7 +2255,7 @@
         "ownerUrl": "https://github.com/MM-Speech",
         "ownerProfileSource": "https://github.com/MM-Speech",
         "homepage": "https://mm-speech.github.io/WaveRL/",
-        "observedAt": "2026-12-19T06:48:13.794Z",
+        "observedAt": "2026-12-21T00:39:12.219Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:08.298Z",
@@ -2239,6 +2263,14 @@
           },
           {
             "at": "2026-12-19T06:48:13.794Z",
+            "stars": 11
+          },
+          {
+            "at": "2026-12-19T12:51:38.659Z",
+            "stars": 11
+          },
+          {
+            "at": "2026-12-21T00:39:12.219Z",
             "stars": 11
           }
         ],
@@ -2744,7 +2776,7 @@
       "summaryZh": "基于 MiniCPM-o 4.5 的 9B 全模态交互模型，边处理音视频对话边委派后台任务。",
       "summaryEn": "A 9B model built on MiniCPM-o 4.5, combining audio/video interaction with background task delegation.",
       "github": {
-        "stars": 141,
+        "stars": 142,
         "forks": 5,
         "openIssues": 7,
         "archived": false,
@@ -2760,7 +2792,7 @@
         "ownerUrl": "https://github.com/InternLM",
         "ownerProfileSource": "https://github.com/InternLM",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:14.685Z",
+        "observedAt": "2026-12-21T00:39:13.252Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:09.187Z",
@@ -2769,6 +2801,14 @@
           {
             "at": "2026-12-19T06:48:14.685Z",
             "stars": 141
+          },
+          {
+            "at": "2026-12-19T12:51:39.569Z",
+            "stars": 141
+          },
+          {
+            "at": "2026-12-21T00:39:13.252Z",
+            "stars": 142
           }
         ],
         "stars7d": null,
@@ -2866,7 +2906,7 @@
         "ownerUrl": "https://github.com/abhinavgulisetty",
         "ownerProfileSource": "https://github.com/abhinavgulisetty",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:15.572Z",
+        "observedAt": "2026-12-21T00:39:14.204Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:10.083Z",
@@ -2874,6 +2914,14 @@
           },
           {
             "at": "2026-12-19T06:48:15.572Z",
+            "stars": 0
+          },
+          {
+            "at": "2026-12-19T12:51:40.481Z",
+            "stars": 0
+          },
+          {
+            "at": "2026-12-21T00:39:14.204Z",
             "stars": 0
           }
         ],
@@ -2935,7 +2983,7 @@
         "ownerUrl": "https://github.com/MirelleB",
         "ownerProfileSource": "https://github.com/MirelleB",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:16.514Z",
+        "observedAt": "2026-12-21T00:39:15.226Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:11.038Z",
@@ -2943,6 +2991,14 @@
           },
           {
             "at": "2026-12-19T06:48:16.514Z",
+            "stars": 0
+          },
+          {
+            "at": "2026-12-19T12:51:41.436Z",
+            "stars": 0
+          },
+          {
+            "at": "2026-12-21T00:39:15.226Z",
             "stars": 0
           }
         ],
@@ -2981,6 +3037,50 @@
       "insight": null
     },
     {
+      "id": "arxiv:2612.28904",
+      "kind": "paper",
+      "title": "Chao Phraya ASR：基于公开数据的开源泰语与伊善语语音识别",
+      "titleEn": "Chao Phraya ASR: Open Thai and Isan Speech Recognition from Public Data",
+      "summary": "通过微调开源泰语transducer模型并利用公开语音数据训练，实现泰语和伊善语语音识别，显著降低字符错误率。",
+      "categories": [
+        "asr"
+      ],
+      "date": "2026-12-18",
+      "dateType": "arxiv-announced",
+      "archivedOn": "2026-12-21",
+      "sourceFile": "online/hub.json",
+      "source": "Multimodal AI HOT",
+      "venue": "arXiv 2612.28904",
+      "authors": [
+        "Phurinat Polasa",
+        "Thanapon Thanadunpremdet",
+        "Pattarapol Vanitchayakitpaiboon",
+        "Phatthanasak Kraiduang",
+        "Kritpawit Soongswang",
+        "Narabodee Rodjananant",
+        "Saksorn Ruangtanusak"
+      ],
+      "url": "https://arxiv.org/abs/2612.28904",
+      "metrics": {
+        "alphaxiv": {
+          "url": "https://www.alphaxiv.org/abs/2612.28904",
+          "likes": 0,
+          "views": 0,
+          "titles": [],
+          "comments": 0,
+          "observedAt": "2026-12-18T06:10:46.712Z"
+        }
+      },
+      "collection": "online",
+      "repository": null,
+      "codeUrl": null,
+      "titleZh": "Chao Phraya ASR：基于公开数据的开源泰语与伊善语语音识别",
+      "summaryZh": "通过微调开源泰语transducer模型并利用公开语音数据训练，实现泰语和伊善语语音识别，显著降低字符错误率。",
+      "summaryEn": null,
+      "github": null,
+      "insight": null
+    },
+    {
       "id": "arxiv:2612.29415",
       "kind": "paper",
       "title": "DuplexKV: Understanding and Learning KV Cache Eviction in Full-Duplex Speech Models",
@@ -3000,7 +3100,7 @@
       ],
       "date": "2026-12-17",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.29415",
@@ -3009,7 +3109,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.29415",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -3044,7 +3144,7 @@
       ],
       "date": "2026-12-17",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.28948",
@@ -3053,7 +3153,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.28948",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "repository": "Lingxi-mental-health/Omni-PsyBench",
       "codeUrl": "https://github.com/Lingxi-mental-health/Omni-PsyBench",
       "codeOrigin": "author-abstract",
@@ -3076,7 +3176,7 @@
         "ownerUrl": "https://github.com/Lingxi-mental-health",
         "ownerProfileSource": "https://github.com/Lingxi-mental-health",
         "homepage": null,
-        "observedAt": "2026-12-19T09:49:44.794Z",
+        "observedAt": "2026-12-21T00:39:16.222Z",
         "observations": [
           {
             "at": "2026-12-19T03:13:22.613Z",
@@ -3084,6 +3184,10 @@
           },
           {
             "at": "2026-12-19T09:49:44.794Z",
+            "stars": 0
+          },
+          {
+            "at": "2026-12-21T00:39:16.222Z",
             "stars": 0
           }
         ],
@@ -3118,7 +3222,7 @@
       ],
       "date": "2026-12-17",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.28911",
@@ -3127,15 +3231,15 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.28911",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "repository": "kkcc-1/Alicization",
       "codeUrl": "https://github.com/kkcc-1/Alicization",
       "codeOrigin": "author-abstract",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": {
-        "stars": 135,
-        "forks": 18,
+        "stars": 158,
+        "forks": 23,
         "openIssues": 0,
         "archived": false,
         "pushedAt": "2026-12-19T01:56:51Z",
@@ -3150,7 +3254,7 @@
         "ownerUrl": "https://github.com/kkcc-1",
         "ownerProfileSource": "https://github.com/kkcc-1",
         "homepage": "https://huggingface.co/kkcc-x/Alice-Live",
-        "observedAt": "2026-12-19T06:48:17.441Z",
+        "observedAt": "2026-12-21T00:39:17.179Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:12.617Z",
@@ -3159,49 +3263,19 @@
           {
             "at": "2026-12-19T06:48:17.441Z",
             "stars": 135
+          },
+          {
+            "at": "2026-12-19T12:51:42.371Z",
+            "stars": 141
+          },
+          {
+            "at": "2026-12-21T00:39:17.179Z",
+            "stars": 158
           }
         ],
         "stars7d": null,
         "sourceUrl": "https://api.github.com/repos/kkcc-1/Alicization"
       },
-      "insight": null
-    },
-    {
-      "id": "arxiv:2612.28904",
-      "kind": "paper",
-      "title": "Chao Phraya ASR: Open Thai and Isan Speech Recognition from Public Data",
-      "titleEn": "Chao Phraya ASR: Open Thai and Isan Speech Recognition from Public Data",
-      "summary": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
-      "summaryEn": "We describe Chao Phraya ASR, a 618M-parameter speech recogniser for Thai. It is obtained by fine-tuning Pathumma ASR RNNT 0.6B,…",
-      "abstractExcerptEn": "We describe Chao Phraya ASR, a 618M-parameter speech recogniser for Thai. It is obtained by fine-tuning Pathumma ASR RNNT 0.6B,…",
-      "excerptOnly": true,
-      "authors": [
-        "Phurinat Polasa",
-        "Thanapon Thanadunpremdet",
-        "Pattarapol Vanitchayakitpaiboon",
-        "Phatthanasak Kraiduang",
-        "Kritpawit Soongswang",
-        "Narabodee Rodjananant",
-        "Saksorn Ruangtanusak"
-      ],
-      "categories": [
-        "asr"
-      ],
-      "date": "2026-12-17",
-      "dateType": "publication",
-      "archivedOn": "2026-12-19",
-      "addedAt": "2026-12-19T00:07:08.553Z",
-      "sourceFile": "online/arxiv.json",
-      "url": "https://arxiv.org/abs/2612.28904",
-      "source": "arXiv",
-      "venue": "arXiv 2612.28904",
-      "collection": "online",
-      "metadataStatus": "verified",
-      "metadataUrl": "https://arxiv.org/abs/2612.28904",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
-      "titleZh": null,
-      "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
-      "github": null,
       "insight": null
     },
     {
@@ -3222,7 +3296,7 @@
       ],
       "date": "2026-12-17",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.28729",
@@ -3231,7 +3305,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.28729",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -3275,7 +3349,7 @@
       ],
       "date": "2026-12-16",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.27098",
@@ -3284,7 +3358,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.27098",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -3317,7 +3391,7 @@
       ],
       "date": "2026-12-16",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.27068",
@@ -3326,7 +3400,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.27068",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "repository": "Lingxi-mental-health/Lyncia-o1",
       "codeUrl": "https://github.com/Lingxi-mental-health/Lyncia-o1",
       "codeOrigin": "author-abstract",
@@ -3337,7 +3411,7 @@
         "forks": 0,
         "openIssues": 0,
         "archived": false,
-        "pushedAt": "2026-12-19T01:37:09Z",
+        "pushedAt": "2026-12-20T05:58:28Z",
         "createdAt": "2026-12-08T19:54:35Z",
         "license": null,
         "licenseUrl": "https://github.com/Lingxi-mental-health/Lyncia-o1/blob/main/LICENSE",
@@ -3349,7 +3423,7 @@
         "ownerUrl": "https://github.com/Lingxi-mental-health",
         "ownerProfileSource": "https://github.com/Lingxi-mental-health",
         "homepage": null,
-        "observedAt": "2026-12-19T08:49:16.490Z",
+        "observedAt": "2026-12-21T00:39:18.219Z",
         "observations": [
           {
             "at": "2026-12-19T02:45:49.189Z",
@@ -3357,6 +3431,10 @@
           },
           {
             "at": "2026-12-19T08:49:16.490Z",
+            "stars": 0
+          },
+          {
+            "at": "2026-12-21T00:39:18.219Z",
             "stars": 0
           }
         ],
@@ -3389,7 +3467,7 @@
       ],
       "date": "2026-12-16",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.26902",
@@ -3398,7 +3476,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.26902",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -3425,7 +3503,7 @@
       ],
       "date": "2026-12-16",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.26760",
@@ -3434,7 +3512,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.26760",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -3458,7 +3536,7 @@
       ],
       "date": "2026-12-16",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.26525",
@@ -3467,7 +3545,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.26525",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -3496,7 +3574,7 @@
       ],
       "date": "2026-12-16",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.26382",
@@ -3505,7 +3583,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.26382",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -3570,7 +3648,7 @@
       ],
       "date": "2026-12-16",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.25958",
@@ -3579,7 +3657,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.25958",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -3605,7 +3683,7 @@
       ],
       "date": "2026-12-15",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.24460",
@@ -3614,7 +3692,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.24460",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -3647,7 +3725,7 @@
       ],
       "date": "2026-12-15",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.24193",
@@ -3656,7 +3734,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.24193",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -3684,7 +3762,7 @@
       ],
       "date": "2026-12-15",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.23558",
@@ -3693,7 +3771,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.23558",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -3721,7 +3799,7 @@
       ],
       "date": "2026-12-14",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.22770",
@@ -3730,7 +3808,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.22770",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -3761,7 +3839,7 @@
       ],
       "date": "2026-12-14",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.21977",
@@ -3770,7 +3848,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.21977",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "repository": "Hailong-Zou/llama.cpp-omni-smartphone",
       "codeUrl": "https://github.com/Hailong-Zou/llama.cpp-omni-smartphone",
       "codeOrigin": "author-abstract",
@@ -3793,7 +3871,7 @@
         "ownerUrl": "https://github.com/Hailong-Zou",
         "ownerProfileSource": "https://github.com/Hailong-Zou",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:18.381Z",
+        "observedAt": "2026-12-21T00:39:18.727Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:13.970Z",
@@ -3801,6 +3879,14 @@
           },
           {
             "at": "2026-12-19T06:48:18.381Z",
+            "stars": 6
+          },
+          {
+            "at": "2026-12-19T12:51:43.312Z",
+            "stars": 6
+          },
+          {
+            "at": "2026-12-21T00:39:18.727Z",
             "stars": 6
           }
         ],
@@ -3831,7 +3917,7 @@
       ],
       "date": "2026-12-14",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.21896",
@@ -3840,7 +3926,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.21896",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -3869,7 +3955,7 @@
       ],
       "date": "2026-12-14",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.21839",
@@ -3878,7 +3964,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.21839",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -3918,7 +4004,7 @@
       ],
       "date": "2026-12-14",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.21664",
@@ -3927,7 +4013,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.21664",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -3953,7 +4039,7 @@
       ],
       "date": "2026-12-14",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.21339",
@@ -3962,7 +4048,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.21339",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -3990,7 +4076,7 @@
       ],
       "date": "2026-12-13",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.20888",
@@ -3999,7 +4085,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20888",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -4027,7 +4113,7 @@
       ],
       "date": "2026-12-13",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.20795",
@@ -4036,7 +4122,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20795",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -4060,7 +4146,7 @@
       ],
       "date": "2026-12-13",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.20675",
@@ -4069,7 +4155,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20675",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -4101,7 +4187,7 @@
       ],
       "date": "2026-12-13",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.20609",
@@ -4110,7 +4196,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20609",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -4133,7 +4219,7 @@
       ],
       "date": "2026-12-13",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.20469",
@@ -4142,7 +4228,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20469",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -4169,7 +4255,7 @@
       ],
       "date": "2026-12-12",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.20173",
@@ -4178,7 +4264,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20173",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -4202,7 +4288,7 @@
       ],
       "date": "2026-12-12",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.20129",
@@ -4211,7 +4297,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20129",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -4431,7 +4517,7 @@
       ],
       "date": "2026-12-14",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T08:49:10.904Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.21562",
@@ -4440,7 +4526,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.21562",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -4473,7 +4559,7 @@
       ],
       "date": "2026-12-13",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T08:49:10.904Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.20658",
@@ -4482,7 +4568,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20658",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": null,
@@ -4653,7 +4739,7 @@
         "ownerUrl": "https://github.com/threegold116",
         "ownerProfileSource": "https://github.com/threegold116",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:19.324Z",
+        "observedAt": "2026-12-21T00:39:19.757Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:14.917Z",
@@ -4661,6 +4747,14 @@
           },
           {
             "at": "2026-12-19T06:48:19.324Z",
+            "stars": 105
+          },
+          {
+            "at": "2026-12-19T12:51:44.256Z",
+            "stars": 105
+          },
+          {
+            "at": "2026-12-21T00:39:19.757Z",
             "stars": 105
           }
         ],
@@ -4892,7 +4986,7 @@
         "ownerUrl": "https://github.com/FreedomIntelligence",
         "ownerProfileSource": "https://github.com/FreedomIntelligence",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:20.269Z",
+        "observedAt": "2026-12-21T00:39:20.823Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:15.853Z",
@@ -4900,6 +4994,14 @@
           },
           {
             "at": "2026-12-19T06:48:20.269Z",
+            "stars": 226
+          },
+          {
+            "at": "2026-12-19T12:51:45.194Z",
+            "stars": 226
+          },
+          {
+            "at": "2026-12-21T00:39:20.823Z",
             "stars": 226
           }
         ],
@@ -5017,7 +5119,7 @@
         "ownerUrl": "https://github.com/zwhe99",
         "ownerProfileSource": "https://github.com/zwhe99",
         "homepage": "https://arxiv.org/abs/2305.04118",
-        "observedAt": "2026-12-19T06:48:21.168Z",
+        "observedAt": "2026-12-21T00:39:21.814Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:16.752Z",
@@ -5025,6 +5127,14 @@
           },
           {
             "at": "2026-12-19T06:48:21.168Z",
+            "stars": 148
+          },
+          {
+            "at": "2026-12-19T12:51:46.113Z",
+            "stars": 148
+          },
+          {
+            "at": "2026-12-21T00:39:21.814Z",
             "stars": 148
           }
         ],
@@ -5142,7 +5252,7 @@
         "ownerUrl": "https://github.com/EurekaForNLP",
         "ownerProfileSource": "https://github.com/EurekaForNLP",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:22.121Z",
+        "observedAt": "2026-12-21T00:39:22.849Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:17.686Z",
@@ -5150,6 +5260,14 @@
           },
           {
             "at": "2026-12-19T06:48:22.121Z",
+            "stars": 7
+          },
+          {
+            "at": "2026-12-19T12:51:47.044Z",
+            "stars": 7
+          },
+          {
+            "at": "2026-12-21T00:39:22.849Z",
             "stars": 7
           }
         ],
@@ -5221,7 +5339,7 @@
         "ownerUrl": "https://github.com/YutongWang1216",
         "ownerProfileSource": "https://github.com/YutongWang1216",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:23.065Z",
+        "observedAt": "2026-12-21T00:39:23.836Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:18.620Z",
@@ -5229,6 +5347,14 @@
           },
           {
             "at": "2026-12-19T06:48:23.065Z",
+            "stars": 64
+          },
+          {
+            "at": "2026-12-19T12:51:48.011Z",
+            "stars": 64
+          },
+          {
+            "at": "2026-12-21T00:39:23.836Z",
             "stars": 64
           }
         ],
@@ -5297,7 +5423,7 @@
         "ownerUrl": "https://github.com/krystalan",
         "ownerProfileSource": "https://github.com/krystalan",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:24.004Z",
+        "observedAt": "2026-12-21T00:39:24.898Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:19.555Z",
@@ -5305,6 +5431,14 @@
           },
           {
             "at": "2026-12-19T06:48:24.004Z",
+            "stars": 242
+          },
+          {
+            "at": "2026-12-19T12:51:48.959Z",
+            "stars": 242
+          },
+          {
+            "at": "2026-12-21T00:39:24.898Z",
             "stars": 242
           }
         ],
@@ -5470,7 +5604,7 @@
         "ownerUrl": "https://github.com/SpeechColab",
         "ownerProfileSource": "https://github.com/SpeechColab",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:24.977Z",
+        "observedAt": "2026-12-21T00:39:25.902Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:20.484Z",
@@ -5478,6 +5612,14 @@
           },
           {
             "at": "2026-12-19T06:48:24.977Z",
+            "stars": 558
+          },
+          {
+            "at": "2026-12-19T12:51:49.914Z",
+            "stars": 558
+          },
+          {
+            "at": "2026-12-21T00:39:25.902Z",
             "stars": 558
           }
         ],
@@ -5597,7 +5739,7 @@
         "ownerUrl": "https://github.com/zwhe99",
         "ownerProfileSource": null,
         "homepage": "https://arxiv.org/abs/2401.12873",
-        "observedAt": "2026-12-19T06:48:25.910Z",
+        "observedAt": "2026-12-21T00:39:26.921Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:21.421Z",
@@ -5605,6 +5747,14 @@
           },
           {
             "at": "2026-12-19T06:48:25.910Z",
+            "stars": 22
+          },
+          {
+            "at": "2026-12-19T12:51:50.844Z",
+            "stars": 22
+          },
+          {
+            "at": "2026-12-21T00:39:26.921Z",
             "stars": 22
           }
         ],
@@ -5991,7 +6141,7 @@
         "ownerUrl": "https://github.com/hemingkx",
         "ownerProfileSource": "https://github.com/hemingkx",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:27.054Z",
+        "observedAt": "2026-12-19T12:51:51.976Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:22.602Z",
@@ -5999,6 +6149,10 @@
           },
           {
             "at": "2026-12-19T06:48:27.054Z",
+            "stars": 47
+          },
+          {
+            "at": "2026-12-19T12:51:51.976Z",
             "stars": 47
           }
         ],
@@ -6262,7 +6416,7 @@
         "ownerUrl": "https://github.com/funstory-ai",
         "ownerProfileSource": "https://github.com/funstory-ai",
         "homepage": "https://funstory-ai.github.io/BabelDOC/",
-        "observedAt": "2026-12-19T06:48:28.035Z",
+        "observedAt": "2026-12-19T12:51:53.104Z",
         "observations": [
           {
             "at": "2026-12-19T00:23:14.319Z",
@@ -6270,6 +6424,10 @@
           },
           {
             "at": "2026-12-19T06:48:28.035Z",
+            "stars": 9999
+          },
+          {
+            "at": "2026-12-19T12:51:53.104Z",
             "stars": 9999
           }
         ],
@@ -6322,11 +6480,11 @@
       "titleZh": null,
       "summaryZh": "涉及图像翻译方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
       "github": {
-        "stars": 39124,
+        "stars": 39128,
         "forks": 3513,
         "openIssues": 176,
         "archived": false,
-        "pushedAt": "2026-12-19T05:00:47Z",
+        "pushedAt": "2026-12-19T11:06:54Z",
         "createdAt": "2024-09-06T06:56:03Z",
         "license": "AGPL-3.0",
         "licenseUrl": "https://github.com/PDFMathTranslate/PDFMathTranslate/blob/main/LICENSE",
@@ -6338,7 +6496,7 @@
         "ownerUrl": "https://github.com/PDFMathTranslate",
         "ownerProfileSource": "https://github.com/PDFMathTranslate",
         "homepage": "https://pdf2zh.com",
-        "observedAt": "2026-12-19T06:48:29.332Z",
+        "observedAt": "2026-12-19T12:51:54.398Z",
         "observations": [
           {
             "at": "2026-12-19T00:23:15.625Z",
@@ -6347,6 +6505,10 @@
           {
             "at": "2026-12-19T06:48:29.332Z",
             "stars": 39124
+          },
+          {
+            "at": "2026-12-19T12:51:54.398Z",
+            "stars": 39128
           }
         ],
         "stars7d": null,
@@ -16973,8 +17135,8 @@
       "curated": true,
       "titleZh": null,
       "github": {
-        "stars": 27822,
-        "forks": 2124,
+        "stars": 27828,
+        "forks": 2123,
         "openIssues": 75,
         "archived": false,
         "pushedAt": "2026-01-09T03:05:47Z",
@@ -16989,11 +17151,15 @@
         "ownerUrl": "https://github.com/QwenLM",
         "ownerProfileSource": "https://github.com/QwenLM",
         "homepage": null,
-        "observedAt": "2026-12-19T08:49:15.110Z",
+        "observedAt": "2026-12-21T00:39:08.659Z",
         "observations": [
           {
             "at": "2026-12-19T08:49:15.110Z",
             "stars": 27822
+          },
+          {
+            "at": "2026-12-21T00:39:08.659Z",
+            "stars": 27828
           }
         ],
         "stars7d": null,
@@ -17099,7 +17265,7 @@
       "curated": true,
       "titleZh": null,
       "github": {
-        "stars": 2377,
+        "stars": 2383,
         "forks": 181,
         "openIssues": 26,
         "archived": false,
@@ -17115,11 +17281,15 @@
         "ownerUrl": "https://github.com/QwenLM",
         "ownerProfileSource": null,
         "homepage": null,
-        "observedAt": "2026-12-19T08:49:16.013Z",
+        "observedAt": "2026-12-21T00:39:09.681Z",
         "observations": [
           {
             "at": "2026-12-19T08:49:16.013Z",
             "stars": 2377
+          },
+          {
+            "at": "2026-12-21T00:39:09.681Z",
+            "stars": 2383
           }
         ],
         "stars7d": null,
@@ -17200,7 +17370,7 @@
         "ownerUrl": "https://github.com/HengtaoWu",
         "ownerProfileSource": "https://github.com/HengtaoWu",
         "homepage": "https://hengtaowu.github.io/xlive/",
-        "observedAt": "2026-12-19T06:48:11.917Z",
+        "observedAt": "2026-12-21T00:39:10.193Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:06.407Z",
@@ -17208,6 +17378,14 @@
           },
           {
             "at": "2026-12-19T06:48:11.917Z",
+            "stars": 51
+          },
+          {
+            "at": "2026-12-19T12:51:36.760Z",
+            "stars": 51
+          },
+          {
+            "at": "2026-12-21T00:39:10.193Z",
             "stars": 51
           }
         ],
@@ -17300,15 +17478,15 @@
       "summaryZh": "基于流匹配的语音合成，支持风格控制、参考音色与多种微调方式。",
       "summaryEn": "Flow-matching speech synthesis with style control, voice references, and multiple fine-tuning options.",
       "github": {
-        "stars": 1965,
-        "forks": 212,
-        "openIssues": 23,
+        "stars": 1981,
+        "forks": 215,
+        "openIssues": 26,
         "archived": false,
-        "pushedAt": "2026-12-17T13:20:47Z",
+        "pushedAt": "2026-12-19T07:47:21Z",
         "createdAt": "2026-02-25T14:16:22Z",
         "license": "MIT",
         "licenseUrl": "https://github.com/Aratako/Irodori-TTS/blob/main/LICENSE",
-        "descriptionEn": "A Flow Matching-based Text-to-Speech Model with Emoji-driven Style Control",
+        "descriptionEn": "A Flow Matching-based Japanese Text-to-Speech Model with Voice Design and Style Control",
         "language": "Python",
         "owner": "Aratako",
         "ownerName": "Aratako",
@@ -17316,7 +17494,7 @@
         "ownerUrl": "https://github.com/Aratako",
         "ownerProfileSource": "https://github.com/Aratako",
         "homepage": "https://huggingface.co/collections/Aratako/irodori-tts",
-        "observedAt": "2026-12-19T06:48:12.870Z",
+        "observedAt": "2026-12-21T00:39:11.207Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:07.349Z",
@@ -17325,6 +17503,14 @@
           {
             "at": "2026-12-19T06:48:12.870Z",
             "stars": 1965
+          },
+          {
+            "at": "2026-12-19T12:51:37.720Z",
+            "stars": 1965
+          },
+          {
+            "at": "2026-12-21T00:39:11.207Z",
+            "stars": 1981
           }
         ],
         "stars7d": null,
@@ -17431,7 +17617,7 @@
         "ownerUrl": "https://github.com/MM-Speech",
         "ownerProfileSource": "https://github.com/MM-Speech",
         "homepage": "https://mm-speech.github.io/WaveRL/",
-        "observedAt": "2026-12-19T06:48:13.794Z",
+        "observedAt": "2026-12-21T00:39:12.219Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:08.298Z",
@@ -17439,6 +17625,14 @@
           },
           {
             "at": "2026-12-19T06:48:13.794Z",
+            "stars": 11
+          },
+          {
+            "at": "2026-12-19T12:51:38.659Z",
+            "stars": 11
+          },
+          {
+            "at": "2026-12-21T00:39:12.219Z",
             "stars": 11
           }
         ],
@@ -17531,7 +17725,7 @@
       "summaryZh": "基于 MiniCPM-o 4.5 的 9B 全模态交互模型，边处理音视频对话边委派后台任务。",
       "summaryEn": "A 9B model built on MiniCPM-o 4.5, combining audio/video interaction with background task delegation.",
       "github": {
-        "stars": 141,
+        "stars": 142,
         "forks": 5,
         "openIssues": 7,
         "archived": false,
@@ -17547,7 +17741,7 @@
         "ownerUrl": "https://github.com/InternLM",
         "ownerProfileSource": "https://github.com/InternLM",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:14.685Z",
+        "observedAt": "2026-12-21T00:39:13.252Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:09.187Z",
@@ -17556,6 +17750,14 @@
           {
             "at": "2026-12-19T06:48:14.685Z",
             "stars": 141
+          },
+          {
+            "at": "2026-12-19T12:51:39.569Z",
+            "stars": 141
+          },
+          {
+            "at": "2026-12-21T00:39:13.252Z",
+            "stars": 142
           }
         ],
         "stars7d": null,
@@ -17627,7 +17829,7 @@
         "ownerUrl": "https://github.com/abhinavgulisetty",
         "ownerProfileSource": "https://github.com/abhinavgulisetty",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:15.572Z",
+        "observedAt": "2026-12-21T00:39:14.204Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:10.083Z",
@@ -17635,6 +17837,14 @@
           },
           {
             "at": "2026-12-19T06:48:15.572Z",
+            "stars": 0
+          },
+          {
+            "at": "2026-12-19T12:51:40.481Z",
+            "stars": 0
+          },
+          {
+            "at": "2026-12-21T00:39:14.204Z",
             "stars": 0
           }
         ],
@@ -17699,7 +17909,7 @@
         "ownerUrl": "https://github.com/MirelleB",
         "ownerProfileSource": "https://github.com/MirelleB",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:16.514Z",
+        "observedAt": "2026-12-21T00:39:15.226Z",
         "observations": [
           {
             "at": "2026-12-19T00:05:11.038Z",
@@ -17707,6 +17917,14 @@
           },
           {
             "at": "2026-12-19T06:48:16.514Z",
+            "stars": 0
+          },
+          {
+            "at": "2026-12-19T12:51:41.436Z",
+            "stars": 0
+          },
+          {
+            "at": "2026-12-21T00:39:15.226Z",
             "stars": 0
           }
         ],
@@ -17747,7 +17965,7 @@
       ],
       "date": "2026-12-17",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://github.com/Lingxi-mental-health/Omni-PsyBench",
@@ -17756,7 +17974,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.28948",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "repository": "Lingxi-mental-health/Omni-PsyBench",
       "codeUrl": "https://github.com/Lingxi-mental-health/Omni-PsyBench",
       "codeOrigin": "author-abstract",
@@ -17779,7 +17997,7 @@
         "ownerUrl": "https://github.com/Lingxi-mental-health",
         "ownerProfileSource": "https://github.com/Lingxi-mental-health",
         "homepage": null,
-        "observedAt": "2026-12-19T09:49:44.794Z",
+        "observedAt": "2026-12-21T00:39:16.222Z",
         "observations": [
           {
             "at": "2026-12-19T03:13:22.613Z",
@@ -17787,6 +18005,10 @@
           },
           {
             "at": "2026-12-19T09:49:44.794Z",
+            "stars": 0
+          },
+          {
+            "at": "2026-12-21T00:39:16.222Z",
             "stars": 0
           }
         ],
@@ -17824,7 +18046,7 @@
       ],
       "date": "2026-12-17",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://github.com/kkcc-1/Alicization",
@@ -17833,15 +18055,15 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.28911",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "repository": "kkcc-1/Alicization",
       "codeUrl": "https://github.com/kkcc-1/Alicization",
       "codeOrigin": "author-abstract",
       "titleZh": null,
       "summaryZh": "新近收录论文，英文摘要节选见详情；具体结论与实验设置请查阅原文。",
       "github": {
-        "stars": 135,
-        "forks": 18,
+        "stars": 158,
+        "forks": 23,
         "openIssues": 0,
         "archived": false,
         "pushedAt": "2026-12-19T01:56:51Z",
@@ -17856,7 +18078,7 @@
         "ownerUrl": "https://github.com/kkcc-1",
         "ownerProfileSource": "https://github.com/kkcc-1",
         "homepage": "https://huggingface.co/kkcc-x/Alice-Live",
-        "observedAt": "2026-12-19T06:48:17.441Z",
+        "observedAt": "2026-12-21T00:39:17.179Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:12.617Z",
@@ -17865,6 +18087,14 @@
           {
             "at": "2026-12-19T06:48:17.441Z",
             "stars": 135
+          },
+          {
+            "at": "2026-12-19T12:51:42.371Z",
+            "stars": 141
+          },
+          {
+            "at": "2026-12-21T00:39:17.179Z",
+            "stars": 158
           }
         ],
         "stars7d": null,
@@ -17902,7 +18132,7 @@
       ],
       "date": "2026-12-16",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://github.com/Lingxi-mental-health/Lyncia-o1",
@@ -17911,7 +18141,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.27068",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "repository": "Lingxi-mental-health/Lyncia-o1",
       "codeUrl": "https://github.com/Lingxi-mental-health/Lyncia-o1",
       "codeOrigin": "author-abstract",
@@ -17922,7 +18152,7 @@
         "forks": 0,
         "openIssues": 0,
         "archived": false,
-        "pushedAt": "2026-12-19T01:37:09Z",
+        "pushedAt": "2026-12-20T05:58:28Z",
         "createdAt": "2026-12-08T19:54:35Z",
         "license": null,
         "licenseUrl": "https://github.com/Lingxi-mental-health/Lyncia-o1/blob/main/LICENSE",
@@ -17934,7 +18164,7 @@
         "ownerUrl": "https://github.com/Lingxi-mental-health",
         "ownerProfileSource": "https://github.com/Lingxi-mental-health",
         "homepage": null,
-        "observedAt": "2026-12-19T08:49:16.490Z",
+        "observedAt": "2026-12-21T00:39:18.219Z",
         "observations": [
           {
             "at": "2026-12-19T02:45:49.189Z",
@@ -17942,6 +18172,10 @@
           },
           {
             "at": "2026-12-19T08:49:16.490Z",
+            "stars": 0
+          },
+          {
+            "at": "2026-12-21T00:39:18.219Z",
             "stars": 0
           }
         ],
@@ -17978,7 +18212,7 @@
       ],
       "date": "2026-12-14",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://github.com/Hailong-Zou/llama.cpp-omni-smartphone",
@@ -17987,7 +18221,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.21977",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "repository": "Hailong-Zou/llama.cpp-omni-smartphone",
       "codeUrl": "https://github.com/Hailong-Zou/llama.cpp-omni-smartphone",
       "codeOrigin": "author-abstract",
@@ -18010,7 +18244,7 @@
         "ownerUrl": "https://github.com/Hailong-Zou",
         "ownerProfileSource": "https://github.com/Hailong-Zou",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:18.381Z",
+        "observedAt": "2026-12-21T00:39:18.727Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:13.970Z",
@@ -18018,6 +18252,14 @@
           },
           {
             "at": "2026-12-19T06:48:18.381Z",
+            "stars": 6
+          },
+          {
+            "at": "2026-12-19T12:51:43.312Z",
+            "stars": 6
+          },
+          {
+            "at": "2026-12-21T00:39:18.727Z",
             "stars": 6
           }
         ],
@@ -18098,7 +18340,7 @@
         "ownerUrl": "https://github.com/threegold116",
         "ownerProfileSource": "https://github.com/threegold116",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:19.324Z",
+        "observedAt": "2026-12-21T00:39:19.757Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:14.917Z",
@@ -18106,6 +18348,14 @@
           },
           {
             "at": "2026-12-19T06:48:19.324Z",
+            "stars": 105
+          },
+          {
+            "at": "2026-12-19T12:51:44.256Z",
+            "stars": 105
+          },
+          {
+            "at": "2026-12-21T00:39:19.757Z",
             "stars": 105
           }
         ],
@@ -18179,7 +18429,7 @@
         "ownerUrl": "https://github.com/FreedomIntelligence",
         "ownerProfileSource": "https://github.com/FreedomIntelligence",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:20.269Z",
+        "observedAt": "2026-12-21T00:39:20.823Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:15.853Z",
@@ -18187,6 +18437,14 @@
           },
           {
             "at": "2026-12-19T06:48:20.269Z",
+            "stars": 226
+          },
+          {
+            "at": "2026-12-19T12:51:45.194Z",
+            "stars": 226
+          },
+          {
+            "at": "2026-12-21T00:39:20.823Z",
             "stars": 226
           }
         ],
@@ -18263,7 +18521,7 @@
         "ownerUrl": "https://github.com/zwhe99",
         "ownerProfileSource": "https://github.com/zwhe99",
         "homepage": "https://arxiv.org/abs/2305.04118",
-        "observedAt": "2026-12-19T06:48:21.168Z",
+        "observedAt": "2026-12-21T00:39:21.814Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:16.752Z",
@@ -18271,6 +18529,14 @@
           },
           {
             "at": "2026-12-19T06:48:21.168Z",
+            "stars": 148
+          },
+          {
+            "at": "2026-12-19T12:51:46.113Z",
+            "stars": 148
+          },
+          {
+            "at": "2026-12-21T00:39:21.814Z",
             "stars": 148
           }
         ],
@@ -18344,7 +18610,7 @@
         "ownerUrl": "https://github.com/EurekaForNLP",
         "ownerProfileSource": "https://github.com/EurekaForNLP",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:22.121Z",
+        "observedAt": "2026-12-21T00:39:22.849Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:17.686Z",
@@ -18352,6 +18618,14 @@
           },
           {
             "at": "2026-12-19T06:48:22.121Z",
+            "stars": 7
+          },
+          {
+            "at": "2026-12-19T12:51:47.044Z",
+            "stars": 7
+          },
+          {
+            "at": "2026-12-21T00:39:22.849Z",
             "stars": 7
           }
         ],
@@ -18426,7 +18700,7 @@
         "ownerUrl": "https://github.com/YutongWang1216",
         "ownerProfileSource": "https://github.com/YutongWang1216",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:23.065Z",
+        "observedAt": "2026-12-21T00:39:23.836Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:18.620Z",
@@ -18434,6 +18708,14 @@
           },
           {
             "at": "2026-12-19T06:48:23.065Z",
+            "stars": 64
+          },
+          {
+            "at": "2026-12-19T12:51:48.011Z",
+            "stars": 64
+          },
+          {
+            "at": "2026-12-21T00:39:23.836Z",
             "stars": 64
           }
         ],
@@ -18505,7 +18787,7 @@
         "ownerUrl": "https://github.com/krystalan",
         "ownerProfileSource": "https://github.com/krystalan",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:24.004Z",
+        "observedAt": "2026-12-21T00:39:24.898Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:19.555Z",
@@ -18513,6 +18795,14 @@
           },
           {
             "at": "2026-12-19T06:48:24.004Z",
+            "stars": 242
+          },
+          {
+            "at": "2026-12-19T12:51:48.959Z",
+            "stars": 242
+          },
+          {
+            "at": "2026-12-21T00:39:24.898Z",
             "stars": 242
           }
         ],
@@ -18584,7 +18874,7 @@
         "ownerUrl": "https://github.com/SpeechColab",
         "ownerProfileSource": "https://github.com/SpeechColab",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:24.977Z",
+        "observedAt": "2026-12-21T00:39:25.902Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:20.484Z",
@@ -18592,6 +18882,14 @@
           },
           {
             "at": "2026-12-19T06:48:24.977Z",
+            "stars": 558
+          },
+          {
+            "at": "2026-12-19T12:51:49.914Z",
+            "stars": 558
+          },
+          {
+            "at": "2026-12-21T00:39:25.902Z",
             "stars": 558
           }
         ],
@@ -18666,7 +18964,7 @@
         "ownerUrl": "https://github.com/zwhe99",
         "ownerProfileSource": null,
         "homepage": "https://arxiv.org/abs/2401.12873",
-        "observedAt": "2026-12-19T06:48:25.910Z",
+        "observedAt": "2026-12-21T00:39:26.921Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:21.421Z",
@@ -18674,6 +18972,14 @@
           },
           {
             "at": "2026-12-19T06:48:25.910Z",
+            "stars": 22
+          },
+          {
+            "at": "2026-12-19T12:51:50.844Z",
+            "stars": 22
+          },
+          {
+            "at": "2026-12-21T00:39:26.921Z",
             "stars": 22
           }
         ],
@@ -18795,7 +19101,7 @@
         "ownerUrl": "https://github.com/hemingkx",
         "ownerProfileSource": "https://github.com/hemingkx",
         "homepage": null,
-        "observedAt": "2026-12-19T06:48:27.054Z",
+        "observedAt": "2026-12-19T12:51:51.976Z",
         "observations": [
           {
             "at": "2026-12-19T00:07:22.602Z",
@@ -18803,6 +19109,10 @@
           },
           {
             "at": "2026-12-19T06:48:27.054Z",
+            "stars": 47
+          },
+          {
+            "at": "2026-12-19T12:51:51.976Z",
             "stars": 47
           }
         ],
@@ -18879,7 +19189,7 @@
         "ownerUrl": "https://github.com/funstory-ai",
         "ownerProfileSource": "https://github.com/funstory-ai",
         "homepage": "https://funstory-ai.github.io/BabelDOC/",
-        "observedAt": "2026-12-19T06:48:28.035Z",
+        "observedAt": "2026-12-19T12:51:53.104Z",
         "observations": [
           {
             "at": "2026-12-19T00:23:14.319Z",
@@ -18887,6 +19197,10 @@
           },
           {
             "at": "2026-12-19T06:48:28.035Z",
+            "stars": 9999
+          },
+          {
+            "at": "2026-12-19T12:51:53.104Z",
             "stars": 9999
           }
         ],
@@ -18942,11 +19256,11 @@
       "titleZh": null,
       "summaryZh": "涉及图像翻译方向。题名与作者已从 arXiv 核对；方法、实验与结论请阅读原文。",
       "github": {
-        "stars": 39124,
+        "stars": 39128,
         "forks": 3513,
         "openIssues": 176,
         "archived": false,
-        "pushedAt": "2026-12-19T05:00:47Z",
+        "pushedAt": "2026-12-19T11:06:54Z",
         "createdAt": "2024-09-06T06:56:03Z",
         "license": "AGPL-3.0",
         "licenseUrl": "https://github.com/PDFMathTranslate/PDFMathTranslate/blob/main/LICENSE",
@@ -18958,7 +19272,7 @@
         "ownerUrl": "https://github.com/PDFMathTranslate",
         "ownerProfileSource": "https://github.com/PDFMathTranslate",
         "homepage": "https://pdf2zh.com",
-        "observedAt": "2026-12-19T06:48:29.332Z",
+        "observedAt": "2026-12-19T12:51:54.398Z",
         "observations": [
           {
             "at": "2026-12-19T00:23:15.625Z",
@@ -18967,6 +19281,10 @@
           {
             "at": "2026-12-19T06:48:29.332Z",
             "stars": 39124
+          },
+          {
+            "at": "2026-12-19T12:51:54.398Z",
+            "stars": 39128
           }
         ],
         "stars7d": null,
@@ -21733,7 +22051,7 @@
       "codeUrl": "https://github.com/pipecat-ai/smart-turn",
       "codeOrigin": "ChatGPT cloud research index",
       "github": {
-        "stars": 1723,
+        "stars": 1724,
         "forks": 115,
         "openIssues": 24,
         "archived": false,
@@ -21749,11 +22067,15 @@
         "ownerUrl": "https://github.com/pipecat-ai",
         "ownerProfileSource": "https://github.com/pipecat-ai",
         "homepage": null,
-        "observedAt": "2026-12-19T03:29:50.210Z",
+        "observedAt": "2026-12-19T10:50:40.559Z",
         "observations": [
           {
             "at": "2026-12-19T03:29:50.210Z",
             "stars": 1723
+          },
+          {
+            "at": "2026-12-19T10:50:40.559Z",
+            "stars": 1724
           }
         ],
         "stars7d": null,
@@ -21790,7 +22112,7 @@
       "codeUrl": "https://github.com/OpenBMB/MiniCPM-o-Demo",
       "codeOrigin": "ChatGPT cloud research index",
       "github": {
-        "stars": 452,
+        "stars": 453,
         "forks": 88,
         "openIssues": 31,
         "archived": false,
@@ -21806,11 +22128,15 @@
         "ownerUrl": "https://github.com/OpenBMB",
         "ownerProfileSource": "https://github.com/OpenBMB",
         "homepage": "https://minicpmo45.modelbest.cn/",
-        "observedAt": "2026-12-19T03:31:23.022Z",
+        "observedAt": "2026-12-19T10:50:41.453Z",
         "observations": [
           {
             "at": "2026-12-19T03:31:23.022Z",
             "stars": 452
+          },
+          {
+            "at": "2026-12-19T10:50:41.453Z",
+            "stars": 453
           }
         ],
         "stars7d": null,
@@ -21847,7 +22173,7 @@
       "codeUrl": "https://github.com/OpenBMB/MiniCPM-V",
       "codeOrigin": "ChatGPT cloud research index",
       "github": {
-        "stars": 27274,
+        "stars": 27276,
         "forks": 2144,
         "openIssues": 72,
         "archived": false,
@@ -21863,11 +22189,15 @@
         "ownerUrl": "https://github.com/OpenBMB",
         "ownerProfileSource": null,
         "homepage": null,
-        "observedAt": "2026-12-19T03:31:23.920Z",
+        "observedAt": "2026-12-19T10:50:42.351Z",
         "observations": [
           {
             "at": "2026-12-19T03:31:23.920Z",
             "stars": 27274
+          },
+          {
+            "at": "2026-12-19T10:50:42.351Z",
+            "stars": 27276
           }
         ],
         "stars7d": null,
@@ -21920,10 +22250,14 @@
         "ownerUrl": "https://github.com/HITsz-TMG",
         "ownerProfileSource": "https://github.com/HITsz-TMG",
         "homepage": null,
-        "observedAt": "2026-12-19T03:31:24.386Z",
+        "observedAt": "2026-12-19T10:50:42.814Z",
         "observations": [
           {
             "at": "2026-12-19T03:31:24.386Z",
+            "stars": 183
+          },
+          {
+            "at": "2026-12-19T10:50:42.814Z",
             "stars": 183
           }
         ],
@@ -21977,10 +22311,14 @@
         "ownerUrl": "https://github.com/penguinfish1688",
         "ownerProfileSource": "https://github.com/penguinfish1688",
         "homepage": null,
-        "observedAt": "2026-12-19T03:31:25.280Z",
+        "observedAt": "2026-12-19T10:50:43.741Z",
         "observations": [
           {
             "at": "2026-12-19T03:31:25.280Z",
+            "stars": 28
+          },
+          {
+            "at": "2026-12-19T10:50:43.741Z",
             "stars": 28
           }
         ],
@@ -22036,10 +22374,14 @@
         "ownerUrl": "https://github.com/MatthieuFP",
         "ownerProfileSource": "https://github.com/MatthieuFP",
         "homepage": null,
-        "observedAt": "2026-12-19T03:31:26.226Z",
+        "observedAt": "2026-12-19T10:50:44.684Z",
         "observations": [
           {
             "at": "2026-12-19T03:31:26.226Z",
+            "stars": 5
+          },
+          {
+            "at": "2026-12-19T10:50:44.684Z",
             "stars": 5
           }
         ],
@@ -22078,9 +22420,9 @@
       "codeUrl": "https://github.com/NVIDIA/personaplex",
       "codeOrigin": "ChatGPT cloud research index",
       "github": {
-        "stars": 12473,
-        "forks": 1680,
-        "openIssues": 74,
+        "stars": 12485,
+        "forks": 1682,
+        "openIssues": 75,
         "archived": false,
         "pushedAt": "2026-11-30T02:03:01Z",
         "createdAt": "2026-01-05T19:10:35Z",
@@ -22094,11 +22436,15 @@
         "ownerUrl": "https://github.com/NVIDIA",
         "ownerProfileSource": "https://github.com/NVIDIA",
         "homepage": null,
-        "observedAt": "2026-12-19T03:31:27.171Z",
+        "observedAt": "2026-12-19T10:50:45.624Z",
         "observations": [
           {
             "at": "2026-12-19T03:31:27.171Z",
             "stars": 12473
+          },
+          {
+            "at": "2026-12-19T10:50:45.624Z",
+            "stars": 12485
           }
         ],
         "stars7d": null,
@@ -22151,10 +22497,14 @@
         "ownerUrl": "https://github.com/inclusionAI",
         "ownerProfileSource": "https://github.com/inclusionAI",
         "homepage": null,
-        "observedAt": "2026-12-19T03:31:28.082Z",
+        "observedAt": "2026-12-19T10:50:46.528Z",
         "observations": [
           {
             "at": "2026-12-19T03:31:28.082Z",
+            "stars": 330
+          },
+          {
+            "at": "2026-12-19T10:50:46.528Z",
             "stars": 330
           }
         ],
@@ -22211,10 +22561,14 @@
         "ownerUrl": "https://github.com/ictnlp",
         "ownerProfileSource": "https://github.com/ictnlp",
         "homepage": "https://ictnlp.github.io/StreamSpeech-site/",
-        "observedAt": "2026-12-19T03:31:28.964Z",
+        "observedAt": "2026-12-19T10:50:47.442Z",
         "observations": [
           {
             "at": "2026-12-19T03:31:28.964Z",
+            "stars": 1294
+          },
+          {
+            "at": "2026-12-19T10:50:47.442Z",
             "stars": 1294
           }
         ],
@@ -22270,10 +22624,14 @@
         "ownerUrl": "https://github.com/facebookresearch",
         "ownerProfileSource": "https://github.com/facebookresearch",
         "homepage": null,
-        "observedAt": "2026-12-19T03:31:29.888Z",
+        "observedAt": "2026-12-19T10:50:48.356Z",
         "observations": [
           {
             "at": "2026-12-19T03:31:29.888Z",
+            "stars": 401
+          },
+          {
+            "at": "2026-12-19T10:50:48.356Z",
             "stars": 401
           }
         ],
@@ -22327,10 +22685,14 @@
         "ownerUrl": "https://github.com/cisnlp",
         "ownerProfileSource": "https://github.com/cisnlp",
         "homepage": "https://arxiv.org/abs/2310.16248",
-        "observedAt": "2026-12-19T04:46:50.709Z",
+        "observedAt": "2026-12-19T10:50:49.235Z",
         "observations": [
           {
             "at": "2026-12-19T04:46:50.709Z",
+            "stars": 229
+          },
+          {
+            "at": "2026-12-19T10:50:49.235Z",
             "stars": 229
           }
         ],
@@ -22385,10 +22747,14 @@
         "ownerUrl": "https://github.com/zkyuan-scir",
         "ownerProfileSource": "https://github.com/zkyuan-scir",
         "homepage": null,
-        "observedAt": "2026-12-19T04:46:51.668Z",
+        "observedAt": "2026-12-19T10:50:50.132Z",
         "observations": [
           {
             "at": "2026-12-19T04:46:51.668Z",
+            "stars": 3
+          },
+          {
+            "at": "2026-12-19T10:50:50.132Z",
             "stars": 3
           }
         ],
@@ -22442,10 +22808,14 @@
         "ownerUrl": "https://github.com/DeepL",
         "ownerProfileSource": "https://github.com/DeepL",
         "homepage": "https://developers.deepl.com/docs",
-        "observedAt": "2026-12-19T04:46:52.620Z",
+        "observedAt": "2026-12-19T10:50:51.065Z",
         "observations": [
           {
             "at": "2026-12-19T04:46:52.620Z",
+            "stars": 9
+          },
+          {
+            "at": "2026-12-19T10:50:51.065Z",
             "stars": 9
           }
         ],
@@ -22499,10 +22869,14 @@
         "ownerUrl": "https://github.com/pipixia-labs",
         "ownerProfileSource": "https://github.com/pipixia-labs",
         "homepage": null,
-        "observedAt": "2026-12-19T04:46:53.972Z",
+        "observedAt": "2026-12-19T10:50:52.703Z",
         "observations": [
           {
             "at": "2026-12-19T04:46:53.972Z",
+            "stars": 272
+          },
+          {
+            "at": "2026-12-19T10:50:52.703Z",
             "stars": 272
           }
         ],
@@ -22556,10 +22930,14 @@
         "ownerUrl": "https://github.com/QwenLM",
         "ownerProfileSource": "https://github.com/QwenLM",
         "homepage": null,
-        "observedAt": "2026-12-19T04:46:54.875Z",
+        "observedAt": "2026-12-19T10:50:53.583Z",
         "observations": [
           {
             "at": "2026-12-19T04:46:54.875Z",
+            "stars": 2246
+          },
+          {
+            "at": "2026-12-19T10:50:53.583Z",
             "stars": 2246
           }
         ],
@@ -22613,10 +22991,14 @@
         "ownerUrl": "https://github.com/chatdoc-com",
         "ownerProfileSource": "https://github.com/chatdoc-com",
         "homepage": null,
-        "observedAt": "2026-12-19T04:46:55.794Z",
+        "observedAt": "2026-12-19T10:50:54.485Z",
         "observations": [
           {
             "at": "2026-12-19T04:46:55.794Z",
+            "stars": 2535
+          },
+          {
+            "at": "2026-12-19T10:50:54.485Z",
             "stars": 2535
           }
         ],
@@ -22671,10 +23053,14 @@
         "ownerUrl": "https://github.com/VirtualLUOUCAS",
         "ownerProfileSource": "https://github.com/VirtualLUOUCAS",
         "homepage": null,
-        "observedAt": "2026-12-19T04:46:56.709Z",
+        "observedAt": "2026-12-19T10:50:55.412Z",
         "observations": [
           {
             "at": "2026-12-19T04:46:56.709Z",
+            "stars": 3
+          },
+          {
+            "at": "2026-12-19T10:50:55.412Z",
             "stars": 3
           }
         ],
@@ -22728,10 +23114,14 @@
         "ownerUrl": "https://github.com/DeepL",
         "ownerProfileSource": null,
         "homepage": "https://developers.deepl.com",
-        "observedAt": "2026-12-19T04:46:57.643Z",
+        "observedAt": "2026-12-19T10:50:56.322Z",
         "observations": [
           {
             "at": "2026-12-19T04:46:57.643Z",
+            "stars": 9
+          },
+          {
+            "at": "2026-12-19T10:50:56.322Z",
             "stars": 9
           }
         ],
@@ -22785,10 +23175,14 @@
         "ownerUrl": "https://github.com/ouroboros-phy",
         "ownerProfileSource": "https://github.com/ouroboros-phy",
         "homepage": null,
-        "observedAt": "2026-12-19T04:46:58.157Z",
+        "observedAt": "2026-12-19T11:51:05.720Z",
         "observations": [
           {
             "at": "2026-12-19T04:46:58.157Z",
+            "stars": 2
+          },
+          {
+            "at": "2026-12-19T11:51:05.720Z",
             "stars": 2
           }
         ],
@@ -22826,7 +23220,7 @@
       "codeUrl": "https://github.com/m-bain/whisperX",
       "codeOrigin": "ChatGPT cloud research index",
       "github": {
-        "stars": 26933,
+        "stars": 26939,
         "forks": 2792,
         "openIssues": 246,
         "archived": false,
@@ -22842,11 +23236,15 @@
         "ownerUrl": "https://github.com/m-bain",
         "ownerProfileSource": "https://github.com/m-bain",
         "homepage": null,
-        "observedAt": "2026-12-19T04:46:59.082Z",
+        "observedAt": "2026-12-19T11:51:06.663Z",
         "observations": [
           {
             "at": "2026-12-19T04:46:59.082Z",
             "stars": 26933
+          },
+          {
+            "at": "2026-12-19T11:51:06.663Z",
+            "stars": 26939
           }
         ],
         "stars7d": null,
@@ -22899,10 +23297,14 @@
         "ownerUrl": "https://github.com/timekettle",
         "ownerProfileSource": "https://github.com/timekettle",
         "homepage": null,
-        "observedAt": "2026-12-19T04:47:00.037Z",
+        "observedAt": "2026-12-19T11:51:07.647Z",
         "observations": [
           {
             "at": "2026-12-19T04:47:00.037Z",
+            "stars": 22
+          },
+          {
+            "at": "2026-12-19T11:51:07.647Z",
             "stars": 22
           }
         ],
@@ -22958,10 +23360,14 @@
         "ownerUrl": "https://github.com/hlt-mt",
         "ownerProfileSource": "https://github.com/hlt-mt",
         "homepage": "https://simulstream.readthedocs.io/en/latest/",
-        "observedAt": "2026-12-19T04:47:01.022Z",
+        "observedAt": "2026-12-19T11:51:08.563Z",
         "observations": [
           {
             "at": "2026-12-19T04:47:01.022Z",
+            "stars": 35
+          },
+          {
+            "at": "2026-12-19T11:51:08.563Z",
             "stars": 35
           }
         ],
@@ -22999,8 +23405,8 @@
       "codeUrl": "https://github.com/SYSTRAN/faster-whisper",
       "codeOrigin": "ChatGPT cloud research index",
       "github": {
-        "stars": 27606,
-        "forks": 2417,
+        "stars": 27615,
+        "forks": 2419,
         "openIssues": 47,
         "archived": false,
         "pushedAt": "2026-12-17T17:09:13Z",
@@ -23015,11 +23421,15 @@
         "ownerUrl": "https://github.com/SYSTRAN",
         "ownerProfileSource": "https://github.com/SYSTRAN",
         "homepage": null,
-        "observedAt": "2026-12-19T04:47:01.915Z",
+        "observedAt": "2026-12-19T11:51:09.558Z",
         "observations": [
           {
             "at": "2026-12-19T04:47:01.915Z",
             "stars": 27606
+          },
+          {
+            "at": "2026-12-19T11:51:09.558Z",
+            "stars": 27615
           }
         ],
         "stars7d": null,
@@ -23058,8 +23468,8 @@
       "codeOrigin": "ChatGPT cloud research index",
       "github": {
         "stars": 525,
-        "forks": 208,
-        "openIssues": 27,
+        "forks": 209,
+        "openIssues": 31,
         "archived": false,
         "pushedAt": "2026-12-18T04:50:44Z",
         "createdAt": "2022-11-04T20:38:24Z",
@@ -23073,10 +23483,14 @@
         "ownerUrl": "https://github.com/NVIDIA",
         "ownerProfileSource": "https://github.com/NVIDIA",
         "homepage": "https://docs.nvidia.com/deeplearning/nemo/user-guide/docs/en/stable/nlp/text_normalization/wfst/wfst_text_normalization.html",
-        "observedAt": "2026-12-19T04:47:02.816Z",
+        "observedAt": "2026-12-19T11:51:10.488Z",
         "observations": [
           {
             "at": "2026-12-19T04:47:02.816Z",
+            "stars": 525
+          },
+          {
+            "at": "2026-12-19T11:51:10.488Z",
             "stars": 525
           }
         ],
@@ -23131,10 +23545,14 @@
         "ownerUrl": "https://github.com/facebookresearch",
         "ownerProfileSource": "https://github.com/facebookresearch",
         "homepage": "https://facebookresearch.github.io/stopes/",
-        "observedAt": "2026-12-19T04:47:03.738Z",
+        "observedAt": "2026-12-19T11:51:11.423Z",
         "observations": [
           {
             "at": "2026-12-19T04:47:03.738Z",
+            "stars": 316
+          },
+          {
+            "at": "2026-12-19T11:51:11.423Z",
             "stars": 316
           }
         ],
@@ -23148,6 +23566,299 @@
           "type": "chatgpt-cloud-index"
         }
       ]
+    },
+    {
+      "id": "product:google-translate-offline-live",
+      "sourceFile": "local-research/product-briefs.json",
+      "title": "Google Translate：离线实时语音翻译有独立的语向限制",
+      "titleEn": "Google Translate: offline live translation has its own language-pair limits",
+      "summaryZh": "Android 版 Live Translate 支持耳机听译和面对面分屏。离线实时翻译需预下载语包，官方列出的设备为 Pixel 9、10、11，且仅开放部分英语互译方向。",
+      "summaryEn": "Android Live Translate supports headphone listening and face-to-face split screens. Offline live translation requires downloads and is limited to supported English language pairs on Pixel 9, 10 and 11 devices.",
+      "productNotes": {
+        "zh": "旅行场景可在出发前检查设备、语向与语包，并提供断网预演。",
+        "en": "Before travel, check the device, language pair and downloads, and offer an offline rehearsal."
+      },
+      "venue": "Google Translate",
+      "url": "https://support.google.com/translate/answer/6142474?co=GENIE.Platform%3DAndroid&hl=en",
+      "categories": [
+        "speech"
+      ],
+      "archivedOn": "2026-11-27",
+      "kind": "news",
+      "collection": "product",
+      "date": "2026-11-27",
+      "dateType": "research-update"
+    },
+    {
+      "id": "product:google-translate-practice",
+      "sourceFile": "local-research/product-briefs.json",
+      "title": "Google Translate Practice：按旅行、学习和工作场景练对话",
+      "titleEn": "Google Translate Practice: conversation practice for travel, school and work",
+      "summaryZh": "Translate 应用可按语言水平和场景生成听说练习。功能仍属于有限测试，开放资格取决于地区与语言组合。",
+      "summaryEn": "Translate can generate listening and speaking exercises based on proficiency and scenario. This limited beta is available for selected regions and language combinations.",
+      "productNotes": {
+        "zh": "可把一次翻译延伸成可复练的生活场景，入口应先确认用户是否符合开放条件。",
+        "en": "Turn a translation into a reusable practice scenario, with an eligibility check at entry."
+      },
+      "venue": "Google Translate",
+      "url": "https://support.google.com/translate/answer/16475590",
+      "categories": [
+        "speech",
+        "text"
+      ],
+      "archivedOn": "2026-11-30",
+      "kind": "news",
+      "collection": "product",
+      "date": "2026-11-30",
+      "dateType": "research-update"
+    },
+    {
+      "id": "product:google-translate-camera",
+      "sourceFile": "local-research/product-briefs.json",
+      "title": "Google Translate：相机译文受图中文字清晰度影响",
+      "titleEn": "Google Translate: camera translation depends on image clarity",
+      "summaryZh": "Android 版可通过相机或导入图片翻译文字。Google 提醒小字、模糊或特殊字体会影响译文准确性。",
+      "summaryEn": "The Android app can translate text using the camera or a saved image. Google notes that small, blurry or stylized text can reduce accuracy.",
+      "productNotes": {
+        "zh": "可以在拍照前提示文字过小，识别失败后提供裁剪、重拍和查看原文。",
+        "en": "Flag small text before capture and offer crop, retake and source text when detection fails."
+      },
+      "venue": "Google Translate",
+      "url": "https://support.google.com/translate/answer/6142483?co=GENIE.Platform%3DAndroid&hl=en",
+      "categories": [
+        "image"
+      ],
+      "archivedOn": "2026-11-04",
+      "kind": "news",
+      "collection": "product",
+      "date": "2026-11-04",
+      "dateType": "research-update"
+    },
+    {
+      "id": "product:samsung-buds-interpreter",
+      "sourceFile": "local-research/product-briefs.json",
+      "title": "Galaxy Buds3：耳机听译与手机转写并行",
+      "titleEn": "Galaxy Buds3: listen to translations while reading transcripts on the phone",
+      "summaryZh": "Samsung 的 Interpreter 可把现场对话或讲座的译音送到兼容耳机，同时在手机侧提供文本。设备组合与功能范围应以地区帮助页为准。",
+      "summaryEn": "Samsung Interpreter sends translations of in-person conversations or lectures to compatible earbuds while displaying text on the phone. Supported combinations depend on regional documentation.",
+      "productNotes": {
+        "zh": "耳机承担连续听译，手机保留原文和译文供回看，可分别设计两端的信息密度。",
+        "en": "Use earbuds for continuous listening and the phone for review, with different information density on each device."
+      },
+      "venue": "Samsung",
+      "url": "https://www.samsung.com/us/support/answer/ANS10003613/",
+      "categories": [
+        "speech",
+        "asr"
+      ],
+      "archivedOn": "2026-12-10",
+      "kind": "news",
+      "collection": "product",
+      "date": "2026-12-10",
+      "dateType": "research-update"
+    },
+    {
+      "id": "product:deepl-glossary-generator",
+      "sourceFile": "local-research/product-briefs.json",
+      "title": "DeepL：从双语文件提取术语候选与审校",
+      "titleEn": "DeepL: extract and review glossary suggestions from bilingual files",
+      "summaryZh": "符合套餐条件的用户可从旧译稿生成术语候选，查看例句并编辑、移除或保存。相关度反映出现频率。",
+      "summaryEn": "Eligible plans can generate glossary suggestions from previous translations, show sample sentences and allow edits or removal. Relevance reflects frequency.",
+      "productNotes": {
+        "zh": "术语资产可以保留原句出处，并经过人工确认后用于正式翻译。",
+        "en": "Keep the source example with each term and require review before using it in production translations."
+      },
+      "venue": "DeepL",
+      "url": "https://support.deepl.com/hc/en-us/articles/17792887281436-Generate-a-glossary",
+      "categories": [
+        "text"
+      ],
+      "archivedOn": "2026-11-30",
+      "kind": "news",
+      "collection": "product",
+      "date": "2026-11-30",
+      "dateType": "research-update"
+    },
+    {
+      "id": "product:deepl-expert-editor",
+      "sourceFile": "local-research/product-briefs.json",
+      "title": "DeepL Expert Editor：逐段审校与版面预览",
+      "titleEn": "DeepL Expert Editor: segment review and document preview",
+      "summaryZh": "在开始文件翻译时启用保存后，文件发起人可以在编辑器内逐段修改、确认译文并查看文档预览。",
+      "summaryEn": "When storage is enabled before file translation, the file owner can edit and approve segments and preview the translated document.",
+      "productNotes": {
+        "zh": "将术语或译文问题定位到具体片段，允许修改后检查最终版面。",
+        "en": "Route issues to specific segments and let reviewers check the final layout after editing."
+      },
+      "venue": "DeepL",
+      "url": "https://support.deepl.com/hc/en-us/articles/30045553773980-Edit-a-file-translation-via-the-Expert-Editor",
+      "categories": [
+        "text",
+        "image"
+      ],
+      "archivedOn": "2026-11-25",
+      "kind": "news",
+      "collection": "product",
+      "date": "2026-11-25",
+      "dateType": "research-update"
+    },
+    {
+      "id": "product:deepl-style-rules",
+      "sourceFile": "local-research/product-briefs.json",
+      "title": "DeepL：从样例文本或文件提取可编辑的风格规则",
+      "titleEn": "DeepL: extract editable style rules from sample text or files",
+      "summaryZh": "DeepL 支持基于现有文本或文件生成风格规则供审核编辑。规则的可用语种、套餐和文件翻译适用范围以产品说明为准。",
+      "summaryEn": "DeepL can draft editable style rules from existing text or files. Supported languages, plans and applicability to file translation vary.",
+      "productNotes": {
+        "zh": "把术语、语气与版式当作可独立审核的配置，便于解释哪些规则已应用。",
+        "en": "Review terminology, tone and layout settings separately so users can see what was applied."
+      },
+      "venue": "DeepL",
+      "url": "https://support.deepl.com/hc/en-us/articles/21689172557468-Write-your-own-rules",
+      "categories": [
+        "text"
+      ],
+      "archivedOn": "2026-11-26",
+      "kind": "news",
+      "collection": "product",
+      "date": "2026-11-26",
+      "dateType": "research-update"
+    },
+    {
+      "id": "product:deepl-group-conversations",
+      "sourceFile": "local-research/product-briefs.json",
+      "title": "DeepL Voice：通过链接或二维码加入现场多语群聊",
+      "titleEn": "DeepL Voice: join in-person multilingual conversations by link or QR code",
+      "summaryZh": "符合套餐条件的组织者可发起现场群组会话。来宾用自己的设备通过链接或二维码加入，无需单独购买许可或安装应用。",
+      "summaryEn": "An organizer with an eligible plan can host an in-person group session. Guests join on their own devices by link or QR code without a separate license or app installation.",
+      "productNotes": {
+        "zh": "可拆分组织者权限与参与者权限，降低跨语言小组讨论的入场成本。",
+        "en": "Separate host and guest permissions to make multilingual group sessions easier to join."
+      },
+      "venue": "DeepL",
+      "url": "https://support.deepl.com/hc/en-us/articles/26941890203292-Translate-group-conversations",
+      "categories": [
+        "speech",
+        "asr"
+      ],
+      "archivedOn": "2026-12-19",
+      "kind": "news",
+      "collection": "product",
+      "date": "2026-12-19",
+      "dateType": "research-update"
+    },
+    {
+      "id": "product:deepl-voice-preservation",
+      "sourceFile": "local-research/product-briefs.json",
+      "title": "DeepL Voice：实时语音翻译保留原说话人特征",
+      "titleEn": "DeepL Voice: preserve speaker characteristics in real-time translation",
+      "summaryZh": "DeepL 公告介绍了新版语音翻译的说话人特征保留，并区分在线会议桌面端正式开放与外部参与者浏览器端测试。",
+      "summaryEn": "DeepL announced speaker-characteristic preservation and distinguished general availability for desktop meetings from the browser beta for external participants.",
+      "productNotes": {
+        "zh": "评测时可分别记录译义准确性、说话人可区分性和不同客户端的覆盖。",
+        "en": "Measure meaning accuracy, speaker distinctiveness and client availability separately."
+      },
+      "venue": "DeepL",
+      "url": "https://www.deepl.com/en/blog/deepl-voice-preserves-your-voice-across-languages",
+      "categories": [
+        "speech",
+        "tts",
+        "omni"
+      ],
+      "archivedOn": "2026-10-12",
+      "date": "2026-09-15",
+      "kind": "news",
+      "collection": "product",
+      "dateType": "source-update"
+    },
+    {
+      "id": "product:notion-zoom-speaker-labels",
+      "sourceFile": "local-research/product-briefs.json",
+      "title": "Notion Notetaker：Zoom 转写可按权限补发言者姓名",
+      "titleEn": "Notion Notetaker: add Zoom speaker names when permission is granted",
+      "summaryZh": "Notion 在支持的转写语言和 macOS 桌面端组合下，可用 Zoom 信息标记发言者。拒绝权限后仍能转写，仅缺少姓名。",
+      "summaryEn": "On supported languages and macOS desktop setups, Notion uses Zoom information to label speakers. Denying permission leaves transcription available without names.",
+      "productNotes": {
+        "zh": "把转写和身份识别拆成独立开关，共用麦克风或多人重叠时可保留待确认标签。",
+        "en": "Separate transcription from identity attribution and allow an unresolved label for shared mics or overlapping speech."
+      },
+      "venue": "Notion",
+      "url": "https://www.notion.com/help/set-up-notion-notetaker-for-zoom",
+      "categories": [
+        "asr"
+      ],
+      "archivedOn": "2026-11-30",
+      "kind": "news",
+      "collection": "product",
+      "date": "2026-11-30",
+      "dateType": "research-update"
+    },
+    {
+      "id": "product:deepl-excel-formula-scope-2026-12-21",
+      "sourceFile": "local-research/product-briefs.json",
+      "title": "DeepL Excel 翻译：公式保留的说明存在口径冲突",
+      "titleEn": "DeepL Excel translation: official pages differ on formula preservation",
+      "summaryZh": "DeepL 功能页称 Excel 翻译会保留公式；帮助页则说明译文文件只显示公式结果。两页的说法尚未通过实际文件对照验证，不能据此判断公式一定可继续计算。",
+      "summaryEn": "DeepL's feature page says Excel formulas are preserved, while its help page says translated files show formula results. The difference has not been resolved with a hands-on file comparison, so continued calculation should not be assumed.",
+      "productNotes": {
+        "zh": "评估表格翻译时，把文字覆盖、公式内容和译后可计算性分别验收，并保留文件版本与测试样本。",
+        "en": "Evaluate text coverage, formula content and post-translation recalculation separately, keeping the file version and test sample."
+      },
+      "venue": "DeepL",
+      "url": "https://support.deepl.com/hc/en-us/articles/10290515107612-Translate-Excel-files",
+      "categories": [
+        "text"
+      ],
+      "archivedOn": "2026-12-21",
+      "kind": "news",
+      "collection": "product",
+      "date": "2026-12-21",
+      "dateType": "research-update"
+    },
+    {
+      "id": "product:duolingo-video-call-repair-2026-12-21",
+      "sourceFile": "local-research/product-briefs.json",
+      "title": "Duolingo Video Call：允许用户请求重说或放慢",
+      "titleEn": "Duolingo Video Call: learners can ask the caller to repeat or slow down",
+      "summaryZh": "Duolingo 的 Lily 视频通话支持学习者要求重复或放慢语速；产品说明称通话过程中不会即时纠正语法。该交互观察不构成原生全双工或多人对话能力的证据。",
+      "summaryEn": "Duolingo says learners can ask Lily to repeat or slow down during Video Call, and that grammar is not corrected during the conversation. This interaction detail is not evidence of native full-duplex or multi-party capability.",
+      "productNotes": {
+        "zh": "在口语产品中把重说、降速和纠错设为清楚可控的动作，并区分实时对话与会后反馈。",
+        "en": "Make repeat, slow down and correction clear user-controlled actions, and distinguish live conversation from later feedback."
+      },
+      "venue": "Duolingo",
+      "url": "https://blog.duolingo.com/video-call/",
+      "categories": [
+        "speech",
+        "omni"
+      ],
+      "archivedOn": "2026-12-21",
+      "date": "2024-09-24",
+      "kind": "news",
+      "collection": "product",
+      "dateType": "source-update"
+    },
+    {
+      "id": "product:duolingo-explain-answer-2026-12-21",
+      "sourceFile": "local-research/product-briefs.json",
+      "title": "Duolingo Explain My Answer：让学习者主动查看解释",
+      "titleEn": "Duolingo Explain My Answer: learners choose when to see an explanation",
+      "summaryZh": "Duolingo 的 Explain My Answer 功能让学习者主动查看答案解释，并对照原回答与正确形式。它提供的是按需解释的交互范例，不代表自动纠错效果已获独立评测。",
+      "summaryEn": "Duolingo's Explain My Answer feature lets learners request an explanation and compare their response with the correct form. It is an example of on-demand explanation, not independent evidence of correction quality.",
+      "productNotes": {
+        "zh": "解释与自动改写分开呈现，保留用户原句，并让用户决定是否应用修改。",
+        "en": "Present explanations separately from automatic rewriting, preserve the original response and let the user decide whether to apply a change."
+      },
+      "venue": "Duolingo",
+      "url": "https://blog.duolingo.com/explain-my-answer-now-free/",
+      "categories": [
+        "text"
+      ],
+      "archivedOn": "2026-12-21",
+      "date": "2026-01-01",
+      "kind": "news",
+      "collection": "product",
+      "dateType": "source-update"
     },
     {
       "id": "overseas:apple-live-translation",

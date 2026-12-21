@@ -2,8 +2,8 @@
   --reading-text: 1rem;
   --reading-leading: 1.75;
   --reading-page: clamp(2.125rem, 3.5vw, 3.375rem);
-  --reading-section: 1.5rem;
-  --reading-entry: 1.25rem;
+  --reading-section: 1.25rem;
+  --reading-entry: 1.0625rem;
   --reading-subheading: 1.125rem;
 }
 
@@ -35,13 +35,13 @@
   line-height: var(--reading-leading);
 }
 
-:is(.blog-shelf-heading h2, .article-body h2, .blog-article-body h2,
+:is(.article-body h2, .blog-article-body h2,
     .daily-signals-head h2, .section-heading h2, #community section h2, .home-products h2) {
   font-size: var(--reading-section);
   line-height: 1.35;
 }
 
-:is(.item-title, .blog-card .item-title, .blog-index-card h3,
+:is(.item-title,
     .article-body h3, .blog-article-body h3, .review-title, .home-products h3) {
   font-size: var(--reading-entry);
   line-height: 1.4;

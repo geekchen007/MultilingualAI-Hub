@@ -16,7 +16,7 @@
     "ownerUrl": "https://github.com/HengtaoWu",
     "ownerProfileSource": "https://github.com/HengtaoWu",
     "homepage": "https://hengtaowu.github.io/xlive/",
-    "observedAt": "2026-12-19T06:48:11.917Z",
+    "observedAt": "2026-12-21T00:39:10.193Z",
     "observations": [
       {
         "at": "2026-12-19T00:05:06.407Z",
@@ -25,21 +25,29 @@
       {
         "at": "2026-12-19T06:48:11.917Z",
         "stars": 51
+      },
+      {
+        "at": "2026-12-19T12:51:36.760Z",
+        "stars": 51
+      },
+      {
+        "at": "2026-12-21T00:39:10.193Z",
+        "stars": 51
       }
     ],
     "stars7d": null,
     "sourceUrl": "https://api.github.com/repos/HengtaoWu/xlive"
   },
   "Aratako/Irodori-TTS": {
-    "stars": 1965,
-    "forks": 212,
-    "openIssues": 23,
+    "stars": 1981,
+    "forks": 215,
+    "openIssues": 26,
     "archived": false,
-    "pushedAt": "2026-12-17T13:20:47Z",
+    "pushedAt": "2026-12-19T07:47:21Z",
     "createdAt": "2026-02-25T14:16:22Z",
     "license": "MIT",
     "licenseUrl": "https://github.com/Aratako/Irodori-TTS/blob/main/LICENSE",
-    "descriptionEn": "A Flow Matching-based Text-to-Speech Model with Emoji-driven Style Control",
+    "descriptionEn": "A Flow Matching-based Japanese Text-to-Speech Model with Voice Design and Style Control",
     "language": "Python",
     "owner": "Aratako",
     "ownerName": "Aratako",
@@ -47,7 +55,7 @@
     "ownerUrl": "https://github.com/Aratako",
     "ownerProfileSource": "https://github.com/Aratako",
     "homepage": "https://huggingface.co/collections/Aratako/irodori-tts",
-    "observedAt": "2026-12-19T06:48:12.870Z",
+    "observedAt": "2026-12-21T00:39:11.207Z",
     "observations": [
       {
         "at": "2026-12-19T00:05:07.349Z",
@@ -56,6 +64,14 @@
       {
         "at": "2026-12-19T06:48:12.870Z",
         "stars": 1965
+      },
+      {
+        "at": "2026-12-19T12:51:37.720Z",
+        "stars": 1965
+      },
+      {
+        "at": "2026-12-21T00:39:11.207Z",
+        "stars": 1981
       }
     ],
     "stars7d": null,
@@ -78,7 +94,7 @@
     "ownerUrl": "https://github.com/MM-Speech",
     "ownerProfileSource": "https://github.com/MM-Speech",
     "homepage": "https://mm-speech.github.io/WaveRL/",
-    "observedAt": "2026-12-19T06:48:13.794Z",
+    "observedAt": "2026-12-21T00:39:12.219Z",
     "observations": [
       {
         "at": "2026-12-19T00:05:08.298Z",
@@ -87,13 +103,21 @@
       {
         "at": "2026-12-19T06:48:13.794Z",
         "stars": 11
+      },
+      {
+        "at": "2026-12-19T12:51:38.659Z",
+        "stars": 11
+      },
+      {
+        "at": "2026-12-21T00:39:12.219Z",
+        "stars": 11
       }
     ],
     "stars7d": null,
     "sourceUrl": "https://api.github.com/repos/MM-Speech/WaveRL"
   },
   "InternLM/Sage-Interaction": {
-    "stars": 141,
+    "stars": 142,
     "forks": 5,
     "openIssues": 7,
     "archived": false,
@@ -109,7 +133,7 @@
     "ownerUrl": "https://github.com/InternLM",
     "ownerProfileSource": "https://github.com/InternLM",
     "homepage": null,
-    "observedAt": "2026-12-19T06:48:14.685Z",
+    "observedAt": "2026-12-21T00:39:13.252Z",
     "observations": [
       {
         "at": "2026-12-19T00:05:09.187Z",
@@ -118,6 +142,14 @@
       {
         "at": "2026-12-19T06:48:14.685Z",
         "stars": 141
+      },
+      {
+        "at": "2026-12-19T12:51:39.569Z",
+        "stars": 141
+      },
+      {
+        "at": "2026-12-21T00:39:13.252Z",
+        "stars": 142
       }
     ],
     "stars7d": null,
@@ -140,7 +172,7 @@
     "ownerUrl": "https://github.com/abhinavgulisetty",
     "ownerProfileSource": "https://github.com/abhinavgulisetty",
     "homepage": null,
-    "observedAt": "2026-12-19T06:48:15.572Z",
+    "observedAt": "2026-12-21T00:39:14.204Z",
     "observations": [
       {
         "at": "2026-12-19T00:05:10.083Z",
@@ -148,6 +180,14 @@
       },
       {
         "at": "2026-12-19T06:48:15.572Z",
+        "stars": 0
+      },
+      {
+        "at": "2026-12-19T12:51:40.481Z",
+        "stars": 0
+      },
+      {
+        "at": "2026-12-21T00:39:14.204Z",
         "stars": 0
       }
     ],
@@ -171,7 +211,7 @@
     "ownerUrl": "https://github.com/MirelleB",
     "ownerProfileSource": "https://github.com/MirelleB",
     "homepage": null,
-    "observedAt": "2026-12-19T06:48:16.514Z",
+    "observedAt": "2026-12-21T00:39:15.226Z",
     "observations": [
       {
         "at": "2026-12-19T00:05:11.038Z",
@@ -180,14 +220,22 @@
       {
         "at": "2026-12-19T06:48:16.514Z",
         "stars": 0
+      },
+      {
+        "at": "2026-12-19T12:51:41.436Z",
+        "stars": 0
+      },
+      {
+        "at": "2026-12-21T00:39:15.226Z",
+        "stars": 0
       }
     ],
     "stars7d": null,
     "sourceUrl": "https://api.github.com/repos/MirelleB/InclusionVLM"
   },
   "kkcc-1/Alicization": {
-    "stars": 135,
-    "forks": 18,
+    "stars": 158,
+    "forks": 23,
     "openIssues": 0,
     "archived": false,
     "pushedAt": "2026-12-19T01:56:51Z",
@@ -202,7 +250,7 @@
     "ownerUrl": "https://github.com/kkcc-1",
     "ownerProfileSource": "https://github.com/kkcc-1",
     "homepage": "https://huggingface.co/kkcc-x/Alice-Live",
-    "observedAt": "2026-12-19T06:48:17.441Z",
+    "observedAt": "2026-12-21T00:39:17.179Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:12.617Z",
@@ -211,6 +259,14 @@
       {
         "at": "2026-12-19T06:48:17.441Z",
         "stars": 135
+      },
+      {
+        "at": "2026-12-19T12:51:42.371Z",
+        "stars": 141
+      },
+      {
+        "at": "2026-12-21T00:39:17.179Z",
+        "stars": 158
       }
     ],
     "stars7d": null,
@@ -233,7 +289,7 @@
     "ownerUrl": "https://github.com/Hailong-Zou",
     "ownerProfileSource": "https://github.com/Hailong-Zou",
     "homepage": null,
-    "observedAt": "2026-12-19T06:48:18.381Z",
+    "observedAt": "2026-12-21T00:39:18.727Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:13.970Z",
@@ -241,6 +297,14 @@
       },
       {
         "at": "2026-12-19T06:48:18.381Z",
+        "stars": 6
+      },
+      {
+        "at": "2026-12-19T12:51:43.312Z",
+        "stars": 6
+      },
+      {
+        "at": "2026-12-21T00:39:18.727Z",
         "stars": 6
       }
     ],
@@ -264,7 +328,7 @@
     "ownerUrl": "https://github.com/threegold116",
     "ownerProfileSource": "https://github.com/threegold116",
     "homepage": null,
-    "observedAt": "2026-12-19T06:48:19.324Z",
+    "observedAt": "2026-12-21T00:39:19.757Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:14.917Z",
@@ -272,6 +336,14 @@
       },
       {
         "at": "2026-12-19T06:48:19.324Z",
+        "stars": 105
+      },
+      {
+        "at": "2026-12-19T12:51:44.256Z",
+        "stars": 105
+      },
+      {
+        "at": "2026-12-21T00:39:19.757Z",
         "stars": 105
       }
     ],
@@ -295,7 +367,7 @@
     "ownerUrl": "https://github.com/FreedomIntelligence",
     "ownerProfileSource": "https://github.com/FreedomIntelligence",
     "homepage": null,
-    "observedAt": "2026-12-19T06:48:20.269Z",
+    "observedAt": "2026-12-21T00:39:20.823Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:15.853Z",
@@ -303,6 +375,14 @@
       },
       {
         "at": "2026-12-19T06:48:20.269Z",
+        "stars": 226
+      },
+      {
+        "at": "2026-12-19T12:51:45.194Z",
+        "stars": 226
+      },
+      {
+        "at": "2026-12-21T00:39:20.823Z",
         "stars": 226
       }
     ],
@@ -326,7 +406,7 @@
     "ownerUrl": "https://github.com/zwhe99",
     "ownerProfileSource": "https://github.com/zwhe99",
     "homepage": "https://arxiv.org/abs/2305.04118",
-    "observedAt": "2026-12-19T06:48:21.168Z",
+    "observedAt": "2026-12-21T00:39:21.814Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:16.752Z",
@@ -334,6 +414,14 @@
       },
       {
         "at": "2026-12-19T06:48:21.168Z",
+        "stars": 148
+      },
+      {
+        "at": "2026-12-19T12:51:46.113Z",
+        "stars": 148
+      },
+      {
+        "at": "2026-12-21T00:39:21.814Z",
         "stars": 148
       }
     ],
@@ -357,7 +445,7 @@
     "ownerUrl": "https://github.com/EurekaForNLP",
     "ownerProfileSource": "https://github.com/EurekaForNLP",
     "homepage": null,
-    "observedAt": "2026-12-19T06:48:22.121Z",
+    "observedAt": "2026-12-21T00:39:22.849Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:17.686Z",
@@ -365,6 +453,14 @@
       },
       {
         "at": "2026-12-19T06:48:22.121Z",
+        "stars": 7
+      },
+      {
+        "at": "2026-12-19T12:51:47.044Z",
+        "stars": 7
+      },
+      {
+        "at": "2026-12-21T00:39:22.849Z",
         "stars": 7
       }
     ],
@@ -388,7 +484,7 @@
     "ownerUrl": "https://github.com/YutongWang1216",
     "ownerProfileSource": "https://github.com/YutongWang1216",
     "homepage": null,
-    "observedAt": "2026-12-19T06:48:23.065Z",
+    "observedAt": "2026-12-21T00:39:23.836Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:18.620Z",
@@ -396,6 +492,14 @@
       },
       {
         "at": "2026-12-19T06:48:23.065Z",
+        "stars": 64
+      },
+      {
+        "at": "2026-12-19T12:51:48.011Z",
+        "stars": 64
+      },
+      {
+        "at": "2026-12-21T00:39:23.836Z",
         "stars": 64
       }
     ],
@@ -419,7 +523,7 @@
     "ownerUrl": "https://github.com/krystalan",
     "ownerProfileSource": "https://github.com/krystalan",
     "homepage": null,
-    "observedAt": "2026-12-19T06:48:24.004Z",
+    "observedAt": "2026-12-21T00:39:24.898Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:19.555Z",
@@ -427,6 +531,14 @@
       },
       {
         "at": "2026-12-19T06:48:24.004Z",
+        "stars": 242
+      },
+      {
+        "at": "2026-12-19T12:51:48.959Z",
+        "stars": 242
+      },
+      {
+        "at": "2026-12-21T00:39:24.898Z",
         "stars": 242
       }
     ],
@@ -450,7 +562,7 @@
     "ownerUrl": "https://github.com/SpeechColab",
     "ownerProfileSource": "https://github.com/SpeechColab",
     "homepage": null,
-    "observedAt": "2026-12-19T06:48:24.977Z",
+    "observedAt": "2026-12-21T00:39:25.902Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:20.484Z",
@@ -458,6 +570,14 @@
       },
       {
         "at": "2026-12-19T06:48:24.977Z",
+        "stars": 558
+      },
+      {
+        "at": "2026-12-19T12:51:49.914Z",
+        "stars": 558
+      },
+      {
+        "at": "2026-12-21T00:39:25.902Z",
         "stars": 558
       }
     ],
@@ -481,7 +601,7 @@
     "ownerUrl": "https://github.com/zwhe99",
     "ownerProfileSource": null,
     "homepage": "https://arxiv.org/abs/2401.12873",
-    "observedAt": "2026-12-19T06:48:25.910Z",
+    "observedAt": "2026-12-21T00:39:26.921Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:21.421Z",
@@ -489,6 +609,14 @@
       },
       {
         "at": "2026-12-19T06:48:25.910Z",
+        "stars": 22
+      },
+      {
+        "at": "2026-12-19T12:51:50.844Z",
+        "stars": 22
+      },
+      {
+        "at": "2026-12-21T00:39:26.921Z",
         "stars": 22
       }
     ],
@@ -512,7 +640,7 @@
     "ownerUrl": "https://github.com/hemingkx",
     "ownerProfileSource": "https://github.com/hemingkx",
     "homepage": null,
-    "observedAt": "2026-12-19T06:48:27.054Z",
+    "observedAt": "2026-12-19T12:51:51.976Z",
     "observations": [
       {
         "at": "2026-12-19T00:07:22.602Z",
@@ -520,6 +648,10 @@
       },
       {
         "at": "2026-12-19T06:48:27.054Z",
+        "stars": 47
+      },
+      {
+        "at": "2026-12-19T12:51:51.976Z",
         "stars": 47
       }
     ],
@@ -543,7 +675,7 @@
     "ownerUrl": "https://github.com/funstory-ai",
     "ownerProfileSource": "https://github.com/funstory-ai",
     "homepage": "https://funstory-ai.github.io/BabelDOC/",
-    "observedAt": "2026-12-19T06:48:28.035Z",
+    "observedAt": "2026-12-19T12:51:53.104Z",
     "observations": [
       {
         "at": "2026-12-19T00:23:14.319Z",
@@ -552,17 +684,21 @@
       {
         "at": "2026-12-19T06:48:28.035Z",
         "stars": 9999
+      },
+      {
+        "at": "2026-12-19T12:51:53.104Z",
+        "stars": 9999
       }
     ],
     "stars7d": null,
     "sourceUrl": "https://api.github.com/repos/funstory-ai/BabelDOC"
   },
   "byaidu/pdfmathtranslate": {
-    "stars": 39124,
+    "stars": 39128,
     "forks": 3513,
     "openIssues": 176,
     "archived": false,
-    "pushedAt": "2026-12-19T05:00:47Z",
+    "pushedAt": "2026-12-19T11:06:54Z",
     "createdAt": "2024-09-06T06:56:03Z",
     "license": "AGPL-3.0",
     "licenseUrl": "https://github.com/PDFMathTranslate/PDFMathTranslate/blob/main/LICENSE",
@@ -574,7 +710,7 @@
     "ownerUrl": "https://github.com/PDFMathTranslate",
     "ownerProfileSource": "https://github.com/PDFMathTranslate",
     "homepage": "https://pdf2zh.com",
-    "observedAt": "2026-12-19T06:48:29.332Z",
+    "observedAt": "2026-12-19T12:51:54.398Z",
     "observations": [
       {
         "at": "2026-12-19T00:23:15.625Z",
@@ -583,6 +719,10 @@
       {
         "at": "2026-12-19T06:48:29.332Z",
         "stars": 39124
+      },
+      {
+        "at": "2026-12-19T12:51:54.398Z",
+        "stars": 39128
       }
     ],
     "stars7d": null,
@@ -748,7 +888,7 @@
     "forks": 0,
     "openIssues": 0,
     "archived": false,
-    "pushedAt": "2026-12-19T01:37:09Z",
+    "pushedAt": "2026-12-20T05:58:28Z",
     "createdAt": "2026-12-08T19:54:35Z",
     "license": null,
     "licenseUrl": "https://github.com/Lingxi-mental-health/Lyncia-o1/blob/main/LICENSE",
@@ -760,7 +900,7 @@
     "ownerUrl": "https://github.com/Lingxi-mental-health",
     "ownerProfileSource": "https://github.com/Lingxi-mental-health",
     "homepage": null,
-    "observedAt": "2026-12-19T08:49:16.490Z",
+    "observedAt": "2026-12-21T00:39:18.219Z",
     "observations": [
       {
         "at": "2026-12-19T02:45:49.189Z",
@@ -768,6 +908,10 @@
       },
       {
         "at": "2026-12-19T08:49:16.490Z",
+        "stars": 0
+      },
+      {
+        "at": "2026-12-21T00:39:18.219Z",
         "stars": 0
       }
     ],
@@ -1163,7 +1307,7 @@
     "ownerUrl": "https://github.com/Lingxi-mental-health",
     "ownerProfileSource": "https://github.com/Lingxi-mental-health",
     "homepage": null,
-    "observedAt": "2026-12-19T09:49:44.794Z",
+    "observedAt": "2026-12-21T00:39:16.222Z",
     "observations": [
       {
         "at": "2026-12-19T03:13:22.613Z",
@@ -1171,6 +1315,10 @@
       },
       {
         "at": "2026-12-19T09:49:44.794Z",
+        "stars": 0
+      },
+      {
+        "at": "2026-12-21T00:39:16.222Z",
         "stars": 0
       }
     ],
@@ -1705,7 +1853,7 @@
     "sourceUrl": "https://api.github.com/repos/hlt-mt/FBK-fairseq"
   },
   "pipecat-ai/smart-turn": {
-    "stars": 1723,
+    "stars": 1724,
     "forks": 115,
     "openIssues": 24,
     "archived": false,
@@ -1721,18 +1869,22 @@
     "ownerUrl": "https://github.com/pipecat-ai",
     "ownerProfileSource": "https://github.com/pipecat-ai",
     "homepage": null,
-    "observedAt": "2026-12-19T03:29:50.210Z",
+    "observedAt": "2026-12-19T10:50:40.559Z",
     "observations": [
       {
         "at": "2026-12-19T03:29:50.210Z",
         "stars": 1723
+      },
+      {
+        "at": "2026-12-19T10:50:40.559Z",
+        "stars": 1724
       }
     ],
     "stars7d": null,
     "sourceUrl": "https://api.github.com/repos/pipecat-ai/smart-turn"
   },
   "OpenBMB/MiniCPM-o-Demo": {
-    "stars": 452,
+    "stars": 453,
     "forks": 88,
     "openIssues": 31,
     "archived": false,
@@ -1748,18 +1900,22 @@
     "ownerUrl": "https://github.com/OpenBMB",
     "ownerProfileSource": "https://github.com/OpenBMB",
     "homepage": "https://minicpmo45.modelbest.cn/",
-    "observedAt": "2026-12-19T03:31:23.022Z",
+    "observedAt": "2026-12-19T10:50:41.453Z",
     "observations": [
       {
         "at": "2026-12-19T03:31:23.022Z",
         "stars": 452
+      },
+      {
+        "at": "2026-12-19T10:50:41.453Z",
+        "stars": 453
       }
     ],
     "stars7d": null,
     "sourceUrl": "https://api.github.com/repos/OpenBMB/MiniCPM-o-Demo"
   },
   "OpenBMB/MiniCPM-V": {
-    "stars": 27274,
+    "stars": 27276,
     "forks": 2144,
     "openIssues": 72,
     "archived": false,
@@ -1775,11 +1931,15 @@
     "ownerUrl": "https://github.com/OpenBMB",
     "ownerProfileSource": null,
     "homepage": null,
-    "observedAt": "2026-12-19T03:31:23.920Z",
+    "observedAt": "2026-12-19T10:50:42.351Z",
     "observations": [
       {
         "at": "2026-12-19T03:31:23.920Z",
         "stars": 27274
+      },
+      {
+        "at": "2026-12-19T10:50:42.351Z",
+        "stars": 27276
       }
     ],
     "stars7d": null,
@@ -1802,10 +1962,14 @@
     "ownerUrl": "https://github.com/HITsz-TMG",
     "ownerProfileSource": "https://github.com/HITsz-TMG",
     "homepage": null,
-    "observedAt": "2026-12-19T03:31:24.386Z",
+    "observedAt": "2026-12-19T10:50:42.814Z",
     "observations": [
       {
         "at": "2026-12-19T03:31:24.386Z",
+        "stars": 183
+      },
+      {
+        "at": "2026-12-19T10:50:42.814Z",
         "stars": 183
       }
     ],
@@ -1829,10 +1993,14 @@
     "ownerUrl": "https://github.com/penguinfish1688",
     "ownerProfileSource": "https://github.com/penguinfish1688",
     "homepage": null,
-    "observedAt": "2026-12-19T03:31:25.280Z",
+    "observedAt": "2026-12-19T10:50:43.741Z",
     "observations": [
       {
         "at": "2026-12-19T03:31:25.280Z",
+        "stars": 28
+      },
+      {
+        "at": "2026-12-19T10:50:43.741Z",
         "stars": 28
       }
     ],
@@ -1856,10 +2024,14 @@
     "ownerUrl": "https://github.com/MatthieuFP",
     "ownerProfileSource": "https://github.com/MatthieuFP",
     "homepage": null,
-    "observedAt": "2026-12-19T03:31:26.226Z",
+    "observedAt": "2026-12-19T10:50:44.684Z",
     "observations": [
       {
         "at": "2026-12-19T03:31:26.226Z",
+        "stars": 5
+      },
+      {
+        "at": "2026-12-19T10:50:44.684Z",
         "stars": 5
       }
     ],
@@ -1867,9 +2039,9 @@
     "sourceUrl": "https://api.github.com/repos/MatthieuFP/CoMMuTE"
   },
   "NVIDIA/personaplex": {
-    "stars": 12473,
-    "forks": 1680,
-    "openIssues": 74,
+    "stars": 12485,
+    "forks": 1682,
+    "openIssues": 75,
     "archived": false,
     "pushedAt": "2026-11-30T02:03:01Z",
     "createdAt": "2026-01-05T19:10:35Z",
@@ -1883,11 +2055,15 @@
     "ownerUrl": "https://github.com/NVIDIA",
     "ownerProfileSource": "https://github.com/NVIDIA",
     "homepage": null,
-    "observedAt": "2026-12-19T03:31:27.171Z",
+    "observedAt": "2026-12-19T10:50:45.624Z",
     "observations": [
       {
         "at": "2026-12-19T03:31:27.171Z",
         "stars": 12473
+      },
+      {
+        "at": "2026-12-19T10:50:45.624Z",
+        "stars": 12485
       }
     ],
     "stars7d": null,
@@ -1910,10 +2086,14 @@
     "ownerUrl": "https://github.com/inclusionAI",
     "ownerProfileSource": "https://github.com/inclusionAI",
     "homepage": null,
-    "observedAt": "2026-12-19T03:31:28.082Z",
+    "observedAt": "2026-12-19T10:50:46.528Z",
     "observations": [
       {
         "at": "2026-12-19T03:31:28.082Z",
+        "stars": 330
+      },
+      {
+        "at": "2026-12-19T10:50:46.528Z",
         "stars": 330
       }
     ],
@@ -1937,10 +2117,14 @@
     "ownerUrl": "https://github.com/ictnlp",
     "ownerProfileSource": "https://github.com/ictnlp",
     "homepage": "https://ictnlp.github.io/StreamSpeech-site/",
-    "observedAt": "2026-12-19T03:31:28.964Z",
+    "observedAt": "2026-12-19T10:50:47.442Z",
     "observations": [
       {
         "at": "2026-12-19T03:31:28.964Z",
+        "stars": 1294
+      },
+      {
+        "at": "2026-12-19T10:50:47.442Z",
         "stars": 1294
       }
     ],
@@ -1964,10 +2148,14 @@
     "ownerUrl": "https://github.com/facebookresearch",
     "ownerProfileSource": "https://github.com/facebookresearch",
     "homepage": null,
-    "observedAt": "2026-12-19T03:31:29.888Z",
+    "observedAt": "2026-12-19T10:50:48.356Z",
     "observations": [
       {
         "at": "2026-12-19T03:31:29.888Z",
+        "stars": 401
+      },
+      {
+        "at": "2026-12-19T10:50:48.356Z",
         "stars": 401
       }
     ],
@@ -1991,10 +2179,14 @@
     "ownerUrl": "https://github.com/cisnlp",
     "ownerProfileSource": "https://github.com/cisnlp",
     "homepage": "https://arxiv.org/abs/2310.16248",
-    "observedAt": "2026-12-19T04:46:50.709Z",
+    "observedAt": "2026-12-19T10:50:49.235Z",
     "observations": [
       {
         "at": "2026-12-19T04:46:50.709Z",
+        "stars": 229
+      },
+      {
+        "at": "2026-12-19T10:50:49.235Z",
         "stars": 229
       }
     ],
@@ -2018,10 +2210,14 @@
     "ownerUrl": "https://github.com/zkyuan-scir",
     "ownerProfileSource": "https://github.com/zkyuan-scir",
     "homepage": null,
-    "observedAt": "2026-12-19T04:46:51.668Z",
+    "observedAt": "2026-12-19T10:50:50.132Z",
     "observations": [
       {
         "at": "2026-12-19T04:46:51.668Z",
+        "stars": 3
+      },
+      {
+        "at": "2026-12-19T10:50:50.132Z",
         "stars": 3
       }
     ],
@@ -2045,10 +2241,14 @@
     "ownerUrl": "https://github.com/DeepL",
     "ownerProfileSource": "https://github.com/DeepL",
     "homepage": "https://developers.deepl.com/docs",
-    "observedAt": "2026-12-19T04:46:52.620Z",
+    "observedAt": "2026-12-19T10:50:51.065Z",
     "observations": [
       {
         "at": "2026-12-19T04:46:52.620Z",
+        "stars": 9
+      },
+      {
+        "at": "2026-12-19T10:50:51.065Z",
         "stars": 9
       }
     ],
@@ -2072,10 +2272,14 @@
     "ownerUrl": "https://github.com/pipixia-labs",
     "ownerProfileSource": "https://github.com/pipixia-labs",
     "homepage": null,
-    "observedAt": "2026-12-19T04:46:53.972Z",
+    "observedAt": "2026-12-19T10:50:52.703Z",
     "observations": [
       {
         "at": "2026-12-19T04:46:53.972Z",
+        "stars": 272
+      },
+      {
+        "at": "2026-12-19T10:50:52.703Z",
         "stars": 272
       }
     ],
@@ -2099,10 +2303,14 @@
     "ownerUrl": "https://github.com/QwenLM",
     "ownerProfileSource": "https://github.com/QwenLM",
     "homepage": null,
-    "observedAt": "2026-12-19T04:46:54.875Z",
+    "observedAt": "2026-12-19T10:50:53.583Z",
     "observations": [
       {
         "at": "2026-12-19T04:46:54.875Z",
+        "stars": 2246
+      },
+      {
+        "at": "2026-12-19T10:50:53.583Z",
         "stars": 2246
       }
     ],
@@ -2126,10 +2334,14 @@
     "ownerUrl": "https://github.com/chatdoc-com",
     "ownerProfileSource": "https://github.com/chatdoc-com",
     "homepage": null,
-    "observedAt": "2026-12-19T04:46:55.794Z",
+    "observedAt": "2026-12-19T10:50:54.485Z",
     "observations": [
       {
         "at": "2026-12-19T04:46:55.794Z",
+        "stars": 2535
+      },
+      {
+        "at": "2026-12-19T10:50:54.485Z",
         "stars": 2535
       }
     ],
@@ -2153,10 +2365,14 @@
     "ownerUrl": "https://github.com/VirtualLUOUCAS",
     "ownerProfileSource": "https://github.com/VirtualLUOUCAS",
     "homepage": null,
-    "observedAt": "2026-12-19T04:46:56.709Z",
+    "observedAt": "2026-12-19T10:50:55.412Z",
     "observations": [
       {
         "at": "2026-12-19T04:46:56.709Z",
+        "stars": 3
+      },
+      {
+        "at": "2026-12-19T10:50:55.412Z",
         "stars": 3
       }
     ],
@@ -2180,10 +2396,14 @@
     "ownerUrl": "https://github.com/DeepL",
     "ownerProfileSource": null,
     "homepage": "https://developers.deepl.com",
-    "observedAt": "2026-12-19T04:46:57.643Z",
+    "observedAt": "2026-12-19T10:50:56.322Z",
     "observations": [
       {
         "at": "2026-12-19T04:46:57.643Z",
+        "stars": 9
+      },
+      {
+        "at": "2026-12-19T10:50:56.322Z",
         "stars": 9
       }
     ],
@@ -2207,10 +2427,14 @@
     "ownerUrl": "https://github.com/ouroboros-phy",
     "ownerProfileSource": "https://github.com/ouroboros-phy",
     "homepage": null,
-    "observedAt": "2026-12-19T04:46:58.157Z",
+    "observedAt": "2026-12-19T11:51:05.720Z",
     "observations": [
       {
         "at": "2026-12-19T04:46:58.157Z",
+        "stars": 2
+      },
+      {
+        "at": "2026-12-19T11:51:05.720Z",
         "stars": 2
       }
     ],
@@ -2218,7 +2442,7 @@
     "sourceUrl": "https://api.github.com/repos/ouroboros-phy/SA-Edit"
   },
   "m-bain/whisperX": {
-    "stars": 26933,
+    "stars": 26939,
     "forks": 2792,
     "openIssues": 246,
     "archived": false,
@@ -2234,11 +2458,15 @@
     "ownerUrl": "https://github.com/m-bain",
     "ownerProfileSource": "https://github.com/m-bain",
     "homepage": null,
-    "observedAt": "2026-12-19T04:46:59.082Z",
+    "observedAt": "2026-12-19T11:51:06.663Z",
     "observations": [
       {
         "at": "2026-12-19T04:46:59.082Z",
         "stars": 26933
+      },
+      {
+        "at": "2026-12-19T11:51:06.663Z",
+        "stars": 26939
       }
     ],
     "stars7d": null,
@@ -2261,10 +2489,14 @@
     "ownerUrl": "https://github.com/timekettle",
     "ownerProfileSource": "https://github.com/timekettle",
     "homepage": null,
-    "observedAt": "2026-12-19T04:47:00.037Z",
+    "observedAt": "2026-12-19T11:51:07.647Z",
     "observations": [
       {
         "at": "2026-12-19T04:47:00.037Z",
+        "stars": 22
+      },
+      {
+        "at": "2026-12-19T11:51:07.647Z",
         "stars": 22
       }
     ],
@@ -2288,10 +2520,14 @@
     "ownerUrl": "https://github.com/hlt-mt",
     "ownerProfileSource": "https://github.com/hlt-mt",
     "homepage": "https://simulstream.readthedocs.io/en/latest/",
-    "observedAt": "2026-12-19T04:47:01.022Z",
+    "observedAt": "2026-12-19T11:51:08.563Z",
     "observations": [
       {
         "at": "2026-12-19T04:47:01.022Z",
+        "stars": 35
+      },
+      {
+        "at": "2026-12-19T11:51:08.563Z",
         "stars": 35
       }
     ],
@@ -2299,8 +2535,8 @@
     "sourceUrl": "https://api.github.com/repos/hlt-mt/simulstream"
   },
   "SYSTRAN/faster-whisper": {
-    "stars": 27606,
-    "forks": 2417,
+    "stars": 27615,
+    "forks": 2419,
     "openIssues": 47,
     "archived": false,
     "pushedAt": "2026-12-17T17:09:13Z",
@@ -2315,11 +2551,15 @@
     "ownerUrl": "https://github.com/SYSTRAN",
     "ownerProfileSource": "https://github.com/SYSTRAN",
     "homepage": null,
-    "observedAt": "2026-12-19T04:47:01.915Z",
+    "observedAt": "2026-12-19T11:51:09.558Z",
     "observations": [
       {
         "at": "2026-12-19T04:47:01.915Z",
         "stars": 27606
+      },
+      {
+        "at": "2026-12-19T11:51:09.558Z",
+        "stars": 27615
       }
     ],
     "stars7d": null,
@@ -2327,8 +2567,8 @@
   },
   "NVIDIA/NeMo-text-processing": {
     "stars": 525,
-    "forks": 208,
-    "openIssues": 27,
+    "forks": 209,
+    "openIssues": 31,
     "archived": false,
     "pushedAt": "2026-12-18T04:50:44Z",
     "createdAt": "2022-11-04T20:38:24Z",
@@ -2342,10 +2582,14 @@
     "ownerUrl": "https://github.com/NVIDIA",
     "ownerProfileSource": "https://github.com/NVIDIA",
     "homepage": "https://docs.nvidia.com/deeplearning/nemo/user-guide/docs/en/stable/nlp/text_normalization/wfst/wfst_text_normalization.html",
-    "observedAt": "2026-12-19T04:47:02.816Z",
+    "observedAt": "2026-12-19T11:51:10.488Z",
     "observations": [
       {
         "at": "2026-12-19T04:47:02.816Z",
+        "stars": 525
+      },
+      {
+        "at": "2026-12-19T11:51:10.488Z",
         "stars": 525
       }
     ],
@@ -2369,10 +2613,14 @@
     "ownerUrl": "https://github.com/facebookresearch",
     "ownerProfileSource": "https://github.com/facebookresearch",
     "homepage": "https://facebookresearch.github.io/stopes/",
-    "observedAt": "2026-12-19T04:47:03.738Z",
+    "observedAt": "2026-12-19T11:51:11.423Z",
     "observations": [
       {
         "at": "2026-12-19T04:47:03.738Z",
+        "stars": 316
+      },
+      {
+        "at": "2026-12-19T11:51:11.423Z",
         "stars": 316
       }
     ],
@@ -2380,8 +2628,8 @@
     "sourceUrl": "https://api.github.com/repos/facebookresearch/stopes"
   },
   "QwenLM/Qwen3": {
-    "stars": 27822,
-    "forks": 2124,
+    "stars": 27828,
+    "forks": 2123,
     "openIssues": 75,
     "archived": false,
     "pushedAt": "2026-01-09T03:05:47Z",
@@ -2396,18 +2644,22 @@
     "ownerUrl": "https://github.com/QwenLM",
     "ownerProfileSource": "https://github.com/QwenLM",
     "homepage": null,
-    "observedAt": "2026-12-19T08:49:15.110Z",
+    "observedAt": "2026-12-21T00:39:08.659Z",
     "observations": [
       {
         "at": "2026-12-19T08:49:15.110Z",
         "stars": 27822
+      },
+      {
+        "at": "2026-12-21T00:39:08.659Z",
+        "stars": 27828
       }
     ],
     "stars7d": null,
     "sourceUrl": "https://api.github.com/repos/QwenLM/Qwen3"
   },
   "QwenLM/Qwen-Image-2.1": {
-    "stars": 2377,
+    "stars": 2383,
     "forks": 181,
     "openIssues": 26,
     "archived": false,
@@ -2423,11 +2675,15 @@
     "ownerUrl": "https://github.com/QwenLM",
     "ownerProfileSource": null,
     "homepage": null,
-    "observedAt": "2026-12-19T08:49:16.013Z",
+    "observedAt": "2026-12-21T00:39:09.681Z",
     "observations": [
       {
         "at": "2026-12-19T08:49:16.013Z",
         "stars": 2377
+      },
+      {
+        "at": "2026-12-21T00:39:09.681Z",
+        "stars": 2383
       }
     ],
     "stars7d": null,

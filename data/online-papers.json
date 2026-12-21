@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-19T09:49:42.534Z",
+  "fetchedAt": "2026-12-21T00:39:05.624Z",
   "items": [
     {
       "id": "arxiv:2612.29415",
@@ -21,7 +21,7 @@
       ],
       "date": "2026-12-17",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.29415",
@@ -30,7 +30,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.29415",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.28948",
@@ -61,7 +61,7 @@
       ],
       "date": "2026-12-17",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.28948",
@@ -70,7 +70,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.28948",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "repository": "Lingxi-mental-health/Omni-PsyBench",
       "codeUrl": "https://github.com/Lingxi-mental-health/Omni-PsyBench",
       "codeOrigin": "author-abstract"
@@ -101,7 +101,7 @@
       ],
       "date": "2026-12-17",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.28911",
@@ -110,7 +110,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.28911",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "repository": "kkcc-1/Alicization",
       "codeUrl": "https://github.com/kkcc-1/Alicization",
       "codeOrigin": "author-abstract"
@@ -138,7 +138,7 @@
       ],
       "date": "2026-12-17",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.28904",
@@ -147,7 +147,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.28904",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.28729",
@@ -167,7 +167,7 @@
       ],
       "date": "2026-12-17",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.28729",
@@ -176,7 +176,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.28729",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.27098",
@@ -216,7 +216,7 @@
       ],
       "date": "2026-12-16",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.27098",
@@ -225,7 +225,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.27098",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.27068",
@@ -254,7 +254,7 @@
       ],
       "date": "2026-12-16",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.27068",
@@ -263,7 +263,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.27068",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "repository": "Lingxi-mental-health/Lyncia-o1",
       "codeUrl": "https://github.com/Lingxi-mental-health/Lyncia-o1",
       "codeOrigin": "author-abstract"
@@ -292,7 +292,7 @@
       ],
       "date": "2026-12-16",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.26902",
@@ -301,7 +301,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.26902",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.26760",
@@ -324,7 +324,7 @@
       ],
       "date": "2026-12-16",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.26760",
@@ -333,7 +333,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.26760",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.26525",
@@ -353,7 +353,7 @@
       ],
       "date": "2026-12-16",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.26525",
@@ -362,7 +362,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.26525",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.26382",
@@ -387,7 +387,7 @@
       ],
       "date": "2026-12-16",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.26382",
@@ -396,7 +396,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.26382",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.25958",
@@ -457,7 +457,7 @@
       ],
       "date": "2026-12-16",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.25958",
@@ -466,7 +466,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.25958",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.24460",
@@ -488,7 +488,7 @@
       ],
       "date": "2026-12-15",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.24460",
@@ -497,7 +497,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.24460",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.24193",
@@ -526,7 +526,7 @@
       ],
       "date": "2026-12-15",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.24193",
@@ -535,7 +535,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.24193",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.23558",
@@ -559,7 +559,7 @@
       ],
       "date": "2026-12-15",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.23558",
@@ -568,7 +568,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.23558",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.22770",
@@ -592,7 +592,7 @@
       ],
       "date": "2026-12-14",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.22770",
@@ -601,7 +601,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.22770",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.21977",
@@ -628,7 +628,7 @@
       ],
       "date": "2026-12-14",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.21977",
@@ -637,7 +637,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.21977",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "repository": "Hailong-Zou/llama.cpp-omni-smartphone",
       "codeUrl": "https://github.com/Hailong-Zou/llama.cpp-omni-smartphone",
       "codeOrigin": "author-abstract"
@@ -664,7 +664,7 @@
       ],
       "date": "2026-12-14",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.21896",
@@ -673,7 +673,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.21896",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.21839",
@@ -698,7 +698,7 @@
       ],
       "date": "2026-12-14",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.21839",
@@ -707,7 +707,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.21839",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.21664",
@@ -743,7 +743,7 @@
       ],
       "date": "2026-12-14",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.21664",
@@ -752,7 +752,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.21664",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.21339",
@@ -774,7 +774,7 @@
       ],
       "date": "2026-12-14",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.21339",
@@ -783,7 +783,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.21339",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.20888",
@@ -807,7 +807,7 @@
       ],
       "date": "2026-12-13",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.20888",
@@ -816,7 +816,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20888",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.20795",
@@ -840,7 +840,7 @@
       ],
       "date": "2026-12-13",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.20795",
@@ -849,7 +849,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20795",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.20675",
@@ -869,7 +869,7 @@
       ],
       "date": "2026-12-13",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.20675",
@@ -878,7 +878,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20675",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.20609",
@@ -906,7 +906,7 @@
       ],
       "date": "2026-12-13",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.20609",
@@ -915,7 +915,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20609",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.20469",
@@ -934,7 +934,7 @@
       ],
       "date": "2026-12-13",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.20469",
@@ -943,7 +943,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20469",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.20173",
@@ -966,7 +966,7 @@
       ],
       "date": "2026-12-12",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.20173",
@@ -975,7 +975,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20173",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.20156",
@@ -994,7 +994,7 @@
       ],
       "date": "2026-12-12",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.20156",
@@ -1003,7 +1003,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20156",
-      "verifiedAt": "2026-12-19T09:49:42.508Z",
+      "verifiedAt": "2026-12-21T00:39:05.605Z",
       "repository": "Aratako/Irodori-TTS",
       "codeUrl": "https://github.com/Aratako/Irodori-TTS",
       "codeOrigin": "author-abstract"
@@ -1026,7 +1026,7 @@
       ],
       "date": "2026-12-12",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T00:07:08.553Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.20129",
@@ -1035,7 +1035,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20129",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.20019",
@@ -1302,7 +1302,7 @@
       ],
       "date": "2026-12-14",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T08:49:10.904Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.21562",
@@ -1311,7 +1311,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.21562",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     },
     {
       "id": "arxiv:2612.20658",
@@ -1340,7 +1340,7 @@
       ],
       "date": "2026-12-13",
       "dateType": "publication",
-      "archivedOn": "2026-12-19",
+      "archivedOn": "2026-12-21",
       "addedAt": "2026-12-19T08:49:10.904Z",
       "sourceFile": "online/arxiv.json",
       "url": "https://arxiv.org/abs/2612.20658",
@@ -1349,7 +1349,7 @@
       "collection": "online",
       "metadataStatus": "verified",
       "metadataUrl": "https://arxiv.org/abs/2612.20658",
-      "verifiedAt": "2026-12-19T09:49:42.508Z"
+      "verifiedAt": "2026-12-21T00:39:05.605Z"
     }
   ]
 }

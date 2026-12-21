@@ -1,4 +1,5 @@
 import { globalAtlas, productBriefSection } from './home-overview.mjs?v=frontier1';
+import { blogCategories, blogSortLabels, filterBlogPosts, normalizeBlogSort } from './blog-index.mjs';
 import { renderOmniSystem } from './omni-system.mjs';
 import { paperSummary } from './paper-summary.mjs';
 import { paperTrend, paperTerms, isPaperDate, matchesPaperTrend } from './paper-trends.mjs';
@@ -20,7 +21,13 @@ document.documentElement.dataset.theme = theme;
 const T = (key, values) => t(locale, key, values);
 const D = id => direction(locale, id);
 const external = (url, label, className = '') => safeUrl(url) ? `<a class="${className}" href="${esc(safeUrl(url))}" target="_blank" rel="noopener noreferrer">${label}</a>` : '';
-const date = value => value ? new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'zh-CN', { year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(value.length === 4 ? `${value}-01-01` : value)) : T('notProvided');
+const date = value => {
+  if (!value) return T('notProvided');
+  const localValue = value.length === 4
+    ? `${value}-01-01T00:00:00`
+    : /^\d{4}-\d{2}-\d{2}$/u.test(value) ? `${value}T00:00:00` : value;
+  return new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'zh-CN', { year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(localValue));
+};
 const title = item => locale === 'zh' ? item.titleZh || item.title : item.titleEn || item.title;
 const summary = item => locale === 'zh' ? item.insight?.summaryZh || item.summaryZh || item.summary : item.insight?.summaryEn || item.summaryEn || item.github?.descriptionEn || T('synopsisPending');
 function renderPaperSummary(item, synopsis = paperSummary(item, locale)) {
@@ -52,9 +59,7 @@ const state = { view: 'overview', category: 'all', query: '', from: '', through:
 const pageSize = 20;
 let content = { items: [] };
 let blogPosts = [];
-let blogQuery = '';
-let blogCategory = 'all';
-let blogArticleId = '';
+const blogState = { query: '', category: 'all', sort: 'newest', articleId: '' };
 let contentRevision = '';
 let library = { version: 0, saved: [], deleted: {}, read: [], notes: {}, settings: { autoSync: true, intervalMinutes: 60 } };
 let sync = { state: 'idle' };
@@ -77,7 +82,7 @@ function readRoute() {
   const [view, query = ''] = location.hash.slice(1).split('?');
   const params = new URLSearchParams(query);
   mapView = Object.hasOwn(mapViews, params.get('map')) ? params.get('map') : 'history';
-  blogArticleId = view === 'blog' ? params.get('article') || '' : '';
+  blogState.articleId = view === 'blog' ? params.get('article') || '' : '';
   const availableViews = [...views, ...extraViews, ...(publicSite ? [] : ['saved', 'trash'])];
   state.view = availableViews.includes(view) ? view : 'overview';
   state.category = categories.some(item => item.id === params.get('direction')) ? params.get('direction') : 'all';
@@ -375,19 +380,22 @@ function renderMarkdown(markdown) {
 }
 
 function renderBlog() {
-  const article = blogPosts.find(post => post.id === blogArticleId && post.body);
+  const article = blogPosts.find(post => post.id === blogState.articleId && post.body);
   if (article) return renderBlogArticle(article);
-  const query = blogQuery.trim().toLocaleLowerCase();
-  const posts = blogPosts.filter(post => {
-    const category = locale === 'zh' ? post.categoryZh : post.categoryEn;
-    const searchableText = `${post.titleZh} ${post.titleEn} ${post.summaryZh} ${post.summaryEn} ${post.topics.join(' ')}`;
-    return (blogCategory === 'all' || category === blogCategory)
-      && (!query || searchableText.toLocaleLowerCase().includes(query));
-  });
-  const categoriesInPosts = [...new Set(blogPosts.map(post => locale === 'zh' ? post.categoryZh : post.categoryEn))];
+  const posts = filterBlogPosts(blogPosts, { ...blogState, locale });
+  const categoriesInPosts = blogCategories(blogPosts, locale);
+  const sortOptions = Object.entries(blogSortLabels[locale])
+    .map(([value, label]) => `<option value="${value}" ${blogState.sort === value ? 'selected' : ''}>${label}</option>`)
+    .join('');
+  const blogDate = post => post.publishedAt ? `<span>${esc(date(post.publishedAt))}</span>` : '';
+  const cards = posts.map(post => {
+    const href = post.page || `#blog?article=${encodeURIComponent(post.id)}`;
+    return `<article class="item-card blog-card"><div class="blog-card-top"><span>${esc(locale === 'zh' ? post.categoryZh : post.categoryEn)}</span><span>${esc(post.languageLabel)}</span></div><h3 class="item-title"><a href="${esc(href)}">${esc(locale === 'zh' ? post.titleZh : post.titleEn)}</a></h3><p>${esc(locale === 'zh' ? post.summaryZh : post.summaryEn)}</p><div class="blog-topics">${post.topics.map(topic => `<span>${esc(topic)}</span>`).join('')}</div><div class="blog-card-foot">${blogDate(post)}<span>${Math.max(1, Math.ceil(post.wordCount / 400))} ${locale === 'zh' ? '分钟阅读' : 'min read'}</span><span>${post.wordCount.toLocaleString(locale)} ${locale === 'zh' ? '字' : 'chars'}</span><a href="${esc(href)}">${locale === 'zh' ? '阅读全文' : 'Read article'} <span aria-hidden="true">→</span></a></div></article>`;
+  }).join('');
+  const empty = `<div class="blog-empty"><h3>${locale === 'zh' ? '没有匹配的专题' : 'No matching articles'}</h3><p>${locale === 'zh' ? '换一个关键词，或切换到全部专题。' : 'Try another keyword or select all topics.'}</p></div>`;
   return `<section class="blog-landing" id="blog-content" tabindex="-1" aria-label="${T('blog')}">
-    <div class="blog-tools"><label class="blog-search"><span aria-hidden="true">⌕</span><input id="blog-search" type="search" placeholder="${locale === 'zh' ? '搜索专题、技术或关键词' : 'Search topics and keywords'}" value="${esc(blogQuery)}"></label><select id="blog-category" aria-label="${locale === 'zh' ? '文章类别' : 'Article category'}"><option value="all">${locale === 'zh' ? '全部专题' : 'All topics'}</option>${categoriesInPosts.map(category => `<option value="${esc(category)}" ${blogCategory === category ? 'selected' : ''}>${esc(category)}</option>`).join('')}</select><span><b id="blog-count">${posts.length}</b> ${locale === 'zh' ? '篇文章' : 'articles'}</span></div>
-    <div class="blog-grid" id="blog-grid">${posts.length ? posts.map(post => `<article class="item-card blog-card"><div class="blog-card-top"><span>${esc(locale === 'zh' ? post.categoryZh : post.categoryEn)}</span><span>${esc(post.languageLabel)}</span></div><h3 class="item-title"><a href="${esc(post.page || "#blog?article=" + encodeURIComponent(post.id))}">${esc(locale === 'zh' ? post.titleZh : post.titleEn)}</a></h3><p>${esc(locale === 'zh' ? post.summaryZh : post.summaryEn)}</p><div class="blog-topics">${post.topics.map(topic => `<span>${esc(topic)}</span>`).join('')}</div><div class="blog-card-foot"><span>${Math.max(1, Math.ceil(post.wordCount / 400))} ${locale === 'zh' ? '分钟阅读' : 'min read'}</span><span>${post.wordCount.toLocaleString(locale)} ${locale === 'zh' ? '字' : 'chars'}</span><a href="${esc(post.page || "#blog?article=" + encodeURIComponent(post.id))}">${locale === 'zh' ? '阅读全文' : 'Read article'} <span aria-hidden="true">→</span></a></div></article>`).join('') : `<div class="blog-empty"><h3>${locale === 'zh' ? '没有匹配的专题' : 'No matching articles'}</h3><p>${locale === 'zh' ? '换一个关键词，或切换到全部专题。' : 'Try another keyword or select all topics.'}</p></div>`}</div>
+    <div class="blog-tools"><label class="blog-search"><span aria-hidden="true">⌕</span><input id="blog-search" type="search" placeholder="${locale === 'zh' ? '搜索专题、技术或关键词' : 'Search topics and keywords'}" value="${esc(blogState.query)}"></label><select id="blog-category" aria-label="${locale === 'zh' ? '文章类别' : 'Article category'}"><option value="all">${locale === 'zh' ? '全部专题' : 'All topics'}</option>${categoriesInPosts.map(category => `<option value="${esc(category)}" ${blogState.category === category ? 'selected' : ''}>${esc(category)}</option>`).join('')}</select><select id="blog-sort" aria-label="${locale === 'zh' ? '排序方式' : 'Sort by'}">${sortOptions}</select><span><b id="blog-count">${posts.length}</b> ${locale === 'zh' ? '篇文章' : 'articles'}</span></div>
+    <div class="blog-grid" id="blog-grid">${cards || empty}</div>
     <p class="blog-provenance">${locale === 'zh' ? '正文为中文，英文界面提供英文标题和导读。' : 'Full articles are in Chinese, with English titles and summaries.'}</p>
   </section>`;
 }
@@ -526,7 +534,7 @@ function render() {
       <div class="sidebar-bottom"><a class="text-button" href="/archive" target="_blank" rel="noopener">${locale === 'zh' ? '内容归档' : 'Content archive'}</a> · <button class="text-button" data-about>${T('about')}</button><br>v1.1 · ${T('persisted')}</div>
     </aside><main>
       ${!writable && !loading ? `<div class="service-banner">${T('apiUnavailable')}</div>` : ''}
-      ${analysisView || !publicSite && state.view === 'blog' && blogArticleId ? '' : `<div class="page-heading"><div><div class="eyebrow">MULTILINGUAL FRONTIER INSIGHTS · GLOBAL SIGNALS</div><h1>${state.category === 'all' ? T(headingKey) : esc(D(state.category))}</h1><p>${T(state.view === 'blog' ? 'blogSubhead' : state.view === 'insights' ? 'insightsSubhead' : 'subhead')}</p></div><span class="snapshot">${T('snapshot')}<b>${date(content.generatedAt)}</b>${T('localPapers', { n: content.localImport?.importedPapers || 0 })}</span></div>`}
+      ${analysisView || !publicSite && state.view === 'blog' && blogState.articleId ? '' : `<div class="page-heading"><div><div class="eyebrow">MULTILINGUAL FRONTIER INSIGHTS · GLOBAL SIGNALS</div><h1>${state.category === 'all' ? T(headingKey) : esc(D(state.category))}</h1><p>${T(state.view === 'blog' ? 'blogSubhead' : state.view === 'insights' ? 'insightsSubhead' : 'subhead')}</p></div><span class="snapshot">${T('snapshot')}<b>${date(content.generatedAt)}</b>${T('localPapers', { n: content.localImport?.importedPapers || 0 })}</span></div>`}
       ${state.view === 'overview' && state.category === 'all' ? globalAtlas(activeItems(), locale) : ''}
       ${state.view === 'overview' && state.category === 'all' ? productBriefSection(activeItems(), locale) : ''}
       ${state.view === 'overview' && state.category === 'all' ? dailySignals() : ''}
@@ -665,7 +673,7 @@ function filterChanged() { state.page = 1; selected.clear(); renderResults(); }
 
 document.addEventListener('input', event => {
   if (event.target.id === 'search') { state.query = event.target.value; filterChanged(); }
-  if (event.target.id === 'blog-search') { blogQuery = event.target.value; updateBlogResults(); }
+  if (event.target.id === 'blog-search') { blogState.query = event.target.value; updateBlogResults(); }
 });
 document.addEventListener('change', async event => {
   if (event.target.id === 'trend-days') {
@@ -677,13 +685,14 @@ document.addEventListener('change', async event => {
   const target = event.target;
   if (target.id === 'language') {
     locale = target.value === 'en' ? 'en' : 'zh';
-    blogCategory = 'all';
+    blogState.category = 'all';
     try { localStorage.setItem('lingua-locale', locale); } catch { /* The active language still changes. */ }
     render(); return;
   }
   const filters = { collection: 'collection', sort: 'sort', 'code-only': 'codeOnly', 'unread-only': 'unreadOnly' };
   if (filters[target.id]) { state[filters[target.id]] = target.type === 'checkbox' ? target.checked : target.value; filterChanged(); return; }
-  if (target.id === 'blog-category') { blogCategory = target.value; updateBlogResults(); return; }
+  if (target.id === 'blog-category') { blogState.category = target.value; updateBlogResults(); return; }
+  if (target.id === 'blog-sort') { blogState.sort = normalizeBlogSort(target.value); updateBlogResults(); return; }
   if (target.dataset.select) {
     if (target.checked && selected.size >= 100) { target.checked = false; toast(T('selectionLimit')); return; }
     target.checked ? selected.add(target.dataset.select) : selected.delete(target.dataset.select); renderBatch(); return;

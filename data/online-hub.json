@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-12-19T09:49:43.799Z",
-  "date": "2026-12-19",
+  "fetchedAt": "2026-12-21T00:39:07.626Z",
+  "date": "2026-12-21",
   "entries": [
     {
       "id": "title:22c2f89083481a2214871444f7c5dad6b2a4ca635bc7616c00aafcb2f031bb49",
@@ -57,6 +57,64 @@
         "portal": {
           "url": "https://github.com/hongsong-wang/CV_Paper_Portal",
           "editionUrl": "https://hongsong-wang.github.io/NeurIPS2026/"
+        }
+      },
+      "huggingFaceTrending": false
+    },
+    {
+      "id": "arxiv:2612.28904",
+      "kind": "arxiv",
+      "title": "Chao Phraya ASR: Open Thai and Isan Speech Recognition from Public Data",
+      "titleZh": "Chao Phraya ASR：基于公开数据的开源泰语与伊善语语音识别",
+      "line": "通过微调开源泰语transducer模型并利用公开语音数据训练，实现泰语和伊善语语音识别，显著降低字符错误率。",
+      "topics": [
+        {
+          "slug": "audio",
+          "name": "音频语音"
+        }
+      ],
+      "venue": "arXiv 2612.28904",
+      "date": "2026-12-18",
+      "dateType": "arxiv-announced",
+      "acceptance": null,
+      "presentation": null,
+      "discoveredAt": "2026-12-18T04:25:28.948267+00:00",
+      "url": "https://arxiv.org/abs/2612.28904",
+      "site": "https://mmaihot.com/papers/arxiv%3A2612.28904",
+      "authors": [
+        "Phurinat Polasa",
+        "Thanapon Thanadunpremdet",
+        "Pattarapol Vanitchayakitpaiboon",
+        "Phatthanasak Kraiduang",
+        "Kritpawit Soongswang",
+        "Narabodee Rodjananant",
+        "Saksorn Ruangtanusak"
+      ],
+      "arxivId": "2612.28904",
+      "conferenceUrl": null,
+      "domains": [],
+      "scenarios": [
+        {
+          "id": "research-audio",
+          "zh": "语音音频研究",
+          "en": "Audio & Speech Research"
+        }
+      ],
+      "subtopics": [
+        {
+          "id": "recognition",
+          "zh": "语音识别",
+          "en": "Speech Recognition"
+        }
+      ],
+      "metrics": {
+        "alphaxiv": {
+          "url": "https://www.alphaxiv.org/abs/2612.28904",
+          "likes": 0,
+          "views": 0,
+          "titles": [],
+          "comments": 0,
+          "observedAt": "2026-12-18T06:10:46.712Z"
         }
       },
       "huggingFaceTrending": false

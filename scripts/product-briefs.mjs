@@ -6,6 +6,7 @@ export async function readProductBriefs() {
     ...brief,
     kind: 'news',
     collection: 'product',
+    sourceFile: 'local-research/product-briefs.json',
     date: brief.date || brief.archivedOn,
     dateType: brief.date ? 'source-update' : 'research-update',
   }));

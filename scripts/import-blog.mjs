@@ -9,6 +9,15 @@ if (!sourceRoot) {
   throw new Error('Pass the root folder containing the source Markdown articles.');
 }
 
+let existingPosts = [];
+try {
+  existingPosts = JSON.parse(await readFile(path.join(root, 'data/blog-posts.json'), 'utf8')).posts || [];
+} catch (error) {
+  if (error.code !== 'ENOENT') throw error;
+}
+const publishedDates = new Map(existingPosts.map(post => [post.id, post.publishedAt]));
+const importedOn = new Date().toISOString().slice(0, 10);
+
 const candidates = [
   {
     match: /多语言ASR_TTS调研报告/u,
@@ -93,9 +102,12 @@ for (const [index, item] of candidates.entries()) {
   const file = await findFile(sourceRoot, item.match);
   if (!file || [1, 3].includes(index)) continue;
   const body = await readFile(file, 'utf8');
+  const id = `field-notes-${String(index + 1).padStart(2, '0')}`;
+  const { match: _match, ...metadata } = item;
   posts.push({
-    id: `field-notes-${String(index + 1).padStart(2, '0')}`,
-    ...item,
+    id,
+    ...metadata,
+    publishedAt: publishedDates.get(id) || importedOn,
     language: 'zh',
     languageLabel: '中文原文 · Chinese original',
     source: path.relative(sourceRoot, file).split(path.sep).join('/'),

@@ -1,6 +1,7 @@
 import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { Marked, Renderer } from '../vendor/marked.mjs';
+import { blogSortLabels, sortBlogPosts } from '../blog-index.mjs';
 import { safeUrl } from '../core.mjs';
 import { subpageHeader } from '../subpage-header.mjs';
 
@@ -70,13 +71,15 @@ function renderArticleBody(body) {
 }
 
 function renderShelf({ id, title, posts }, entries) {
-  const rows = posts.map(postId => {
-    const post = entries.get(postId);
-    return `<li><article class="blog-index-card">
+  const postsInShelf = posts.map(postId => entries.get(postId));
+  const rows = sortBlogPosts(postsInShelf, { sort: 'newest' }).map(post => {
+    const published = post.publishedAt ? escape(post.publishedAt.slice(0, 10)) : '';
+    return `<li data-post-id="${escape(post.id)}" data-title-zh="${escape(post.titleZh)}" data-published-at="${published}"><article class="blog-index-card">
       <h3><a href="./${escape(post.id)}.html?v=shared1">${escape(post.titleZh)} <span aria-hidden="true">↗</span></a></h3>
       <p class="blog-index-description">${escape(post.summaryZh)}</p>
       <ul class="blog-row-meta" aria-label="文章信息">
         ${post.topics.map(topic => `<li>${escape(topic)}</li>`).join('')}
+        ${published ? `<li class="blog-date">${published}</li>` : ''}
         <li class="blog-duration">约 ${Math.ceil(post.wordCount / 400)} 分钟</li>
       </ul>
     </article></li>`;
@@ -139,8 +142,8 @@ export async function exportPublicBlog() {
 `;
     const filename = `${post.id}.html`;
     await writeFile(fileURLToPath(new URL(filename, output)), page);
-    const { id, titleZh, titleEn, summaryZh, summaryEn, categoryZh, categoryEn, topics } = post;
-    return { id, titleZh, titleEn, summaryZh, summaryEn, categoryZh, categoryEn, topics, wordCount,
+    const { id, titleZh, titleEn, summaryZh, summaryEn, categoryZh, categoryEn, topics, publishedAt } = post;
+    return { id, titleZh, titleEn, summaryZh, summaryEn, categoryZh, categoryEn, topics, publishedAt, wordCount,
       languageLabel: '中文原文 · Chinese original', page: `./blog/${filename}?v=shared1` };
   }));
   const publishedById = new Map(published.map(post => [post.id, post]));
@@ -160,6 +163,7 @@ export async function exportPublicBlog() {
   <link rel="stylesheet" href="../subpage.css?v=shared1">
   <link rel="stylesheet" href="./article.css?v=shared1">
   <link rel="stylesheet" href="../reading.css">
+  <script type="module" src="../public-blog-client.mjs?v=shared1"></script>
 </head>
 <body>
   ${subpageHeader({ base: '../', active: 'blog' })}
@@ -173,6 +177,13 @@ export async function exportPublicBlog() {
         ${shelves.map(({ id, title }) => `<a href="#${id}">${title}</a>`).join('')}
       </nav>
     </header>
+    <div class="blog-index-toolbar">
+      <span>共 ${published.length} 篇专题</span>
+      <label for="blog-sort">排序</label>
+      <select id="blog-sort">
+        ${Object.entries(blogSortLabels.zh).map(([value, label]) => `<option value="${value}">${label}</option>`).join('')}
+      </select>
+    </div>
     <div class="blog-index-layout">
       ${shelves.map(shelf => renderShelf(shelf, publishedById)).join('\n')}
     </div>

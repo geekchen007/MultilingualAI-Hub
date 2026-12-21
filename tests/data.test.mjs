@@ -12,7 +12,7 @@ test('导入数据保留溯源、合法业务分类和唯一 ID', async () => {
     ids.add(item.id);
     assert.ok(safeUrl(item.url));
     assert.ok(item.categories.length && item.categories.every(id => categoryIds.includes(id)));
-    assert.match(item.sourceFile, /^(?:(daily|daily-papers)\/\d{4}\/\d{4}-\d{2}-\d{2}|local-history\/[a-f0-9]{16}|local-research\/overseas-products|chatgpt-cloud\/[a-z0-9-]+|online\/(arxiv|hub))\.json$/u);
+    assert.match(item.sourceFile, /^(?:(daily|daily-papers)\/\d{4}\/\d{4}-\d{2}-\d{2}|local-history\/[a-f0-9]{16}|local-research\/(?:overseas-products|product-briefs)|chatgpt-cloud\/[a-z0-9-]+|online\/(arxiv|hub))\.json$/u);
     assert.match(item.archivedOn, /^\d{4}-\d{2}-\d{2}$/u);
     if (item.date) assert.match(item.date, /^\d{4}-\d{2}-\d{2}$/u);
     if (item.kind === 'project' && !item.sourceFile.startsWith('chatgpt-cloud/')) {

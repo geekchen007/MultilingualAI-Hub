@@ -4,7 +4,7 @@
   "posts": [
     {
       "id": "field-notes-01",
-      "match": {},
+      "publishedAt": "2026-12-19",
       "titleZh": "多语言 ASR / TTS 技术调研报告（2023–2026）",
       "titleEn": "Multilingual ASR & TTS: A Technical Survey (2023–2026)",
       "categoryZh": "语音技术综述",
@@ -24,7 +24,7 @@
     },
     {
       "id": "field-notes-03",
-      "match": {},
+      "publishedAt": "2026-12-19",
       "titleZh": "多语言图像文字渲染技术综述",
       "titleEn": "A Review of Multilingual Text Rendering in Images",
       "categoryZh": "多模态综述",
@@ -44,7 +44,7 @@
     },
     {
       "id": "field-notes-05",
-      "match": {},
+      "publishedAt": "2026-12-19",
       "titleZh": "翻译模型核心技术",
       "titleEn": "Core Technologies Behind Translation Models",
       "categoryZh": "专题研究",
@@ -64,7 +64,7 @@
     },
     {
       "id": "field-notes-06",
-      "match": {},
+      "publishedAt": "2026-12-19",
       "titleZh": "翻译模型训练策略与数据工程调研",
       "titleEn": "Training Strategies & Data Engineering for Translation Models",
       "categoryZh": "专题研究",
@@ -84,7 +84,7 @@
     },
     {
       "id": "field-notes-07",
-      "match": {},
+      "publishedAt": "2026-12-19",
       "titleZh": "Qwen 与 Seed 类多语言大模型调研",
       "titleEn": "A Survey of Qwen- and Seed-Style Multilingual Models",
       "categoryZh": "模型综述",

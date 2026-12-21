@@ -2187,7 +2187,7 @@ dialog::backdrop {
 .blog-search input::placeholder { color: var(--atm-soft); }
 .blog-grid { display: grid; gap: 10px; }
 .blog-card.item-card { min-height: 0; padding: 16px 20px; --signal-color: var(--atm-blue); }
-.blog-card .item-title { margin: 5px 0; font-size: 18px; line-height: 1.5; }
+.blog-card .item-title { margin: 5px 0; font-size: 17px; line-height: 1.5; }
 .blog-card p { color: var(--atm-soft); margin: 0 0 8px; font-size: 14px; line-height: 1.65; }
 .blog-card-top, .blog-card-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 14px; color: var(--atm-soft); font-size: 12px; }
 .blog-card-top span:first-child { color: var(--atm-blue); font-weight: 650; }
