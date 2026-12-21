@@ -1,20 +1,21 @@
 [
   {
     "id": "product:google-translate-offline-live",
-    "title": "Google Translate：离线实时语音翻译有独立的语向限制",
-    "titleEn": "Google Translate: offline live translation has its own language-pair limits",
-    "summaryZh": "Android 版 Live Translate 支持耳机听译和面对面分屏。离线实时翻译需预下载语包，官方列出的设备为 Pixel 9、10、11，且仅开放部分英语互译方向。",
-    "summaryEn": "Android Live Translate supports headphone listening and face-to-face split screens. Offline live translation requires downloads and is limited to supported English language pairs on Pixel 9, 10 and 11 devices.",
+    "title": "Google Translate Live：后台持续与离线语向有不同限制",
+    "titleEn": "Google Translate Live: background continuity and offline translation have separate limits",
+    "summaryZh": "Android 版 Live Translate 支持耳机听译、面对面分屏，并可在切换应用或锁屏后继续。Conversation 模式仍要求轮流说话；离线翻译需预下载语包，目前仅限 Pixel 9、10、11 的部分英语语向。",
+    "summaryEn": "Android Live Translate supports headphone listening and face-to-face mode, and can continue when users switch apps or lock the screen. Conversation remains turn-based; offline translation requires downloads and is limited to selected English pairs on Pixel 9, 10 and 11 devices.",
     "productNotes": {
-      "zh": "旅行场景可在出发前检查设备、语向与语包，并提供断网预演。",
-      "en": "Before travel, check the device, language pair and downloads, and offer an offline rehearsal."
+      "zh": "分别标注后台连续性、轮次管理、重叠语音处理与离线语向，不把其中一项当作全双工证明。",
+      "en": "Report background continuity, turn management, overlapping-speech handling and offline language pairs separately; one capability does not prove full duplex."
     },
     "venue": "Google Translate",
     "url": "https://support.google.com/translate/answer/6142474?co=GENIE.Platform%3DAndroid&hl=en",
     "categories": [
-      "speech"
+      "speech",
+      "omni"
     ],
-    "archivedOn": "2026-11-27"
+    "archivedOn": "2026-12-21"
   },
   {
     "id": "product:google-translate-practice",
@@ -229,23 +230,5 @@
     ],
     "archivedOn": "2026-12-21",
     "date": "2026-01-01"
-  },
-  {
-    "id": "product:google-translate-background-live-2026-12-21",
-    "title": "Google Translate Live：后台持续不等于全双工",
-    "titleEn": "Google Translate Live: background continuity is not full-duplex conversation",
-    "summaryZh": "Android 帮助说明，Live 翻译会话在切换应用、最小化或锁屏后可以继续；Conversation 模式仍要求交谈双方轮流说话。后台持续与同时收发语音是不同能力。",
-    "summaryEn": "Google's Android help says Live Translate can continue when users switch apps, minimize the app or lock the screen. Conversation mode still expects speakers to take turns, separating background continuity from simultaneous two-way speech.",
-    "productNotes": {
-      "zh": "产品与评测应分别标明后台连续性、轮次管理和重叠语音处理，不把其中一项当作全双工证明。",
-      "en": "Report background continuity, turn management and overlapping-speech handling separately; one capability does not prove full duplex."
-    },
-    "venue": "Google Translate",
-    "url": "https://support.google.com/translate/answer/6142474?co=GENIE.Platform%3DAndroid&hl=en",
-    "categories": [
-      "speech",
-      "omni"
-    ],
-    "archivedOn": "2026-12-21"
   }
 ]
