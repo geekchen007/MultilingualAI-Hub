@@ -426,5 +426,61 @@
       "omni"
     ],
     "archivedOn": "2026-12-21"
+  },
+  {
+    "id": "product:inworld-realtime-stt-turn-detection",
+    "title": "Inworld Realtime STT-1.5：把轮次结束纳入流式识别评估",
+    "titleEn": "Inworld Realtime STT-1.5: evaluate turn endings alongside streaming ASR",
+    "summaryZh": "12 月 20 日早报援引 Inworld 12 月 17 日发布材料：Realtime STT-1.5 接入原有 API，配合 SAVA 做语音活动和轮次检测。厂商分别报告了英语会话与 FLEURS 流式结果，尚缺阿英、泰英混说验证。",
+    "summaryEn": "The December 20 briefing cites Inworld’s December 17 announcement. Realtime STT-1.5 works with the existing API and uses SAVA for speech activity and turn detection. Vendor results cover separate conversational English and FLEURS tests. Arabic–English and Thai–English code-switching remain unverified.",
+    "productNotes": {
+      "zh": "对实时翻译，固定误截断率后比较轮末检测 P95 延迟，并单独记录首段译文提交时间。",
+      "en": "For live translation, compare P95 end-of-turn detection latency at the same false cutoff rate, then measure time to the first committed translation separately."
+    },
+    "venue": "Inworld",
+    "url": "https://chatgpt.com/share/6b28b10c-f570-83eb-a18b-39c68fc04116",
+    "categories": [
+      "asr",
+      "omni",
+      "speech"
+    ],
+    "archivedOn": "2026-12-21",
+    "date": "2026-12-17"
+  },
+  {
+    "id": "product:papago-arabic-translation-launch",
+    "title": "Papago 阿语上线回顾：同时验证译文和从右到左的交互",
+    "titleEn": "Papago Arabic rollout: validate translation and right-to-left interactions",
+    "summaryZh": "早报援引 NAVER 2024 年 2 月 1 日公告：Papago 当时上线阿语文本、语音和对话翻译，图像翻译仍为后续计划。公告引用的 1 月活跃用户数反映上线前的全产品规模。",
+    "summaryEn": "The briefing cites NAVER’s February 1, 2024 announcement of Arabic text, voice, and conversation translation in Papago. Image translation was still planned at the time. The announcement’s January active-user figure covers the full product before the Arabic launch.",
+    "productNotes": {
+      "zh": "验收菜单、问路和订房时，一起核对阿语读序、数字与电话号码方向，以及对话两侧切换。",
+      "en": "When testing menus, directions, and bookings, check Arabic reading order, number and phone formatting, and switching between conversation sides."
+    },
+    "venue": "NAVER Papago",
+    "url": "https://chatgpt.com/share/6b28b10c-f570-83eb-a18b-39c68fc04116#:~:text=Papago%EF%BC%8C2016%E2%80%942024",
+    "categories": [
+      "speech",
+      "text"
+    ],
+    "archivedOn": "2026-12-21"
+  },
+  {
+    "id": "product:google-assistant-india-language-switch",
+    "title": "Google Assistant 印度案例：用语音切换助手语种",
+    "titleEn": "Google Assistant in India: switch the assistant language by voice",
+    "summaryZh": "2019 年 Google 宣布印度用户可直接用语音让 Assistant 切换到印地语。早报将它作为本地语言入口的历史案例，重点在于降低切换成本。",
+    "summaryEn": "In 2019 Google announced that users in India could ask Assistant to switch to Hindi by voice. The briefing uses it as a historical example of reducing friction at the point of language selection.",
+    "productNotes": {
+      "zh": "设计允许助手与系统使用不同语种。用本地语言首次完成任务的比例及一周内复用率评估入口效果。",
+      "en": "Allow the assistant and device interface to use different languages. Evaluate the design using first-task completion in the local language and reuse within a week."
+    },
+    "venue": "Google Assistant",
+    "url": "https://blog.google/company-news/inside-google/around-the-globe/google-asia/more-accessible-internet-india/",
+    "categories": [
+      "asr",
+      "omni"
+    ],
+    "archivedOn": "2026-12-21"
   }
 ]
