@@ -230,5 +230,96 @@
     ],
     "archivedOn": "2026-12-21",
     "date": "2026-01-01"
+  },
+  {
+    "id": "product:typeless-multiple-translation-targets-2026-12-21",
+    "title": "Typeless：语音输入可预设多个翻译目标语",
+    "titleEn": "Typeless: voice dictation can switch among preset translation targets",
+    "summaryZh": "Typeless Android v2.0.0 允许预设多个目标语，并在键盘里长按说话按钮、上滑选择语向。说完后插入译文，属于语音输入翻译，不是持续双向同传。",
+    "summaryEn": "Typeless Android v2.0.0 lets users preset multiple target languages and select one by holding the keyboard's Speak button and swiping up. The translation is inserted after speech ends; this is dictation translation, not continuous two-way interpreting.",
+    "productNotes": {
+      "zh": "把常用目标语预设与单次语向切换放在输入过程内，并清楚区分语音输入翻译和持续对话翻译。",
+      "en": "Place target-language presets and per-turn switching inside the input flow, while distinguishing dictation translation from continuous conversation translation."
+    },
+    "venue": "Typeless",
+    "url": "https://www.typeless.com/help/release-notes/android/set-multiple-target-languages",
+    "categories": [
+      "speech",
+      "text"
+    ],
+    "archivedOn": "2026-12-21",
+    "date": "2026-07-08"
+  },
+  {
+    "id": "product:deepl-pptx-image-exclusions-2026-12-21",
+    "title": "DeepL API：嵌入图像排除选项仅支持 PPTX",
+    "titleEn": "DeepL API: embedded-image exclusion is limited to PPTX",
+    "summaryZh": "DeepL 文档翻译 API 可按图像内容类型跳过部分嵌入图像，但官方文档注明该参数只适用于 PPTX。此选项不能外推为 PDF、Excel 或任意图片区域都能锁定不译。",
+    "summaryEn": "DeepL's document translation API can suppress selected embedded image types, but its documentation says this option supports PPTX only. It should not be generalized to PDF, Excel or arbitrary image regions.",
+    "productNotes": {
+      "zh": "文件处理功能需按格式分别展示覆盖与排除规则，避免把一种格式的接口能力写成全格式承诺。",
+      "en": "Show coverage and exclusion rules per file format instead of extending one format's API capability to every document type."
+    },
+    "venue": "DeepL",
+    "url": "https://developers.deepl.com/api-reference/document/upload-and-translate-a-document",
+    "categories": [
+      "text",
+      "image"
+    ],
+    "archivedOn": "2026-12-21"
+  },
+  {
+    "id": "product:livekit-confirmed-audio-playback-2026-12-21",
+    "title": "LiveKit：已捕获音频不代表远端已经播放",
+    "titleEn": "LiveKit: captured audio does not confirm remote playback",
+    "summaryZh": "LiveKit Agents 的语音输出接口默认在捕获首个音频帧时触发 playbackStarted；启用 waitPlaybackStart 后，事件会等远端参与者发出播放开始 RPC。两种状态代表不同的播放确认边界。",
+    "summaryEn": "LiveKit Agents' voice output API fires playbackStarted when the first audio frame is captured by default. With waitPlaybackStart enabled, it waits for a playback-start RPC from the remote participant. These signals represent different playback-confirmation boundaries.",
+    "productNotes": {
+      "zh": "实时语音交互需分别记录生成、发送、远端开始播放和用户确认，不能把服务端首帧当作用户已听到。",
+      "en": "Track generation, transmission, remote playout start and user confirmation separately; a server-side first frame does not mean the user has heard it."
+    },
+    "venue": "LiveKit Agents",
+    "url": "https://docs.livekit.io/reference/agents-js/interfaces/agents.voice.DataStreamAudioOutputOptions.html",
+    "categories": [
+      "omni",
+      "tts"
+    ],
+    "archivedOn": "2026-12-21"
+  },
+  {
+    "id": "product:google-photos-ask-button-2026-12-21",
+    "title": "Google Photos Ask：从当前照片继续追问",
+    "titleEn": "Google Photos Ask: follow up from the photo currently in view",
+    "summaryZh": "Google Photos 的 Ask 按钮可围绕当前照片发起对话，先给简短说明，再通过 Tell me more 深入追问。Google 2026 年 2 月的文章称该按钮当时向美国符合条件的 iOS 和 Android 用户开放。",
+    "summaryEn": "Google Photos' Ask button starts a conversation about the photo currently in view, offering a short explanation and a Tell me more follow-up. Google's February 2026 article said it was available to eligible iOS and Android users in the U.S.",
+    "productNotes": {
+      "zh": "让用户从当前图像上下文进入追问，并在入口处说明账号和地区资格。",
+      "en": "Let users ask follow-up questions from the image they are viewing, and disclose account and regional eligibility at entry."
+    },
+    "venue": "Google Photos",
+    "url": "https://blog.google/products-and-platforms/products/photos/ask-button-ask-photos-tips/",
+    "categories": [
+      "image"
+    ],
+    "archivedOn": "2026-12-21",
+    "date": "2026-02-10"
+  },
+  {
+    "id": "product:apple-camera-translation-freeze-2026-12-21",
+    "title": "Apple Translate：冻结相机译图后可放大和操作译文",
+    "titleEn": "Apple Translate: freeze a live camera translation, zoom in and act on text",
+    "summaryZh": "iPhone Translate 可实时叠加相机译文；拍照冻结后可切换语种、放大查看译文，并点选译文复制、保存或播放。图像翻译可用语种仍取决于系统支持列表。",
+    "summaryEn": "iPhone Translate overlays translations in the live camera view. After freezing the image, users can switch languages, zoom in and tap translated text to copy, save or play it. Image translation still depends on supported-language availability.",
+    "productNotes": {
+      "zh": "把实时预览和冻结后的校对操作连起来，保留放大、点选和听读等逐段处理入口。",
+      "en": "Connect the live preview to post-capture review, retaining zoom, tap-to-select and listen actions for individual segments."
+    },
+    "venue": "Apple Translate",
+    "url": "https://support.apple.com/en-mide/guide/iphone/iphea8b95631/27/ios/27",
+    "categories": [
+      "image",
+      "text"
+    ],
+    "archivedOn": "2026-12-21"
   }
 ]
