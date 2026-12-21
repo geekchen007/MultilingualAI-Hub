@@ -321,5 +321,110 @@
       "text"
     ],
     "archivedOn": "2026-12-21"
+  },
+  {
+    "id": "product:speak-improve-scoring",
+    "title": "Speak & Improve：口语评分与忠实转写分开",
+    "titleEn": "Speak & Improve: separate practice scores from faithful transcripts",
+    "summaryZh": "官方将自动评分定位为英语学习者的练习参考。它使用学习者语音训练，可能误判流利母语者，分数也不能作为正式考试成绩。",
+    "summaryEn": "The official help page describes its automated score as guidance for English learners. The system was trained on learner speech, can misjudge fluent native speakers, and does not provide a formal exam result.",
+    "productNotes": {
+      "zh": "回听时保留实际说出的内容，将纠错和评分放在独立区域，分别评估转写准确率与建议质量。",
+      "en": "Keep the words actually spoken available for review. Present corrections separately and evaluate transcription accuracy and feedback quality independently."
+    },
+    "venue": "Speak & Improve",
+    "url": "https://help.writeandimprove.com/en/articles/4397300-about-your-speak-improve-scores",
+    "categories": [
+      "asr",
+      "omni"
+    ],
+    "archivedOn": "2026-12-21"
+  },
+  {
+    "id": "product:google-photos-offline-originals",
+    "title": "Google Photos：清理本地副本后，离线无法查看原图",
+    "titleEn": "Google Photos: originals removed from the device are unavailable offline",
+    "summaryZh": "Android 端的释放空间功能会移除已备份媒体的本地副本。移除后仍可联网访问，但离线无法查看。",
+    "summaryEn": "Free up space on Android removes local copies of backed-up media. Removed items remain accessible online but are unavailable offline.",
+    "productNotes": {
+      "zh": "照片问答可标明原图是否能打开。仅能检索摘要时，将摘要回答与原图核验区别显示。",
+      "en": "Show whether the original is available when answering questions about a photo. Distinguish answers based on a stored summary from answers checked against the image."
+    },
+    "venue": "Google Photos",
+    "url": "https://support.google.com/photos/answer/6128843",
+    "categories": [
+      "image",
+      "omni"
+    ],
+    "archivedOn": "2026-12-21"
+  },
+  {
+    "id": "product:vasco-q1-outbound-call-translation",
+    "title": "Vasco Q1：通话内双向翻译，仅支持拨出",
+    "titleEn": "Vasco Q1: two-way translation during outgoing calls",
+    "summaryZh": "美国官方产品页显示，拨号前选择对方语种，接通后向对方播放翻译提示。通话内双方都能听译文，设备不接收来电。",
+    "summaryEn": "The US product page shows that callers select the other party’s language before dialing and that the recipient hears an announcement. Both parties hear translations during the call, and the device only supports outgoing calls.",
+    "productNotes": {
+      "zh": "功能卡分别标明可拨打地区、验证号码覆盖、语种和回拨限制，方便用户出行前判断可用性。",
+      "en": "List destination coverage, verification number eligibility, supported languages, and callback limits separately so users can plan before traveling."
+    },
+    "venue": "Vasco Electronics",
+    "url": "https://vasco-translator.com/call-translator",
+    "categories": [
+      "speech"
+    ],
+    "archivedOn": "2026-12-21"
+  },
+  {
+    "id": "product:google-chirp3-diarization",
+    "title": "Google Cloud Chirp 3：说话人分离随接口而异",
+    "titleEn": "Google Cloud Chirp 3: speaker diarization depends on the API method",
+    "summaryZh": "Google Cloud 当前文档明确，Chirp 3 的说话人分离适用于受支持语种的 Recognize 和 BatchRecognize。StreamingRecognize 不提供该能力。",
+    "summaryEn": "Google Cloud documents diarization for supported locales with Recognize and BatchRecognize. StreamingRecognize does not offer it.",
+    "productNotes": {
+      "zh": "跨语言会议字幕应分别标出实时转写和事后说话人归属。评测时将接口、区域及语种作为独立维度。",
+      "en": "Label live transcription and post-session speaker attribution separately. Track API method, region, and locale as distinct evaluation dimensions."
+    },
+    "venue": "Google Cloud",
+    "url": "https://docs.cloud.google.com/speech-to-text/docs/models/chirp-3",
+    "categories": [
+      "asr"
+    ],
+    "archivedOn": "2026-12-21"
+  },
+  {
+    "id": "product:pixel-media-live-translate",
+    "title": "Google Pixel：媒体译音取决于机型和应用",
+    "titleEn": "Google Pixel: translated media audio depends on the device and app",
+    "summaryZh": "Google 帮助页将媒体实时译音列为 Pixel 11 系列功能，适用于 YouTube 等部分应用。播放时从屏幕顶部的按钮选择目标语。",
+    "summaryEn": "Google’s help page lists real-time translated media audio for the Pixel 11 family in supported apps such as YouTube. Users choose the target language from a button at the top of the screen during playback.",
+    "productNotes": {
+      "zh": "在播放入口说明当前应用能否译音，并保留回到原声或切换字幕的路径。",
+      "en": "Show app eligibility at playback and offer a clear path back to original audio or captions."
+    },
+    "venue": "Google Pixel",
+    "url": "https://support.google.com/pixelphone/answer/11209263",
+    "categories": [
+      "speech"
+    ],
+    "archivedOn": "2026-12-21"
+  },
+  {
+    "id": "product:meralion-asr-audio-window",
+    "title": "MERaLiON-2：转写和通用音频理解采用不同输入窗口",
+    "titleEn": "MERaLiON-2: ASR and general audio understanding use different input windows",
+    "summaryZh": "MERaLiON-2-10B-ASR 模型卡对 16 kHz 音频建议转写最长 30 秒，通用语音及音频理解最长 300 秒。这是输入建议，流式能力需单独验证。",
+    "summaryEn": "The MERaLiON-2-10B-ASR model card recommends up to 30 seconds of 16 kHz audio for ASR and up to 300 seconds for general speech and audio understanding. Streaming support requires a separate evaluation.",
+    "productNotes": {
+      "zh": "长课堂或会议录音可先评估分段转写，单独统计跨段断句、专名和混说片段的错误。",
+      "en": "For long recordings, evaluate segmented transcription and track boundary, named-entity, and code-switching errors separately."
+    },
+    "venue": "MERaLiON",
+    "url": "https://huggingface.co/MERaLiON/MERaLiON-2-10B-ASR",
+    "categories": [
+      "asr",
+      "omni"
+    ],
+    "archivedOn": "2026-12-21"
   }
 ]
