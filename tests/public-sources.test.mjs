@@ -1,0 +1,26 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { parseNewsFeed, selectNewItems } from '../scripts/public-sources.mjs';
+
+test('RSS keeps relevant, dated news and rejects unsafe links', () => {
+  const item = (title, url, date) => `<item><title>${title}</title><link>${url}</link>
+    <description><![CDATA[<p>A public release.</p>]]></description><pubDate>${date}</pubDate></item>`;
+  const date = 'Mon, 21 Dec 2026 14:00:00 GMT';
+  const xml = `<rss><channel>
+    ${item('<![CDATA[New multilingual text-to-speech model]]>', 'https://example.org/new#notes', date)}
+    ${item('New text-to-speech model', 'javascript:alert(1)', date)}
+    ${item('New text-to-speech model', 'https://example.org/future', 'Thu, 31 Dec 2026 00:00:00 GMT')}
+    ${item('Unrelated release', 'https://example.org/unrelated', date)}
+  </channel></rss>`;
+  const news = parseNewsFeed(xml, 'Official News', '2026-12-22T00:00:00Z');
+  assert.equal(news.length, 1);
+  assert.equal(news[0].url, 'https://example.org/new');
+  assert.equal(news[0].summaryEn, 'A public release.');
+  assert.deepEqual(news[0].categories, ['tts']);
+});
+
+test('existing items and duplicates do not consume the collection limit', () => {
+  const items = Array.from({ length: 6 }, (_, id) => ({ id, title: `Item ${id}` }));
+  assert.deepEqual(selectNewItems(items.slice(0, 2), [items[0], items[2], items[2], ...items.slice(3)], 3),
+    items.slice(2, 5));
+});

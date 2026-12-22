@@ -1,7 +1,8 @@
 import { readFile } from 'node:fs/promises';
-import { safeUrl, uniqueItems } from '../core.mjs';
+import { classify, safeUrl, uniqueItems } from '../core.mjs';
 import { parseArxivFeed } from './paper-sources.mjs';
 import { writePublicSnapshot } from './public-snapshot.mjs';
+import { newsFeeds, parseNewsFeed, selectNewItems } from './public-sources.mjs';
 
 const archive = new URL('../.local/public-site/data/content.json', import.meta.url);
 const curatedFile = new URL('../data/public-selected.json', import.meta.url);
@@ -9,11 +10,22 @@ const archiveUrl = process.env.PUBLIC_ARCHIVE_URL
   || 'https://geekchen007.github.io/MultilingualAI-Hub/data/content.json';
 const now = new Date().toISOString();
 const headers = { 'User-Agent': 'Multilingual-Intelligence-Foresight-System' };
+const githubHeaders = { ...headers, Accept: 'application/vnd.github+json' };
+if (process.env.PUBLIC_GITHUB_TOKEN) githubHeaders.Authorization = `Bearer ${process.env.PUBLIC_GITHUB_TOKEN}`;
 
 async function request(url, requestHeaders = headers) {
   const response = await fetch(url, { headers: requestHeaders, signal: AbortSignal.timeout(18000) });
   if (!response.ok) throw new Error(`HTTP ${response.status} for ${new URL(url).hostname}`);
   return response;
+}
+
+async function collect(label, load) {
+  try {
+    return await load();
+  } catch (error) {
+    console.warn(`${label}: ${error.message}`);
+    return [];
+  }
 }
 
 const [base, curated, current] = await Promise.all([
@@ -24,6 +36,24 @@ const [base, curated, current] = await Promise.all([
 if (!Array.isArray(current.items) || !current.items.length) {
   throw new Error('Current public snapshot is incomplete. Keeping the deployed site.');
 }
+
+const external = Promise.all([
+  Promise.all(newsFeeds.map(([source, url]) => collect(source, async () => {
+    const xml = await (await request(url)).text();
+    if (!xml.includes('<rss')) throw new Error('Unexpected RSS feed');
+    return parseNewsFeed(xml, source, now);
+  }))),
+  Promise.all(['"speech recognition"', '"text-to-speech"', '"machine translation"'].map(topic =>
+    collect(`GitHub search ${topic}`, async () => {
+      const recent = new Date(Date.parse(now) - 90 * 86400000).toISOString().slice(0, 10);
+      const params = new URLSearchParams({
+        q: `multilingual ${topic} in:name,description,topics is:public archived:false fork:false stars:>=5 pushed:>=${recent}`,
+        sort: 'updated', per_page: '20',
+      });
+      const { items } = await (await request(`https://api.github.com/search/repositories?${params}`, githubHeaders)).json();
+      return items;
+    }))),
+]);
 
 let discovered = [];
 let arxivOk = false;
@@ -45,17 +75,34 @@ try {
 
 const carried = [...current.items, ...base.items].filter(item =>
   ['online', 'hub'].includes(item.collection) && safeUrl(item.url));
-const papers = uniqueItems([
+const priorPapers = uniqueItems([
   ...curated.items.map(item => ({ ...item, curated: true })),
   ...carried.filter(item => item.kind === 'paper'),
-  ...discovered,
 ]);
+const newPapers = selectNewItems(priorPapers, discovered, 4);
+const papers = [...priorPapers, ...newPapers];
 const projects = new Map();
 for (const item of carried.filter(item => item.kind === 'project')) {
   if (item.repository) {
     const key = item.repository.toLowerCase();
     if (!projects.has(key)) projects.set(key, item);
   }
+}
+const existingProjectKeys = new Set(projects.keys());
+const [newsResults, searchResults] = await external;
+for (const repo of searchResults.flat()) {
+  if (repo.private !== false || !/^[\w.-]+\/[\w.-]+$/u.test(repo.full_name || '')) continue;
+  const repository = repo.full_name;
+  const key = repository.toLowerCase();
+  const summaryEn = typeof repo.description === 'string' ? repo.description : '';
+  const categories = classify(`${repository.replace(/[-_]/gu, ' ')} ${summaryEn} ${(repo.topics || []).join(' ').replace(/-/gu, ' ')}`);
+  if (projects.has(key) || !categories.length) continue;
+  const url = `https://github.com/${repository}`;
+  projects.set(key, {
+    id: `project:${repository}`, kind: 'project', title: repository.split('/')[1],
+    titleEn: repository, repository, url, codeUrl: url, categories, summaryEn,
+    collection: 'online', addedAt: now, date: repo.created_at?.slice(0, 10), venue: 'GitHub',
+  });
 }
 for (const paper of papers) {
   if (!paper.repository || !/^[\w.-]+\/[\w.-]+$/u.test(paper.repository)) continue;
@@ -74,11 +121,13 @@ for (const paper of papers) {
   });
 }
 
+const newProjectKeys = [...projects.keys()].filter(key => !existingProjectKeys.has(key)).slice(0, 3);
+for (const key of projects.keys()) {
+  if (!existingProjectKeys.has(key) && !newProjectKeys.includes(key)) projects.delete(key);
+}
 const pending = [...projects.values()].filter(item => /^[\w.-]+\/[\w.-]+$/u.test(item.repository))
   .sort((a, b) => (Date.parse(a.github?.observedAt) || 0) - (Date.parse(b.github?.observedAt) || 0))
   .slice(0, 32);
-const githubHeaders = { ...headers, Accept: 'application/vnd.github+json' };
-if (process.env.PUBLIC_GITHUB_TOKEN) githubHeaders.Authorization = `Bearer ${process.env.PUBLIC_GITHUB_TOKEN}`;
 let updated = 0;
 for (let offset = 0; offset < pending.length; offset += 6) {
   await Promise.all(pending.slice(offset, offset + 6).map(async project => {
@@ -104,14 +153,22 @@ for (const paper of papers) {
   const github = metrics.get(paper.repository?.toLowerCase());
   if (github) paper.github = github;
 }
-const news = uniqueItems([
+const priorNews = uniqueItems([
   ...base.items.filter(item => item.kind === 'news' && item.collection === 'product' && safeUrl(item.url)),
   ...carried.filter(item => item.kind === 'news'),
 ]);
+const newNews = selectNewItems(priorNews, newsResults.flat().sort((a, b) => b.date.localeCompare(a.date)), 3);
+const news = [...priorNews, ...newNews];
+const added = {
+  papers: newPapers.length,
+  projects: knownProjects.filter(item => !existingProjectKeys.has(item.repository.toLowerCase())).length,
+  news: newNews.length,
+};
+if (!arxivOk && !updated && !newNews.length) throw new Error('Public sources failed. Keeping the deployed site.');
 await writePublicSnapshot({
   ...base, generatedAt: now,
-  update: { arxivSucceeded: arxivOk, projectsRefreshed: updated },
+  update: { arxivSucceeded: arxivOk, projectsRefreshed: updated, added },
   items: [...papers, ...knownProjects, ...news],
 });
 console.log(`Selected: ${curated.items.length}; arXiv candidates: ${discovered.length}; GitHub metrics refreshed: ${updated}; total: ${papers.length + knownProjects.length + news.length}`);
-if (!arxivOk && !updated) throw new Error('Both public sources failed. Keeping the deployed site.');
+console.log(`New items: ${added.papers} papers, ${added.projects} projects, ${added.news} news`);
