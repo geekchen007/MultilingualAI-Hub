@@ -529,7 +529,8 @@ function render() {
     <a class="skip-link" href="${analysisView ? '#paper-analysis' : '#results'}">${T('skip')}</a>
     <header class="header"><a class="brand" href="#overview"><span class="brand-mark">MFI</span><span>${T('brand')}${locale === 'zh' ? '<span class="brand-en">MULTILINGUAL FRONTIER INSIGHTS</span>' : ''}</span></a>
       <nav class="top-nav" aria-label="${T('research')}">${views.map(view => `<a href="${view === 'blog' ? blogHref : `#${view}`}" ${state.view === view ? 'class="active" aria-current="page"' : ''}>${T(view)}</a>`).join('')}</nav>
-      <div class="header-end"><button class="theme-toggle" type="button" data-theme-toggle aria-label="${theme === 'light' ? (locale === 'zh' ? '切换到暗色主题' : 'Switch to dark theme') : (locale === 'zh' ? '切换到浅色主题' : 'Switch to light theme')}">${icon(theme === 'light' ? 'moon' : 'sun')}<span>${theme === 'light' ? (locale === 'zh' ? '暗色' : 'Dark') : (locale === 'zh' ? '浅色' : 'Light')}</span></button><button class="command-trigger" type="button" data-command aria-label="${T('searchLabel')}">${icon('search')}<span>${T('searchLabel')}</span><kbd>/</kbd></button><label class="sr-only" for="language">${T('language')}</label><select id="language" class="language-select"><option value="zh" ${locale === 'zh' ? 'selected' : ''}>中文</option><option value="en" ${locale === 'en' ? 'selected' : ''}>English</option></select><button class="icon-button menu-toggle" id="menu-toggle" aria-label="${T('menu')}" aria-expanded="false">${icon('menu')}</button></div>
+      <form class="command-trigger" id="header-search-form" role="search"><button type="submit" aria-label="${T('searchLabel')}">${icon('search')}</button><input id="header-search" type="search" aria-label="${T('searchLabel')}" placeholder="${T('searchLabel')}" value="${esc(state.view === 'blog' ? blogState.query : state.query)}"><kbd aria-hidden="true">/</kbd></form>
+      <div class="header-end"><button class="theme-toggle" type="button" data-theme-toggle aria-label="${theme === 'light' ? (locale === 'zh' ? '切换到暗色主题' : 'Switch to dark theme') : (locale === 'zh' ? '切换到浅色主题' : 'Switch to light theme')}">${icon(theme === 'light' ? 'moon' : 'sun')}<span>${theme === 'light' ? (locale === 'zh' ? '暗色' : 'Dark') : (locale === 'zh' ? '浅色' : 'Light')}</span></button><label class="sr-only" for="language">${T('language')}</label><select id="language" class="language-select"><option value="zh" ${locale === 'zh' ? 'selected' : ''}>中文</option><option value="en" ${locale === 'en' ? 'selected' : ''}>English</option></select><button class="icon-button menu-toggle" id="menu-toggle" aria-label="${T('menu')}" aria-expanded="false">${icon('menu')}</button></div>
     </header>
       <div class="layout"><aside class="sidebar" id="sidebar"><div class="sidebar-label">${T('research')}<span>RESEARCH</span></div><nav aria-label="${T('research')}">${[{ id: 'all', color: '#3ed8c4' }, ...categories].map(category => `<button class="category-button ${state.category === category.id ? 'active' : ''}" data-category="${category.id}" aria-pressed="${state.category === category.id}" title="${category.id === 'all' ? T('allDirections') : D(category.id)}"><span class="category-icon" style="--category-color:${category.color}">${icon(category.id === 'all' ? 'grid' : category.id)}</span><span>${category.id === 'all' ? T('allDirections') : D(category.id)}</span><span class="nav-count">${countDirection(category.id)}</span></button>`).join('')}</nav>
       <div class="sidebar-divider"></div><a class="saved-nav ${state.view === 'news' ? 'active' : ''}" href="#news">${icon('news')}<span>${T('news')}</span><span>${activeItems().filter(item => item.kind === 'news' && item.collection !== 'product').length}</span></a><a class="saved-nav ${state.view === 'insights' ? 'active' : ''}" href="#insights">${icon('news')}<span>${T('insights')}</span><span>${activeItems().filter(item => item.collection === 'product').length}</span></a><a class="saved-nav ranking-nav ${state.view === 'ranking' ? 'active' : ''}" href="#ranking">${icon('hot')}<span>${T('ranking')}</span><span>${activeItems().length}</span></a><a class="saved-nav ${state.view === 'blog' ? 'active' : ''}" href="${blogHref}">${icon('book')}<span>${T('blog')}</span><span>${blogPosts.length}</span></a>${(publicSite ? ['saved'] : ['saved', 'trash']).map(view => `<a class="saved-nav ${state.view === view ? 'active' : ''}" href="#${view}" title="${T(view)}">${icon(view === 'saved' ? 'save' : 'trash')}<span>${T(view)}</span><span>${view === 'saved' ? activeItems().filter(item => library.saved.includes(item.id)).length : content.items.filter(item => library.deleted[item.id]).length}</span></a>`).join('')}
@@ -679,8 +680,32 @@ async function cite(id) {
 function filterChanged() { state.page = 1; selected.clear(); renderResults(); }
 
 document.addEventListener('input', event => {
-  if (event.target.id === 'search') { state.query = event.target.value; filterChanged(); }
-  if (event.target.id === 'blog-search') { blogState.query = event.target.value; updateBlogResults(); }
+  const input = event.target;
+  const top = $('#header-search');
+  if (!top || !['header-search', 'search', 'blog-search'].includes(input.id)) return;
+  const search = $(state.view === 'blog' ? '#blog-search' : '#search');
+  if (!search || extraViews.includes(state.view)) return;
+  top.value = search.value = input.value;
+  if (state.view === 'blog') { blogState.query = input.value; updateBlogResults(); }
+  else { state.query = input.value; filterChanged(); }
+});
+
+document.addEventListener('submit', event => {
+  if (event.target.id !== 'header-search-form') return;
+  event.preventDefault();
+  const query = $('#header-search').value.trim();
+  if (extraViews.includes(state.view) || (state.view === 'blog' && !$('#blog-search'))) {
+    const params = new URLSearchParams(query ? { q: query } : {});
+    history.replaceState(null, '', `#overview${params.size ? `?${params}` : ''}`);
+    readRoute();
+    selected.clear();
+    render();
+  } else {
+    $('#header-search').dispatchEvent(new Event('input', { bubbles: true }));
+  }
+  const results = $(state.view === 'blog' ? '#blog-content' : '#results');
+  results.focus({ preventScroll: true });
+  results.scrollIntoView({ block: 'start' });
 });
 document.addEventListener('change', async event => {
   if (event.target.id === 'trend-days') {
@@ -745,14 +770,6 @@ document.addEventListener('click', async event => {
     $(state.view === 'blog' ? '#blog-content' : '#results')?.focus();
     return;
   }
-  if (target.hasAttribute('data-command')) {
-    const search = $(state.view === 'blog' ? '#blog-search' : '#search');
-    if (search) {
-      search.focus({ preventScroll: true });
-      search.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-    }
-    return;
-  }
   if (target.hasAttribute('data-theme-toggle')) {
     applyTheme(theme === 'light' ? 'dark' : 'light');
     try { localStorage.setItem('lingua-theme', theme); } catch { /* The active theme still changes. */ }
@@ -801,7 +818,7 @@ document.addEventListener('click', async event => {
   }
 });
 document.addEventListener('keydown', event => {
-  const search = $(state.view === 'blog' ? '#blog-search' : '#search');
+  const search = $('#header-search');
   if (search && event.key === '/' && !['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName) && !$('#detail-dialog')?.open) { event.preventDefault(); search.focus(); }
   if (event.key === 'Escape') { $('#sidebar')?.classList.remove('open'); $('#menu-toggle')?.setAttribute('aria-expanded', 'false'); openItemId = null; }
 });

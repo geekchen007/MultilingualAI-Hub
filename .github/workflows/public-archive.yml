@@ -8,6 +8,8 @@ on:
       - 'scripts/update-public.mjs'
       - 'scripts/public-sources.mjs'
       - 'app.mjs'
+      - 'index.html'
+      - 'observatory.css'
       - 'browser-saved.mjs'
       - 'i18n.mjs'
       - 'scripts/export-public.mjs'

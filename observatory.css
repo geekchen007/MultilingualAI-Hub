@@ -161,7 +161,7 @@ select option {
   align-items: center;
   width: clamp(168px, 19vw, 284px);
   height: 38px;
-  margin-right: 4px;
+  margin-left: auto;
   padding: 0 9px 0 12px;
   gap: 9px;
   border: 1px solid var(--line);
@@ -172,10 +172,22 @@ select option {
   transition: border-color 180ms ease, background 180ms ease, color 180ms ease;
 }
 
-.command-trigger:hover {
+.command-trigger + .header-end {
+  margin-left: 0;
+}
+
+.command-trigger:hover,
+.command-trigger:focus-within {
   border-color: rgba(62, 216, 196, 0.42);
   background: rgba(16, 42, 52, 0.9);
   color: var(--soft);
+}
+
+.command-trigger button {
+  display: grid;
+  place-items: center;
+  padding: 4px 0;
+  flex-shrink: 0;
 }
 
 .command-trigger svg {
@@ -184,12 +196,13 @@ select option {
   color: var(--sonar);
 }
 
-.command-trigger span {
+.command-trigger input {
+  width: 100%;
   min-width: 0;
-  overflow: hidden;
+  border: 0;
+  background: transparent;
+  color: inherit;
   font-size: 12px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .command-trigger kbd {
@@ -1761,12 +1774,9 @@ dialog::backdrop {
   }
 
   .command-trigger {
-    width: 38px;
-    justify-content: center;
-    padding: 0;
+    width: 136px;
   }
 
-  .command-trigger span,
   .command-trigger kbd {
     display: none;
   }
@@ -1843,7 +1853,6 @@ dialog::backdrop {
     gap: 4px;
   }
 
-  .command-trigger,
   .language-select {
     width: 38px;
     min-width: 38px;
@@ -2247,6 +2256,22 @@ dialog::backdrop {
   .brand { font-size: clamp(15px, 4vw, 20px); }
   .brand-en { font-size: 7px; letter-spacing: .3px; }
   .blog-article-body { font-size: 15px; }
+}
+
+@media (761px <= width <= 1050px) {
+  .header:has(.command-trigger) { gap: 12px; padding-inline: 16px; }
+  .header:has(.command-trigger) .brand { min-width: 0; }
+  .header:has(.command-trigger) .top-nav { gap: 10px; }
+}
+
+#blog-content { scroll-margin-top: 96px; }
+
+@media (max-width: 760px) {
+  .header:has(.command-trigger) { height: 140px; padding-bottom: 8px; }
+  .command-trigger { grid-area: 3 / 1 / 4 / -1; width: 100%; margin: 0; }
+  .command-trigger input { font-size: 16px; }
+  .header:has(.command-trigger) + .layout .sidebar { top: 140px; height: calc(100dvh - 140px); }
+  #results, #blog-content, .technology-map { scroll-margin-top: 152px; }
 }
 .global-atlas {
   --atlas-ink: #ecf8f7;
