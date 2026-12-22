@@ -1,4 +1,5 @@
 export const messages = {
+  browserSavedHint: ['收藏保存在当前浏览器。', 'Favorites are saved in this browser.'],
   brand: ['多语言前沿洞察', 'Multilingual Frontier Insights'],
   title: ['全球多语言智能研究图谱', 'A global atlas of multilingual intelligence'],
   overview: ['总览', 'Overview'], news: ['热点新闻', 'Hot News'], insights: ['产品洞察', 'Product Insights'], ranking: ['完整热点榜', 'Full Hot List'], papers: ['论文', 'Papers'], projects: ['开源项目', 'Projects'], blog: ['技术博客', 'Technical Blog'], saved: ['我的收藏', 'Saved'], trash: ['回收站', 'Trash'],

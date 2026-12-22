@@ -7,6 +7,11 @@ on:
       - '.github/workflows/public-archive.yml'
       - 'scripts/update-public.mjs'
       - 'scripts/public-sources.mjs'
+      - 'app.mjs'
+      - 'browser-saved.mjs'
+      - 'i18n.mjs'
+      - 'scripts/export-public.mjs'
+      - 'scripts/public-snapshot.mjs'
   schedule:
     - cron: '37 */6 * * *'
   workflow_dispatch:

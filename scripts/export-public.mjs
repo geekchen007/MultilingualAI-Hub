@@ -34,7 +34,7 @@ const items = content.items
 
 const assets = [
   'home-overview.mjs', 'omni-system.mjs', 'paper-summary.mjs', 'reading.css',
-  'blog-index.mjs', 'public-blog-client.mjs',
+  'blog-index.mjs', 'public-blog-client.mjs', 'browser-saved.mjs',
   'community.html', 'community.css', 'community.mjs', 'site-palette.css', 'subpage.css', 'subpage-header.mjs', 'subpage-theme.js', 'paper-trends.mjs', 'styles.css', 'observatory.css', 'atmosphere.css', 'app.mjs', 'core.mjs',
   'i18n.mjs', 'icons.mjs', 'technical-maps.mjs', 'research.mjs', 'data/leaderboards.json', 'docs/technical-maps/edit.excalidraw', ...categories.map(({ id }) => `docs/technical-maps/${id}-timeline.excalidraw`), 'live-client.mjs', 'favicon.svg',
   'vendor/marked.mjs', 'data/SOURCE-LICENSE.txt', 'data/SOURCE-NOTICE.md',

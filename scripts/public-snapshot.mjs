@@ -11,7 +11,7 @@ const escape = value => String(value ?? '').replace(/[&<>"']/gu,
 
 export async function writePublicSnapshot(snapshot) {
   const source = await readFile(template, 'utf8');
-  const nav = ['overview', 'news', 'insights', 'ranking', 'papers', 'projects', 'blog'].map(view =>
+  const nav = ['overview', 'news', 'insights', 'ranking', 'papers', 'projects', 'blog', 'saved'].map(view =>
     `<a href="${view === 'blog' ? './blog/?v=shared1' : `#${view}`}"${view === 'overview' ? ' class="active" aria-current="page"' : ''}>${t('zh', view)}</a>`).join('');
   const directions = categories.map(({ id, color }) => `<a class="category-button" href="#overview?direction=${id}">
     <span class="category-icon" style="--category-color:${color}">${icon(id)}</span>
