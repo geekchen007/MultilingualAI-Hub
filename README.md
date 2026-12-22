@@ -223,6 +223,12 @@ npm run export:public
 
 公开版本输出到 `.local/public-site`，只包含适合公开的 Hub 与在线来源条目；个人笔记、完整路径和本地来源映射不会进入导出结果。
 
+### 作者推荐与置顶
+
+仓库所有者登录 GitHub 后，打开 [公开站发布工作流](https://github.com/geekchen007/MultilingualAI-Hub/actions/workflows/public-archive.yml)，选择 **Run workflow**，分支用 `main`。`action` 选择 `pin` 或 `unpin`，在 `target` 填写已公开条目的原文链接或归档 ID。执行成功后，「作者推荐」页和首页顶部会向所有访客展示同一份推荐列表。
+
+置顶顺序记录在 `data/public-pins.json`，最近置顶的排在最前。再次置顶可把条目移到首位。定时采集会保留仍有有效链接的置顶条目。
+
 ## 命令一览
 
 | 命令 | 用途 |

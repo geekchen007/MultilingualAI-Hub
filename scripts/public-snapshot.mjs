@@ -3,6 +3,7 @@ import { categories } from '../core.mjs';
 import { icon } from '../icons.mjs';
 import { t, direction } from '../i18n.mjs';
 import { globalAtlas, productBriefSection } from '../home-overview.mjs';
+import { readPublicPins } from './public-pins.mjs';
 
 const template = new URL('../index.html', import.meta.url);
 const output = new URL('../.local/public-site/', import.meta.url);
@@ -10,9 +11,11 @@ const escape = value => String(value ?? '').replace(/[&<>"']/gu,
   char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 
 export async function writePublicSnapshot(snapshot) {
+  const itemIds = new Set(snapshot.items.map(item => item.id));
+  snapshot = { ...snapshot, pinned: (await readPublicPins()).filter(id => itemIds.has(id)) };
   const source = await readFile(template, 'utf8');
   const nav = ['overview', 'news', 'insights', 'ranking', 'papers', 'projects', 'blog', 'saved'].map(view =>
-    `<a href="${view === 'blog' ? './blog/?v=shared1' : `#${view}`}"${view === 'overview' ? ' class="active" aria-current="page"' : ''}>${t('zh', view)}</a>`).join('');
+    `<a href="${view === 'blog' ? './blog/?v=shared1' : `#${view}`}"${view === 'overview' ? ' class="active" aria-current="page"' : ''}>${t('zh', view === 'saved' ? 'authorRecommendations' : view)}</a>`).join('');
   const directions = categories.map(({ id, color }) => `<a class="category-button" href="#overview?direction=${id}">
     <span class="category-icon" style="--category-color:${color}">${icon(id)}</span>
     <span>${escape(direction('zh', id))}</span>

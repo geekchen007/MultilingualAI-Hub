@@ -10,13 +10,24 @@ on:
       - 'app.mjs'
       - 'index.html'
       - 'observatory.css'
-      - 'browser-saved.mjs'
+      - 'atmosphere.css'
       - 'i18n.mjs'
       - 'scripts/export-public.mjs'
       - 'scripts/public-snapshot.mjs'
+      - 'scripts/public-pins.mjs'
+      - 'data/public-pins.json'
   schedule:
     - cron: '37 */6 * * *'
   workflow_dispatch:
+    inputs:
+      action:
+        description: 'Refresh, pin, or unpin a public item'
+        type: choice
+        default: refresh
+        options: [refresh, pin, unpin]
+      target:
+        description: 'Original URL or archive item ID for pin or unpin'
+        type: string
 
 concurrency:
   group: public-research-pages
@@ -26,12 +37,46 @@ permissions:
   contents: read
 
 jobs:
+  manage-pins:
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.action != 'refresh' &&
+      github.ref == 'refs/heads/main' && github.actor == github.repository_owner &&
+      github.triggering_actor == github.repository_owner
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: node scripts/public-pins.mjs
+        env:
+          PIN_ACTION: ${{ inputs.action }}
+          PIN_TARGET: ${{ inputs.target }}
+      - name: Save public recommendations
+        run: |
+          if git diff --quiet -- data/public-pins.json; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/public-pins.json
+          git commit -m 'Update public recommendations'
+          git push origin HEAD:main
+
   build:
+    needs: manage-pins
+    if: >-
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      (github.event_name != 'workflow_dispatch' || inputs.action == 'refresh' || needs.manage-pins.result == 'success')
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v6
         with:
+          ref: main
           persist-credentials: false
           fetch-depth: 30
       - uses: actions/setup-node@v6
@@ -43,8 +88,11 @@ jobs:
         continue-on-error: true
       - run: npm run export:public
         env:
+          PUBLIC_PINS_ONLY: ${{ needs.manage-pins.result == 'success' }}
+          PUBLIC_ARCHIVE_URL: ${{ steps.pages.outputs.base_url }}/data/content.json
           PUBLIC_GITHUB_TOKEN: ${{ github.token }}
       - run: node scripts/update-public.mjs
+        if: needs.manage-pins.result != 'success'
         env:
           PUBLIC_ARCHIVE_URL: ${{ steps.pages.outputs.base_url }}/data/content.json
           PUBLIC_GITHUB_TOKEN: ${{ github.token }}
@@ -54,6 +102,7 @@ jobs:
 
   deploy:
     needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 6
     permissions:

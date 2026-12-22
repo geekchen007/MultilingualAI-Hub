@@ -9,7 +9,6 @@ import { icon } from './icons.mjs';
 import { research, references, benchmarks, feeds, modelIndex, complementary } from './research.mjs';
 import { technicalMaps } from './technical-maps.mjs';
 import { subscribeToContentRevisions } from './live-client.mjs';
-import { readSaved, writeSaved } from './browser-saved.mjs';
 import { marked } from './vendor/marked.mjs';
 
 const $ = selector => document.querySelector(selector);
@@ -45,6 +44,7 @@ function renderPaperSummary(item, synopsis = paperSummary(item, locale)) {
   </div>`;
 }
 const publicSite = document.documentElement.dataset.publicSite === 'true';
+const viewLabel = view => T(publicSite && view === 'saved' ? 'authorRecommendations' : view);
 const blogHref = publicSite ? './blog/?v=shared1' : '#blog';
 const extraViews = ['trends', 'keywords'];
 const moreLinks = [
@@ -129,13 +129,11 @@ async function post(url, value) {
   return response.json();
 }
 async function mutate(action, ids, value) {
-  const browserSave = publicSite && action === 'save';
-  if (!writable && !browserSave) { toast(T('apiUnavailable')); return; }
+  if (!writable) { toast(T('apiUnavailable')); return; }
   if (busy) return;
   busy = true;
   try {
-    if (browserSave) library.saved = writeSaved(localStorage, ids, value);
-    else library = await post('/api/actions', { action, ids, value });
+    library = await post('/api/actions', { action, ids, value });
     if (action === 'trash') undoIds = [...ids];
     selected.clear();
     if (action === 'note') toast(T('noteSaved'));
@@ -152,7 +150,19 @@ function activeItems() { return content.items.filter(item => !library.deleted[it
 function countDirection(id) { return activeItems().filter(item => id === 'all' || item.categories.includes(id)).length; }
 function tags(item) { return item.categories.map(id => `<span class="category-tag" style="--category-color:${categories.find(category => category.id === id)?.color || '#2563eb'}">${esc(D(id))}</span>`).join(''); }
 const disabled = () => writable ? '' : 'disabled';
-const saveDisabled = () => publicSite ? '' : disabled();
+const savedIds = () => publicSite ? content.pinned || [] : library.saved;
+
+function pinnedRecommendations() {
+  const byId = new Map(activeItems().map(item => [item.id, item]));
+  const items = (content.pinned || []).map(id => byId.get(id)).filter(Boolean);
+  if (!items.length) return '';
+  return `<section class="daily-signals" id="pinned-recommendations" aria-labelledby="pinned-title">
+    <header class="daily-signals-head"><h2 id="pinned-title">${T('authorRecommendations')}</h2></header>
+    <ol>${items.map(item => `<li><button type="button" data-detail="${esc(item.id)}">
+      <span class="daily-copy"><strong>${esc(title(item))}</strong><small>${esc(kindLabel(item))}</small></span>
+    </button></li>`).join('')}</ol>
+  </section>`;
+}
 
 function dailySignals() {
   const items = rankHotItems(activeItems().filter(item => item.kind !== 'project')).slice(0, 5);
@@ -523,17 +533,17 @@ function render() {
   const analysisView = extraViews.includes(state.view);
   document.documentElement.lang = locale === 'zh' ? 'zh-CN' : 'en';
   document.title = `${T('brand')} · ${T('title')}`;
-  const headingKey = ({ overview: 'headline', papers: 'papersTitle', projects: 'projectsTitle', news: 'newsTitle', insights: 'insightsTitle', ranking: 'rankingTitle', blog: 'blogTitle', saved: 'savedTitle', trash: 'trashTitle' })[state.view];
+  const headingKey = ({ overview: 'headline', papers: 'papersTitle', projects: 'projectsTitle', news: 'newsTitle', insights: 'insightsTitle', ranking: 'rankingTitle', blog: 'blogTitle', saved: publicSite ? 'authorRecommendations' : 'savedTitle', trash: 'trashTitle' })[state.view];
   const total = activeItems().length;
   $('#app').innerHTML = `
     <a class="skip-link" href="${analysisView ? '#paper-analysis' : '#results'}">${T('skip')}</a>
     <header class="header"><a class="brand" href="#overview"><span class="brand-mark">MFI</span><span>${T('brand')}${locale === 'zh' ? '<span class="brand-en">MULTILINGUAL FRONTIER INSIGHTS</span>' : ''}</span></a>
-      <nav class="top-nav" aria-label="${T('research')}">${views.map(view => `<a href="${view === 'blog' ? blogHref : `#${view}`}" ${state.view === view ? 'class="active" aria-current="page"' : ''}>${T(view)}</a>`).join('')}</nav>
+      <nav class="top-nav" aria-label="${T('research')}">${views.map(view => `<a href="${view === 'blog' ? blogHref : `#${view}`}" ${state.view === view ? 'class="active" aria-current="page"' : ''}>${viewLabel(view)}</a>`).join('')}</nav>
       <form class="command-trigger" id="header-search-form" role="search"><button type="submit" aria-label="${T('searchLabel')}">${icon('search')}</button><input id="header-search" type="search" aria-label="${T('searchLabel')}" placeholder="${T('searchLabel')}" value="${esc(state.view === 'blog' ? blogState.query : state.query)}"><kbd aria-hidden="true">/</kbd></form>
       <div class="header-end"><button class="theme-toggle" type="button" data-theme-toggle aria-label="${theme === 'light' ? (locale === 'zh' ? '切换到暗色主题' : 'Switch to dark theme') : (locale === 'zh' ? '切换到浅色主题' : 'Switch to light theme')}">${icon(theme === 'light' ? 'moon' : 'sun')}<span>${theme === 'light' ? (locale === 'zh' ? '暗色' : 'Dark') : (locale === 'zh' ? '浅色' : 'Light')}</span></button><label class="sr-only" for="language">${T('language')}</label><select id="language" class="language-select"><option value="zh" ${locale === 'zh' ? 'selected' : ''}>中文</option><option value="en" ${locale === 'en' ? 'selected' : ''}>English</option></select><button class="icon-button menu-toggle" id="menu-toggle" aria-label="${T('menu')}" aria-expanded="false">${icon('menu')}</button></div>
     </header>
       <div class="layout"><aside class="sidebar" id="sidebar"><div class="sidebar-label">${T('research')}<span>RESEARCH</span></div><nav aria-label="${T('research')}">${[{ id: 'all', color: '#3ed8c4' }, ...categories].map(category => `<button class="category-button ${state.category === category.id ? 'active' : ''}" data-category="${category.id}" aria-pressed="${state.category === category.id}" title="${category.id === 'all' ? T('allDirections') : D(category.id)}"><span class="category-icon" style="--category-color:${category.color}">${icon(category.id === 'all' ? 'grid' : category.id)}</span><span>${category.id === 'all' ? T('allDirections') : D(category.id)}</span><span class="nav-count">${countDirection(category.id)}</span></button>`).join('')}</nav>
-      <div class="sidebar-divider"></div><a class="saved-nav ${state.view === 'news' ? 'active' : ''}" href="#news">${icon('news')}<span>${T('news')}</span><span>${activeItems().filter(item => item.kind === 'news' && item.collection !== 'product').length}</span></a><a class="saved-nav ${state.view === 'insights' ? 'active' : ''}" href="#insights">${icon('news')}<span>${T('insights')}</span><span>${activeItems().filter(item => item.collection === 'product').length}</span></a><a class="saved-nav ranking-nav ${state.view === 'ranking' ? 'active' : ''}" href="#ranking">${icon('hot')}<span>${T('ranking')}</span><span>${activeItems().length}</span></a><a class="saved-nav ${state.view === 'blog' ? 'active' : ''}" href="${blogHref}">${icon('book')}<span>${T('blog')}</span><span>${blogPosts.length}</span></a>${(publicSite ? ['saved'] : ['saved', 'trash']).map(view => `<a class="saved-nav ${state.view === view ? 'active' : ''}" href="#${view}" title="${T(view)}">${icon(view === 'saved' ? 'save' : 'trash')}<span>${T(view)}</span><span>${view === 'saved' ? activeItems().filter(item => library.saved.includes(item.id)).length : content.items.filter(item => library.deleted[item.id]).length}</span></a>`).join('')}
+      <div class="sidebar-divider"></div><a class="saved-nav ${state.view === 'news' ? 'active' : ''}" href="#news">${icon('news')}<span>${T('news')}</span><span>${activeItems().filter(item => item.kind === 'news' && item.collection !== 'product').length}</span></a><a class="saved-nav ${state.view === 'insights' ? 'active' : ''}" href="#insights">${icon('news')}<span>${T('insights')}</span><span>${activeItems().filter(item => item.collection === 'product').length}</span></a><a class="saved-nav ranking-nav ${state.view === 'ranking' ? 'active' : ''}" href="#ranking">${icon('hot')}<span>${T('ranking')}</span><span>${activeItems().length}</span></a><a class="saved-nav ${state.view === 'blog' ? 'active' : ''}" href="${blogHref}">${icon('book')}<span>${T('blog')}</span><span>${blogPosts.length}</span></a>${(publicSite ? ['saved'] : ['saved', 'trash']).map(view => `<a class="saved-nav ${state.view === view ? 'active' : ''}" href="#${view}" title="${viewLabel(view)}">${icon(view === 'saved' ? 'save' : 'trash')}<span>${viewLabel(view)}</span><span>${view === 'saved' ? activeItems().filter(item => savedIds().includes(item.id)).length : content.items.filter(item => library.deleted[item.id]).length}</span></a>`).join('')}
       ${sidebarExtras()}
       <section class="sidebar-sync" id="sync-card"></section>
       ${publicSite ? `<div class="visitor-widget"><span class="visitor-widget-icon">${icon('globe')}</span><strong>${locale === 'zh' ? '累计浏览次数' : 'Total page views'}</strong><b id="sidebar-visitor-count" aria-live="polite">—</b></div>` : ''}
@@ -541,6 +551,7 @@ function render() {
     </aside><main>
       ${!writable && !loading ? `<div class="service-banner">${T('apiUnavailable')}</div>` : ''}
       ${analysisView || !publicSite && state.view === 'blog' && blogState.articleId ? '' : `<div class="page-heading"><div><div class="eyebrow">MULTILINGUAL FRONTIER INSIGHTS · GLOBAL SIGNALS</div><h1>${state.category === 'all' ? T(headingKey) : esc(D(state.category))}</h1><p>${T(state.view === 'blog' ? 'blogSubhead' : state.view === 'insights' ? 'insightsSubhead' : 'subhead')}</p></div><span class="snapshot">${T('snapshot')}<b>${date(content.generatedAt)}</b>${T('localPapers', { n: content.localImport?.importedPapers || 0 })}</span></div>`}
+      ${state.view === 'overview' && state.category === 'all' ? pinnedRecommendations() : ''}
       ${state.view === 'overview' && state.category === 'all' ? globalAtlas(activeItems(), locale) : ''}
       ${state.view === 'overview' && state.category === 'all' ? productBriefSection(activeItems(), locale) : ''}
       ${state.view === 'overview' && state.category === 'all' ? dailySignals() : ''}
@@ -549,12 +560,12 @@ function render() {
       ${analysisView ? paperTrendSection() : ''}
       ${state.view === 'overview' && state.category !== 'all' ? technicalMapSection(state.category) : ''}
       ${state.view === 'ranking' ? rankingOverview() : ''}
-      <div class="content-layout" ${state.view === 'blog' || analysisView ? 'hidden' : ''}><section class="content-section" id="results" tabindex="-1"><div class="section-heading"><div><span class="section-mark"></span><h2>${T(state.view === 'overview' ? 'library' : state.view)}</h2><span id="result-count" class="count"></span></div><button class="text-button" id="export-button">${T('export')}</button></div>
+      <div class="content-layout" ${state.view === 'blog' || analysisView ? 'hidden' : ''}><section class="content-section" id="results" tabindex="-1"><div class="section-heading"><div><span class="section-mark"></span><h2>${viewLabel(state.view === 'overview' ? 'library' : state.view)}</h2><span id="result-count" class="count"></span></div><button class="text-button" id="export-button">${T('export')}</button></div>
         <div class="search-box">${icon('search')}<input id="search" type="search" placeholder="${T('search')}" aria-label="${T('searchLabel')}" value="${esc(state.query)}"><kbd>/</kbd></div>
-        <div class="filter-bar"><div class="type-tabs" ${kinds[state.view] ? 'hidden' : ''}>${['all', 'paper', 'project', 'news'].map(kind => `<button class="type-tab ${state.type === kind ? 'active' : ''}" data-type="${kind}" aria-pressed="${state.type === kind}">${T(kind)}</button>`).join('')}</div><div class="sort-options"><select id="collection" aria-label="${T('source')}" ${state.view === 'insights' ? 'disabled' : ''}>${(state.view === 'insights' ? ['product'] : state.view === 'news' ? ['all', ...(publicSite ? [] : ['local']), 'hub', 'online'] : publicSite ? ['all', 'selected', 'hub', 'online'] : ['all', 'local', 'hub', 'online']).map(source => `<option value="${source}" ${state.collection === source ? 'selected' : ''}>${T(source === 'all' ? 'allSources' : source === 'selected' ? 'selectedPapers' : source)}</option>`).join('')}</select><label class="code-check"><input id="code-only" type="checkbox" ${state.codeOnly ? 'checked' : ''}>${T('codeOnly')}</label><label class="code-check"><input id="unread-only" type="checkbox" ${state.unreadOnly ? 'checked' : ''}>${T('unreadOnly')}</label><select id="sort" aria-label="${T('sort')}" ${state.view === 'ranking' ? 'disabled' : ''}>${['newest', 'oldest', 'title', 'stars', 'updated', 'added'].map(sort => `<option value="${sort}" ${state.sort === sort ? 'selected' : ''}>${T(sort === 'title' ? 'alphabetical' : sort)}</option>`).join('')}</select></div></div>
+        <div class="filter-bar"><div class="type-tabs" ${kinds[state.view] ? 'hidden' : ''}>${['all', 'paper', 'project', 'news'].map(kind => `<button class="type-tab ${state.type === kind ? 'active' : ''}" data-type="${kind}" aria-pressed="${state.type === kind}">${T(kind)}</button>`).join('')}</div><div class="sort-options"><select id="collection" aria-label="${T('source')}" ${state.view === 'insights' ? 'disabled' : ''}>${(state.view === 'insights' ? ['product'] : state.view === 'news' ? ['all', ...(publicSite ? [] : ['local']), 'hub', 'online'] : publicSite ? ['all', 'selected', 'hub', 'online'] : ['all', 'local', 'hub', 'online']).map(source => `<option value="${source}" ${state.collection === source ? 'selected' : ''}>${T(source === 'all' ? 'allSources' : source === 'selected' ? 'selectedPapers' : source)}</option>`).join('')}</select><label class="code-check"><input id="code-only" type="checkbox" ${state.codeOnly ? 'checked' : ''}>${T('codeOnly')}</label><label class="code-check"><input id="unread-only" type="checkbox" ${state.unreadOnly ? 'checked' : ''}>${T('unreadOnly')}</label><select id="sort" aria-label="${T('sort')}" ${publicSite && state.view === 'saved' ? 'hidden' : ''} ${state.view === 'ranking' ? 'disabled' : ''}>${['newest', 'oldest', 'title', 'stars', 'updated', 'added'].map(sort => `<option value="${sort}" ${state.sort === sort ? 'selected' : ''}>${T(sort === 'title' ? 'alphabetical' : sort)}</option>`).join('')}</select></div></div>
         <div id="active-filter"></div><div class="batch-bar" id="batch-bar"></div><div class="item-list" id="item-list" aria-live="polite"></div><div class="pagination" id="pagination"></div>
       </section><aside class="right-rail"><section class="rail-card"><div class="rail-heading"><h2>${T('research')}</h2><span>${T('total')} ${total}</span></div>${categories.map(category => `<div class="coverage-row"><div class="coverage-label"><span>${D(category.id)}</span><strong>${countDirection(category.id)}</strong></div><div class="coverage-bar" style="--category-color:${category.color}"><i style="width:${countDirection(category.id) / Math.max(1, ...categories.map(item => countDirection(item.id))) * 100}%"></i></div></div>`).join('')}<p class="rail-note">${T('statsHint')}</p></section>
-        <section class="rail-card reading-card"><div class="rail-heading"><h2>${T('readingTitle')}</h2>${icon('book')}</div>${publicSite ? '' : `<p>${T('readingCopy')}</p>`}<a class="secondary-button" href="#saved">${T('saved')}<span>${library.saved.length}</span></a><small>${T(publicSite ? 'browserSavedHint' : 'persisted')}</small></section><section class="source-note"><h3>${T('sourceTitle')}</h3><p>${T('sourceCopy')}</p><button class="text-button" data-about>${T('about')}</button></section>
+        <section class="rail-card reading-card"><div class="rail-heading"><h2>${T(publicSite ? 'authorRecommendations' : 'readingTitle')}</h2>${icon('book')}</div>${publicSite ? '' : `<p>${T('readingCopy')}</p>`}<a class="secondary-button" href="#saved">${viewLabel('saved')}<span>${savedIds().length}</span></a>${publicSite ? '' : `<small>${T('persisted')}</small>`}</section><section class="source-note"><h3>${T('sourceTitle')}</h3><p>${T('sourceCopy')}</p><button class="text-button" data-about>${T('about')}</button></section>
       </aside></div><footer>${T('brand')} · MULTILINGUAL FRONTIER INSIGHTS<span>${T('footer')}</span></footer>
     </main></div><dialog id="detail-dialog" aria-labelledby="dialog-title"><div class="dialog-top"><span class="eyebrow">${locale === 'zh' ? 'INTELLIGENCE DOSSIER · 情报档案' : 'INTELLIGENCE DOSSIER'}</span><button class="icon-button" data-close aria-label="${T('close')}">${icon('close')}</button></div><div id="dialog-content"></div></dialog><div id="toast" class="toast" role="status"></div>`;
   showPageViews(); syncCardSignature = ''; renderSync(); renderResults();
@@ -571,7 +582,7 @@ function card(item, position = 0, featured = false) {
   const metric = github?.stars != null ? `<span class="star-metric">${icon('star')} ${Number(github.stars).toLocaleString(locale)}</span>` : '';
   const names = item.authors?.length ? `${esc(item.authors.slice(0, 3).join(', '))}${item.authors.length > 3 ? ` +${item.authors.length - 3}` : ''}` : T('notProvided');
   const affiliation = item.insight?.affiliations?.map(value => esc(locale === 'zh' ? value.zh : value.en)).join(' · ');
-  return `<article class="item-card ${featured ? 'is-featured' : ''} ${rank ? `is-ranked rank-${Math.min(rank, 10)}` : ''} ${read ? 'is-read' : ''}" style="--signal-color:${signalColor};--card-order:${Math.min(position, 8)}"><span class="card-beam" aria-hidden="true"></span><div class="card-controls"><input class="select-item" type="checkbox" data-select="${esc(item.id)}" ${selected.has(item.id) ? 'checked' : ''} aria-label="${esc(T('selectItem') + ': ' + title(item))}"><button class="icon-button save-button ${saved ? 'saved' : ''}" data-save="${esc(item.id)}" ${saveDisabled()} aria-label="${esc((saved ? T('unsave') : T('save')) + ': ' + title(item))}" aria-pressed="${saved}">${icon('save')}</button></div>
+  return `<article class="item-card ${featured ? 'is-featured' : ''} ${rank ? `is-ranked rank-${Math.min(rank, 10)}` : ''} ${read ? 'is-read' : ''}" style="--signal-color:${signalColor};--card-order:${Math.min(position, 8)}"><span class="card-beam" aria-hidden="true"></span>${publicSite ? '' : `<div class="card-controls"><input class="select-item" type="checkbox" data-select="${esc(item.id)}" ${selected.has(item.id) ? 'checked' : ''} aria-label="${esc(T('selectItem') + ': ' + title(item))}"><button class="icon-button save-button ${saved ? 'saved' : ''}" data-save="${esc(item.id)}" ${disabled()} aria-label="${esc((saved ? T('unsave') : T('save')) + ': ' + title(item))}" aria-pressed="${saved}">${icon('save')}</button></div>`}
     <div class="item-meta">${rank ? `<span class="ranking-position">#${rank}</span>` : ''}${featured ? `<span class="lead-signal"><i aria-hidden="true"></i>${locale === 'zh' ? '重点信号' : 'LEAD SIGNAL'}</span>` : ''}<span class="kind-label">${T(product ? 'product' : item.kind)}</span>${item.collection === 'local' ? `<span class="metadata-tag">${T('local')}</span>` : ''}${read ? `<span class="read-state">${T('read')}</span>` : ''}${tags(item)}${rank ? `<span class="hot-score"><b>${item.score}</b>${locale === 'zh' ? '热度' : 'score'}</span>` : ''}<span class="item-date">${product ? T(item.dateType === 'research-update' ? 'researchDate' : 'sourceDate') + ' ' : ''}${item.date ? date(item.date) : item.publicationYear ? T('yearOnly', { year: item.publicationYear }) : T('dateUnknown')}</span></div>
     <h3 class="item-title">${external(item.url, esc(project ? item.repository : title(item)))}</h3>
     ${item.kind === 'paper' ? renderPaperSummary(item) : `<p class="item-summary">${esc(summary(item) || T('synopsisPending'))}</p>`}
@@ -590,8 +601,11 @@ function renderResults() {
   const unread = state.unreadOnly ? base.filter(item => !library.read.includes(item.id)) : base;
   const trendFiltered = state.view === 'papers' && (state.term || state.from || state.through)
     ? unread.filter(item => matchesPaperTrend(item, state)) : unread;
-  const selected = selectItems(trendFiltered, { ...state, locale, kind: kinds[state.view] || (state.type !== 'all' ? state.type : undefined), savedOnly: state.view === 'saved', saved: library.saved });
-  matches = state.view === 'ranking' ? rankHotItems(selected) : selected;
+  const selected = selectItems(trendFiltered, { ...state, locale, kind: kinds[state.view] || (state.type !== 'all' ? state.type : undefined), savedOnly: state.view === 'saved', saved: savedIds() });
+  if (publicSite && state.view === 'saved') {
+    const order = new Map(savedIds().map((id, index) => [id, index]));
+    matches = selected.sort((a, b) => order.get(a.id) - order.get(b.id));
+  } else matches = state.view === 'ranking' ? rankHotItems(selected) : selected;
   const pages = Math.max(1, Math.ceil(matches.length / pageSize));
   state.page = Math.min(state.page, pages);
   visible = matches.slice((state.page - 1) * pageSize, state.page * pageSize);
@@ -602,7 +616,7 @@ function renderResults() {
     : '';
   const filterLabel = trendFilter || (state.collection === 'product' ? T('product') : state.category === 'all' ? T('results') : D(state.category));
   $('#active-filter').innerHTML = trendFilter || state.category !== 'all' || state.query || state.collection !== 'all' || state.unreadOnly || state.codeOnly ? `<div class="filter-chip">${esc(filterLabel)}<button data-reset aria-label="${T('clearFilters')}">${icon('close')}</button></div>` : '';
-  if (!visible.length) $('#item-list').innerHTML = `<div class="empty-state">${icon(state.view === 'trash' ? 'trash' : 'search')}<h3>${T(state.view === 'trash' ? 'emptyTrash' : state.view === 'saved' ? 'emptySaved' : 'empty')}</h3><p>${T(state.view === 'trash' ? 'trashHelp' : state.view === 'saved' ? 'savedHelp' : 'emptyHelp')}</p><button data-reset>${T('clearFilters')}</button></div>`;
+  if (!visible.length) $('#item-list').innerHTML = `<div class="empty-state">${icon(state.view === 'trash' ? 'trash' : 'search')}<h3>${T(state.view === 'trash' ? 'emptyTrash' : state.view === 'saved' ? (publicSite ? 'emptyRecommendations' : 'emptySaved') : 'empty')}</h3><p>${T(state.view === 'trash' ? 'trashHelp' : state.view === 'saved' && !publicSite ? 'savedHelp' : 'emptyHelp')}</p><button data-reset>${T('clearFilters')}</button></div>`;
   else {
     const leadIndex = state.view === 'overview' && state.category === 'all' && state.type === 'all' && !state.query ? 0 : -1;
     $('#item-list').innerHTML = visible.map((item, index) => card(item, index, index === leadIndex)).join('');
@@ -612,7 +626,7 @@ function renderResults() {
 }
 
 function renderBatch() {
-  $('#batch-bar').innerHTML = visible.length ? `<label><input id="select-page" type="checkbox" ${visible.every(item => selected.has(item.id)) ? 'checked' : ''}>${T('selectAll')}</label><span>${T('selected', { n: selected.size })}</span>${selected.size ? `${state.view === 'trash' ? `<button data-batch="restore" ${disabled()}>${T('restore')}</button>` : `<button data-batch="save" ${saveDisabled()}>${T('batchSave')}</button><button data-batch="read" ${disabled()}>${T('batchRead')}</button><button data-batch="trash" ${disabled()}>${T('batchTrash')}</button>`}<button data-clear-selection>${T('clear')}</button>` : ''}` : '';
+  $('#batch-bar').innerHTML = !publicSite && visible.length ? `<label><input id="select-page" type="checkbox" ${visible.every(item => selected.has(item.id)) ? 'checked' : ''}>${T('selectAll')}</label><span>${T('selected', { n: selected.size })}</span>${selected.size ? `${state.view === 'trash' ? `<button data-batch="restore" ${disabled()}>${T('restore')}</button>` : `<button data-batch="save" ${disabled()}>${T('batchSave')}</button><button data-batch="read" ${disabled()}>${T('batchRead')}</button><button data-batch="trash" ${disabled()}>${T('batchTrash')}</button>`}<button data-clear-selection>${T('clear')}</button>` : ''}` : '';
 }
 
 function renderSync() {
@@ -629,8 +643,6 @@ function showDetail(id) {
   const item = content.items.find(item => item.id === id);
   if (!item) return;
   openItemId = id;
-  const saved = library.saved.includes(id);
-  const saveAction = publicSite ? `<button type="button" class="secondary-button" data-save="${esc(id)}" aria-pressed="${saved}">${T(saved ? 'unsave' : 'save')}</button>` : '';
   if (item.collection === 'product') {
     const notes = item.productNotes?.[locale];
     dialog(`${tags(item)}<h2 class="dialog-title" id="dialog-title">${esc(title(item))}</h2>
@@ -638,7 +650,7 @@ function showDetail(id) {
       ${notes ? `<div class="insight-box"><h3>${T('productTakeaway')}</h3><p>${esc(notes)}</p></div>` : ''}
       <dl class="dialog-fields"><dt>${T('researchDate')}</dt><dd>${date(item.archivedOn)}</dd>
       ${item.dateType === 'source-update' ? `<dt>${T('sourceDate')}</dt><dd>${date(item.date)}</dd>` : ''}</dl>
-      <div class="dialog-actions">${external(item.url, T('original'), 'primary-button')}${saveAction}</div>`);
+      <div class="dialog-actions">${external(item.url, T('original'), 'primary-button')}</div>`);
     return;
   }
   const github = item.github || {};
@@ -653,7 +665,7 @@ function showDetail(id) {
     <dl class="dialog-fields">${field('authors', esc(item.authors?.join(', ') || T('unknown')))}${field('affiliations', affiliation || T('unknown'))}${item.repository ? field('owner', external(github.ownerUrl || `https://github.com/${item.repository.split('/')[0]}`, esc(github.ownerName || item.repository.split('/')[0])) + `<small class="field-note">${T('ownerHint')}</small>`) : ''}${field('published', item.date ? date(item.date) : item.publicationYear ? T('yearOnly', { year: item.publicationYear }) : T('dateUnknown'))}${field('collected', date(item.archivedOn))}
     ${item.repository ? `${field('repositoryActivity', date(github.pushedAt))}${field('stars', github.stars != null ? Number(github.stars).toLocaleString(locale) : T('unknown'))}${field('sevenDays', github.stars7d != null ? String(github.stars7d) : T('noBaseline'))}${field('forks', github.forks != null ? String(github.forks) : T('unknown'))}${field('issues', github.openIssues != null ? String(github.openIssues) : T('unknown'))}${field('license', esc(github.license || T('unknown')))}${field('observed', date(github.observedAt))}${field('metadataSource', external(github.sourceUrl, 'GitHub API'))}` : ''}
     ${field('sourceRef', esc(item.collection === 'local' ? item.localSourceRefs?.map(source => source.id).join(', ') || T('local') : item.sourceFile))}${field('metadataSource', item.metadataStatus === 'verified' ? external(item.metadataUrl, T('verified')) : T('archiveStatus'))}</dl><p class="field-note">${T('metadataHint')}</p>
-    <div class="dialog-actions">${external(item.paperUrl || (item.kind === 'paper' ? item.url : null), T('paperLink'), 'primary-button')}${external(item.codeUrl || (item.kind === 'project' ? item.url : null), T('repository'), 'secondary-button')}${item.kind === 'news' ? external(item.url, T('original'), 'primary-button') : ''}${item.kind === 'paper' ? `<button class="secondary-button" data-cite="${esc(id)}">BibTeX</button>` : ''}${saveAction}</div>
+    <div class="dialog-actions">${external(item.paperUrl || (item.kind === 'paper' ? item.url : null), T('paperLink'), 'primary-button')}${external(item.codeUrl || (item.kind === 'project' ? item.url : null), T('repository'), 'secondary-button')}${item.kind === 'news' ? external(item.url, T('original'), 'primary-button') : ''}${item.kind === 'paper' ? `<button class="secondary-button" data-cite="${esc(id)}">BibTeX</button>` : ''}</div>
     <div class="note-editor"><label for="reading-note">${T('notes')}</label><textarea id="reading-note" maxlength="4000" placeholder="${T('notePlaceholder')}" ${disabled()}>${esc(library.notes[id] || '')}</textarea><button class="primary-button" data-save-note="${esc(id)}" ${disabled()}>${T('saveNote')}</button></div>`);
 }
 
@@ -1048,7 +1060,6 @@ fetch('./data/leaderboards.json', { cache: 'no-cache' })
   .catch(() => { /* Source links and paper tables remain usable offline. */ });
 readRoute();
 if (publicSite) {
-  try { library.saved = readSaved(localStorage); } catch { /* Storage can be blocked by the browser. */ }
   try {
     const embedded = $('#public-snapshot');
     content = embedded ? JSON.parse(embedded.textContent) : await fetchArchive('./data/content.json');

@@ -602,6 +602,15 @@
   transform: translateY(-3px);
 }
 
+#pinned-recommendations ol {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+}
+
+#pinned-recommendations li button {
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+}
+
 .daily-rank {
   color: color-mix(in srgb, var(--atm-blue) 72%, var(--atm-muted));
   font: 600 12px/1.4 var(--mono);

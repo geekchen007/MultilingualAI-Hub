@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { classify, safeUrl, uniqueItems } from '../core.mjs';
 import { parseArxivFeed } from './paper-sources.mjs';
 import { writePublicSnapshot } from './public-snapshot.mjs';
+import { readPublicPins } from './public-pins.mjs';
 import { newsFeeds, parseNewsFeed, selectNewItems } from './public-sources.mjs';
 
 const archive = new URL('../.local/public-site/data/content.json', import.meta.url);
@@ -159,6 +160,10 @@ const priorNews = uniqueItems([
 ]);
 const newNews = selectNewItems(priorNews, newsResults.flat().sort((a, b) => b.date.localeCompare(a.date)), 3);
 const news = [...priorNews, ...newNews];
+const items = [...papers, ...knownProjects, ...news];
+const itemIds = new Set(items.map(item => item.id));
+const pins = new Set(await readPublicPins());
+items.push(...current.items.filter(item => pins.has(item.id) && !itemIds.has(item.id) && safeUrl(item.url)));
 const added = {
   papers: newPapers.length,
   projects: knownProjects.filter(item => !existingProjectKeys.has(item.repository.toLowerCase())).length,
@@ -168,7 +173,7 @@ if (!arxivOk && !updated && !newNews.length) throw new Error('Public sources fai
 await writePublicSnapshot({
   ...base, generatedAt: now,
   update: { arxivSucceeded: arxivOk, projectsRefreshed: updated, added },
-  items: [...papers, ...knownProjects, ...news],
+  items,
 });
 console.log(`Selected: ${curated.items.length}; arXiv candidates: ${discovered.length}; GitHub metrics refreshed: ${updated}; total: ${papers.length + knownProjects.length + news.length}`);
 console.log(`New items: ${added.papers} papers, ${added.projects} projects, ${added.news} news`);
