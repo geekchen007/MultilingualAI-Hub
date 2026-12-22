@@ -43,7 +43,7 @@ const assets = [
 await Promise.all(['data', 'vendor', 'docs/technical-maps'].map(folder => mkdir(path.join(output, folder), { recursive: true })));
 const blogPosts = await exportPublicBlog();
 const productBriefs = await readProductBriefs();
-const snapshot = process.env.PUBLIC_PINS_ONLY === 'true' ? await readPublishedArchive() : {
+const snapshot = process.env.PUBLIC_EDITORIAL_ONLY === 'true' ? await readPublishedArchive() : {
   source: 'Multilingual Frontier Insights', generatedAt: content.generatedAt,
   items: [...items, ...productBriefs], blogPosts,
 };

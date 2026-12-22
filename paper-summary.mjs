@@ -18,6 +18,10 @@ function substantive(value) {
 }
 
 export function paperSummary(item, locale) {
+  if (item.editorialSummary !== undefined) {
+    const text = substantive(item.editorialSummary);
+    return text ? { text, lang: /\p{Script=Han}/u.test(text) ? 'zh-CN' : 'en', excerpt: false } : null;
+  }
   const supplement = supplements[item.id];
   const excerpt = substantive(item.abstractExcerptEn);
   const generic = substantive(item.summary);

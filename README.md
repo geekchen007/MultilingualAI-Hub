@@ -229,6 +229,16 @@ npm run export:public
 
 置顶顺序记录在 `data/public-pins.json`，最近置顶的排在最前。再次置顶可把条目移到首位。定时采集会保留仍有有效链接的置顶条目。
 
+### 站内内容管理
+
+管理服务支持检索论文、项目和新闻，修改标题、摘要、发布日期及原文链接，删除条目，以及推荐置顶。删除会从公开站移除条目，并阻止后续采集重新发布同一来源的条目。编辑和删除记录存放在 `data/public-editorial.json`。提交会进入现有的 GitHub Pages 发布流程。
+
+1. 在 GitHub 创建一个 GitHub App，只安装到 `geekchen007/MultilingualAI-Hub`。将仓库的 **Contents** 权限设为 **Read and write**，关闭 webhooks，并将用户授权回调设为管理服务的 `/oauth/callback` 地址。
+2. 在支持 Node.js 24 的服务上运行 `npm run start:admin`。在托管服务的环境变量中配置 `ADMIN_ORIGIN`、`ADMIN_GITHUB_CLIENT_ID` 和 `ADMIN_GITHUB_CLIENT_SECRET`。`ADMIN_ORIGIN` 填管理服务的 HTTPS 地址。服务使用托管环境的 `PORT`，默认端口为 `4174`。
+3. 在 GitHub 仓库的 Actions 变量中设置 `PUBLIC_ADMIN_URL` 为同一 HTTPS 地址，再运行一次公开站发布工作流。「作者推荐」页会出现「管理员登录」入口。
+
+管理员身份以仓库所有者的 GitHub 用户 ID 核验。客户端密钥只配置在管理服务中。管理服务重启后需要重新登录。
+
 ## 命令一览
 
 | 命令 | 用途 |

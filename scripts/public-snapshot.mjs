@@ -4,15 +4,25 @@ import { icon } from '../icons.mjs';
 import { t, direction } from '../i18n.mjs';
 import { globalAtlas, productBriefSection } from '../home-overview.mjs';
 import { readPublicPins } from './public-pins.mjs';
+import { applyEditorial, readEditorial } from './public-editorial.mjs';
 
 const template = new URL('../index.html', import.meta.url);
 const output = new URL('../.local/public-site/', import.meta.url);
 const escape = value => String(value ?? '').replace(/[&<>"']/gu,
   char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
 
+function safeAdminUrl(value) {
+  if (!value) return undefined;
+  const url = new URL(value);
+  if (url.protocol !== 'https:' || url.href !== `${url.origin}/`) throw new Error('PUBLIC_ADMIN_URL must be an HTTPS origin');
+  return url.href;
+}
+
 export async function writePublicSnapshot(snapshot) {
+  snapshot = { ...snapshot, items: applyEditorial(snapshot.items, await readEditorial()) };
   const itemIds = new Set(snapshot.items.map(item => item.id));
-  snapshot = { ...snapshot, pinned: (await readPublicPins()).filter(id => itemIds.has(id)) };
+  const adminUrl = safeAdminUrl(process.env.PUBLIC_ADMIN_URL);
+  snapshot = { ...snapshot, adminUrl, pinned: (await readPublicPins()).filter(id => itemIds.has(id)) };
   const source = await readFile(template, 'utf8');
   const nav = ['overview', 'news', 'insights', 'ranking', 'papers', 'projects', 'blog', 'saved'].map(view =>
     `<a href="${view === 'blog' ? './blog/?v=shared1' : `#${view}`}"${view === 'overview' ? ' class="active" aria-current="page"' : ''}>${t('zh', view === 'saved' ? 'authorRecommendations' : view)}</a>`).join('');

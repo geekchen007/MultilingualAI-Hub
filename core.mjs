@@ -41,7 +41,8 @@ export function uniqueItems(items) {
 export function selectItems(items, options = {}) {
   const words = (options.query || '').trim().toLocaleLowerCase().split(/\s+/u).filter(Boolean);
   const result = items.filter(item => {
-    const text = `${item.title} ${item.titleEn || ''} ${item.titleZh || ''} ${item.summary || ''} ${item.summaryEn || ''} ${item.summaryZh || ''} ${(item.authors || []).join(' ')} ${item.repository || ''} ${item.github?.ownerName || ''} ${(item.insight?.affiliations || []).map(value => `${value.zh} ${value.en}`).join(' ')}`.toLocaleLowerCase();
+    const summary = item.editorialSummary ?? `${item.summary || ''} ${item.summaryEn || ''} ${item.summaryZh || ''}`;
+    const text = `${item.title} ${item.titleEn || ''} ${item.titleZh || ''} ${summary} ${(item.authors || []).join(' ')} ${item.repository || ''} ${item.github?.ownerName || ''} ${(item.insight?.affiliations || []).map(value => `${value.zh} ${value.en}`).join(' ')}`.toLocaleLowerCase();
     return (!options.kind || item.kind === options.kind)
       && (!options.category || options.category === 'all' || item.categories.includes(options.category))
       && (!options.collection || options.collection === 'all'

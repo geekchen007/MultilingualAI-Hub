@@ -15,7 +15,9 @@ on:
       - 'scripts/export-public.mjs'
       - 'scripts/public-snapshot.mjs'
       - 'scripts/public-pins.mjs'
+      - 'scripts/public-editorial.mjs'
       - 'data/public-pins.json'
+      - 'data/public-editorial.json'
   schedule:
     - cron: '37 */6 * * *'
   workflow_dispatch:
@@ -84,16 +86,30 @@ jobs:
           node-version: '24'
       - uses: actions/configure-pages@v5
         id: pages
+      - name: Detect a content-only update
+        id: changes
+        if: github.event_name == 'push'
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          if files=$(git diff --name-only "$BEFORE" "$AFTER") && [ -n "$files" ] &&
+             ! printf '%s\n' "$files" | grep -qvxE 'data/public-(pins|editorial)\.json'; then
+            echo 'editorial_only=true' >> "$GITHUB_OUTPUT"
+          fi
       - run: python3 scripts/sync_benchmarks.py
+        if: needs.manage-pins.result != 'success' && steps.changes.outputs.editorial_only != 'true'
         continue-on-error: true
       - run: npm run export:public
         env:
-          PUBLIC_PINS_ONLY: ${{ needs.manage-pins.result == 'success' }}
+          PUBLIC_EDITORIAL_ONLY: ${{ needs.manage-pins.result == 'success' || steps.changes.outputs.editorial_only == 'true' }}
+          PUBLIC_ADMIN_URL: ${{ vars.PUBLIC_ADMIN_URL }}
           PUBLIC_ARCHIVE_URL: ${{ steps.pages.outputs.base_url }}/data/content.json
           PUBLIC_GITHUB_TOKEN: ${{ github.token }}
       - run: node scripts/update-public.mjs
-        if: needs.manage-pins.result != 'success'
+        if: needs.manage-pins.result != 'success' && steps.changes.outputs.editorial_only != 'true'
         env:
+          PUBLIC_ADMIN_URL: ${{ vars.PUBLIC_ADMIN_URL }}
           PUBLIC_ARCHIVE_URL: ${{ steps.pages.outputs.base_url }}/data/content.json
           PUBLIC_GITHUB_TOKEN: ${{ github.token }}
       - uses: actions/upload-pages-artifact@v4

@@ -1,5 +1,6 @@
 export const messages = {
   authorRecommendations: ['作者推荐', 'Author picks'],
+  adminLogin: ['管理员登录', 'Admin sign-in'],
   emptyRecommendations: ['暂无作者推荐', 'No author picks yet'],
   brand: ['多语言前沿洞察', 'Multilingual Frontier Insights'],
   title: ['全球多语言智能研究图谱', 'A global atlas of multilingual intelligence'],

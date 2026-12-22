@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
+    "start:admin": "node public-admin-server.mjs",
     "export:public": "node scripts/export-public.mjs",
     "test": "node --test",
     "import:data": "node scripts/import-data.mjs",

@@ -3,6 +3,7 @@ import { classify, safeUrl, uniqueItems } from '../core.mjs';
 import { parseArxivFeed } from './paper-sources.mjs';
 import { writePublicSnapshot } from './public-snapshot.mjs';
 import { readPublicPins } from './public-pins.mjs';
+import { applyEditorial, readEditorial } from './public-editorial.mjs';
 import { newsFeeds, parseNewsFeed, selectNewItems } from './public-sources.mjs';
 
 const archive = new URL('../.local/public-site/data/content.json', import.meta.url);
@@ -34,9 +35,11 @@ const [base, curated, current] = await Promise.all([
   readFile(curatedFile, 'utf8').then(JSON.parse),
   request(archiveUrl).then(response => response.json()),
 ]);
-if (!Array.isArray(current.items) || !current.items.length) {
+if (!Array.isArray(current.items) || (!current.items.length && current.source !== 'Multilingual Frontier Insights')) {
   throw new Error('Current public snapshot is incomplete. Keeping the deployed site.');
 }
+const deletions = (await readEditorial()).filter(entry => entry.hidden);
+const visibleCandidates = items => applyEditorial(items, deletions);
 
 const external = Promise.all([
   Promise.all(newsFeeds.map(([source, url]) => collect(source, async () => {
@@ -74,13 +77,13 @@ try {
   console.warn(`arXiv: ${error.message}`);
 }
 
-const carried = [...current.items, ...base.items].filter(item =>
+const carried = visibleCandidates([...current.items, ...base.items]).filter(item =>
   ['online', 'hub'].includes(item.collection) && safeUrl(item.url));
 const priorPapers = uniqueItems([
-  ...curated.items.map(item => ({ ...item, curated: true })),
+  ...visibleCandidates(curated.items).map(item => ({ ...item, curated: true })),
   ...carried.filter(item => item.kind === 'paper'),
 ]);
-const newPapers = selectNewItems(priorPapers, discovered, 4);
+const newPapers = selectNewItems(priorPapers, visibleCandidates(discovered), 4);
 const papers = [...priorPapers, ...newPapers];
 const projects = new Map();
 for (const item of carried.filter(item => item.kind === 'project')) {
@@ -122,7 +125,8 @@ for (const paper of papers) {
   });
 }
 
-const newProjectKeys = [...projects.keys()].filter(key => !existingProjectKeys.has(key)).slice(0, 3);
+const newProjectKeys = visibleCandidates([...projects.values()].filter(item => !existingProjectKeys.has(item.repository.toLowerCase())))
+  .slice(0, 3).map(item => item.repository.toLowerCase());
 for (const key of projects.keys()) {
   if (!existingProjectKeys.has(key) && !newProjectKeys.includes(key)) projects.delete(key);
 }
@@ -158,7 +162,7 @@ const priorNews = uniqueItems([
   ...base.items.filter(item => item.kind === 'news' && item.collection === 'product' && safeUrl(item.url)),
   ...carried.filter(item => item.kind === 'news'),
 ]);
-const newNews = selectNewItems(priorNews, newsResults.flat().sort((a, b) => b.date.localeCompare(a.date)), 3);
+const newNews = selectNewItems(priorNews, visibleCandidates(newsResults.flat()).sort((a, b) => b.date.localeCompare(a.date)), 3);
 const news = [...priorNews, ...newNews];
 const items = [...papers, ...knownProjects, ...news];
 const itemIds = new Set(items.map(item => item.id));

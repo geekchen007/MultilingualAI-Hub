@@ -33,7 +33,9 @@ export async function readPublishedArchive() {
   const response = await fetch(url, { cache: 'no-store', signal: AbortSignal.timeout(18000) });
   if (!response.ok) throw new Error(`Public archive returned HTTP ${response.status}`);
   const snapshot = await response.json();
-  if (!Array.isArray(snapshot.items) || !snapshot.items.length) throw new Error('Public archive is empty');
+  if (!Array.isArray(snapshot.items) || (!snapshot.items.length && snapshot.source !== 'Multilingual Frontier Insights')) {
+    throw new Error('Public archive is invalid');
+  }
   return snapshot;
 }
 

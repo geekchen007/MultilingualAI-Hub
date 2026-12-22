@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>内容管理 · 多语言前沿洞察</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script type="module" src="/admin.mjs"></script>
+</head>
+<body>
+  <header>
+    <a href="https://geekchen007.github.io/MultilingualAI-Hub/">多语言前沿洞察</a>
+    <button id="logout" hidden>退出登录</button>
+  </header>
+  <main>
+    <h1>内容管理</h1>
+    <p id="status" role="status">正在加载…</p>
+    <a id="login" href="/login" hidden>使用 GitHub 登录</a>
+    <section id="workspace" hidden>
+      <div class="filters">
+        <label>检索<input id="search" type="search" placeholder="标题、条目 ID 或链接"></label>
+        <label>类型<select id="kind"><option value="">全部</option><option value="paper">论文</option><option value="project">项目</option><option value="news">新闻</option></select></label>
+      </div>
+      <ul id="items" aria-label="公开条目"></ul>
+    </section>
+    <dialog id="editor" aria-labelledby="editor-title">
+      <form id="edit-form">
+        <h2 id="editor-title">编辑条目</h2>
+        <label>标题<input name="title" maxlength="500" required></label>
+        <label>摘要<textarea name="summary" maxlength="4000" rows="5"></textarea></label>
+        <label>发布日期<input name="date" type="date"></label>
+        <label>原文链接<input name="url" type="url" maxlength="2048" required></label>
+        <p id="edit-error" role="alert"></p>
+        <div class="actions"><button type="button" id="cancel">取消</button><button type="submit">保存修改</button></div>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>

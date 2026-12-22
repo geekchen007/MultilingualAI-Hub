@@ -29,7 +29,7 @@ const date = value => {
   return new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'zh-CN', { year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(localValue));
 };
 const title = item => locale === 'zh' ? item.titleZh || item.title : item.titleEn || item.title;
-const summary = item => locale === 'zh' ? item.insight?.summaryZh || item.summaryZh || item.summary : item.insight?.summaryEn || item.summaryEn || item.github?.descriptionEn || T('synopsisPending');
+const summary = item => item.editorialSummary ?? (locale === 'zh' ? item.insight?.summaryZh || item.summaryZh || item.summary : item.insight?.summaryEn || item.summaryEn || item.github?.descriptionEn || T('synopsisPending'));
 function renderPaperSummary(item, synopsis = paperSummary(item, locale)) {
   if (!synopsis) {
     return `<p class="item-summary">${T('synopsisPending')} ${external(item.url, T('original'))}</p>`;
@@ -551,6 +551,7 @@ function render() {
     </aside><main>
       ${!writable && !loading ? `<div class="service-banner">${T('apiUnavailable')}</div>` : ''}
       ${analysisView || !publicSite && state.view === 'blog' && blogState.articleId ? '' : `<div class="page-heading"><div><div class="eyebrow">MULTILINGUAL FRONTIER INSIGHTS · GLOBAL SIGNALS</div><h1>${state.category === 'all' ? T(headingKey) : esc(D(state.category))}</h1><p>${T(state.view === 'blog' ? 'blogSubhead' : state.view === 'insights' ? 'insightsSubhead' : 'subhead')}</p></div><span class="snapshot">${T('snapshot')}<b>${date(content.generatedAt)}</b>${T('localPapers', { n: content.localImport?.importedPapers || 0 })}</span></div>`}
+      ${publicSite && state.view === 'saved' && content.adminUrl ? external(content.adminUrl, T('adminLogin'), 'text-button') : ''}
       ${state.view === 'overview' && state.category === 'all' ? pinnedRecommendations() : ''}
       ${state.view === 'overview' && state.category === 'all' ? globalAtlas(activeItems(), locale) : ''}
       ${state.view === 'overview' && state.category === 'all' ? productBriefSection(activeItems(), locale) : ''}
