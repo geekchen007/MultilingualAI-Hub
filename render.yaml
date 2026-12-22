@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: multilingualai-hub-admin
+    runtime: node
+    plan: free
+    branch: main
+    buildCommand: npm ci --omit=dev
+    startCommand: npm run start:admin
+    healthCheckPath: /
+    buildFilter:
+      paths:
+        - public-admin*
+        - package*.json
+        - core.mjs
+        - scripts/history-core.mjs
+        - scripts/public-editorial.mjs
+        - scripts/public-pins.mjs
+    envVars:
+      - key: NODE_VERSION
+        value: '24.x'

@@ -3,6 +3,19 @@ import { once } from 'node:events';
 import test from 'node:test';
 import { createAdminServer } from '../public-admin-server.mjs';
 
+test('the Render service can start before OAuth is configured without enabling login or writes', async t => {
+  const app = createAdminServer({ origin: 'https://example.onrender.com', allowUnconfigured: true });
+  app.listen(0, '127.0.0.1');
+  await once(app, 'listening');
+  t.after(() => app.close());
+  const endpoint = `http://127.0.0.1:${app.address().port}`;
+  assert.equal((await fetch(endpoint)).status, 200);
+  for (const path of ['/login', '/oauth/callback', '/api/items']) {
+    assert.equal((await fetch(`${endpoint}${path}`, { redirect: 'manual' })).status, 503);
+  }
+  assert.equal((await fetch(`${endpoint}/api/items`, { method: 'POST' })).status, 503);
+});
+
 test('administrator writes require the repository owner, a session, and a same-origin request', async t => {
   const item = { id: 'paper:example', kind: 'paper', title: 'Original', url: 'https://example.org/paper' };
   let userId = 9;

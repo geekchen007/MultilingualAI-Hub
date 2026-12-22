@@ -38,14 +38,15 @@ async function readAction(request) {
   throw new HttpError(400, '缺少有效的操作或条目 ID');
 }
 
-export function createAdminServer({ origin, clientId, clientSecret, ownerId = 9989714, request = fetch }) {
+export function createAdminServer({ origin, clientId, clientSecret, allowUnconfigured = false, ownerId = 9989714, request = fetch }) {
   const base = new URL(origin);
   const secure = base.protocol === 'https:';
   if (base.href !== `${base.origin}/` || base.username || base.password
     || (!secure && !(base.protocol === 'http:' && ['localhost', '127.0.0.1'].includes(base.hostname)))) {
     throw new Error('ADMIN_ORIGIN must be an HTTPS origin or a loopback preview origin');
   }
-  if (!clientId || !clientSecret) throw new Error('Configure the GitHub App client ID and secret');
+  const configured = Boolean(clientId && clientSecret);
+  if (!configured && !allowUnconfigured) throw new Error('Configure the GitHub App client ID and secret');
 
   const callback = new URL('/oauth/callback', base).href;
   const cookieName = name => `${secure ? '__Host-' : ''}admin_${name}`;
@@ -91,6 +92,7 @@ export function createAdminServer({ origin, clientId, clientSecret, ownerId = 99
         const body = await readFile(new URL(name, import.meta.url));
         return response.writeHead(200, { 'Content-Type': `${type}; charset=utf-8` }).end(body);
       }
+      if (!configured) throw new HttpError(503, '管理员登录尚在配置中');
       if (method === 'GET' && url.pathname === '/login') {
         const state = nonce();
         const verifier = nonce();
@@ -175,7 +177,8 @@ export function createAdminServer({ origin, clientId, clientSecret, ownerId = 99
 
 if (import.meta.main) {
   const server = createAdminServer({
-    origin: process.env.ADMIN_ORIGIN || 'http://127.0.0.1:4174',
+    origin: process.env.ADMIN_ORIGIN || process.env.RENDER_EXTERNAL_URL || 'http://127.0.0.1:4174',
+    allowUnconfigured: process.env.RENDER === 'true' && Boolean(process.env.RENDER_EXTERNAL_URL),
     clientId: process.env.ADMIN_GITHUB_CLIENT_ID, clientSecret: process.env.ADMIN_GITHUB_CLIENT_SECRET,
   });
   server.listen(Number(process.env.PORT || 4174), '0.0.0.0');
