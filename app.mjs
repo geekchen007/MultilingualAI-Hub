@@ -54,6 +54,14 @@ const moreLinks = [
   ['thanks', '致谢', 'Acknowledgements', 'star'],
   ['feedback', '反馈', 'Feedback', 'note'],
 ];
+const searchKeywords = [
+  { zh: '多语言', en: 'multilingual' },
+  { zh: 'LLM', en: 'LLM' },
+  { zh: 'ASR', en: 'ASR' },
+  { zh: '翻译', en: 'translation' },
+  { zh: '语音', en: 'speech' },
+  { zh: '全双工', en: 'full-duplex' },
+];
 const views = ['overview', 'news', 'insights', 'ranking', 'papers', 'projects', 'blog', ...(publicSite ? ['saved'] : [])];
 const kinds = { papers: 'paper', projects: 'project', news: 'news', insights: 'news' };
 const state = { view: 'overview', category: 'all', query: '', from: '', through: '', term: '', collection: 'all', type: 'all', sort: 'newest', codeOnly: false, unreadOnly: false, page: 1 };
@@ -563,6 +571,7 @@ function render() {
       ${state.view === 'ranking' ? rankingOverview() : ''}
       <div class="content-layout" ${state.view === 'blog' || analysisView ? 'hidden' : ''}><section class="content-section" id="results" tabindex="-1"><div class="section-heading"><div><span class="section-mark"></span><h2>${viewLabel(state.view === 'overview' ? 'library' : state.view)}</h2><span id="result-count" class="count"></span></div><button class="text-button" id="export-button">${T('export')}</button></div>
         <div class="search-box">${icon('search')}<input id="search" type="search" placeholder="${T('search')}" aria-label="${T('searchLabel')}" value="${esc(state.query)}"><kbd>/</kbd></div>
+        <div class="search-keywords" role="group" aria-label="${locale === 'zh' ? '常用关键词' : 'Popular keywords'}"><span class="search-keywords-label">${locale === 'zh' ? '常用关键词' : 'Popular'}</span>${searchKeywords.map(keyword => `<button type="button" class="search-keyword" data-search-keyword="${esc(keyword[locale])}">${esc(keyword[locale])}</button>`).join('')}</div>
         <div class="filter-bar"><div class="type-tabs" ${kinds[state.view] ? 'hidden' : ''}>${['all', 'paper', 'project', 'news'].map(kind => `<button class="type-tab ${state.type === kind ? 'active' : ''}" data-type="${kind}" aria-pressed="${state.type === kind}">${T(kind)}</button>`).join('')}</div><div class="sort-options"><select id="collection" aria-label="${T('source')}" ${state.view === 'insights' ? 'disabled' : ''}>${(state.view === 'insights' ? ['product'] : state.view === 'news' ? ['all', ...(publicSite ? [] : ['local']), 'hub', 'online'] : publicSite ? ['all', 'selected', 'hub', 'online'] : ['all', 'local', 'hub', 'online']).map(source => `<option value="${source}" ${state.collection === source ? 'selected' : ''}>${T(source === 'all' ? 'allSources' : source === 'selected' ? 'selectedPapers' : source)}</option>`).join('')}</select><label class="code-check"><input id="code-only" type="checkbox" ${state.codeOnly ? 'checked' : ''}>${T('codeOnly')}</label><label class="code-check"><input id="unread-only" type="checkbox" ${state.unreadOnly ? 'checked' : ''}>${T('unreadOnly')}</label><select id="sort" aria-label="${T('sort')}" ${publicSite && state.view === 'saved' ? 'hidden' : ''} ${state.view === 'ranking' ? 'disabled' : ''}>${['newest', 'oldest', 'title', 'stars', 'updated', 'added'].map(sort => `<option value="${sort}" ${state.sort === sort ? 'selected' : ''}>${T(sort === 'title' ? 'alphabetical' : sort)}</option>`).join('')}</select></div></div>
         <div id="active-filter"></div><div class="batch-bar" id="batch-bar"></div><div class="item-list" id="item-list" aria-live="polite"></div><div class="pagination" id="pagination"></div>
       </section><aside class="right-rail"><section class="rail-card"><div class="rail-heading"><h2>${T('research')}</h2><span>${T('total')} ${total}</span></div>${categories.map(category => `<div class="coverage-row"><div class="coverage-label"><span>${D(category.id)}</span><strong>${countDirection(category.id)}</strong></div><div class="coverage-bar" style="--category-color:${category.color}"><i style="width:${countDirection(category.id) / Math.max(1, ...categories.map(item => countDirection(item.id))) * 100}%"></i></div></div>`).join('')}<p class="rail-note">${T('statsHint')}</p></section>
@@ -771,6 +780,13 @@ document.addEventListener('click', async event => {
     const heading = document.getElementById(target.dataset.blogSection);
     heading?.focus({ preventScroll: true });
     heading?.scrollIntoView({ block: 'start' });
+    return;
+  }
+  if (target.dataset.searchKeyword) {
+    const search = $('#search');
+    search.value = target.dataset.searchKeyword;
+    search.dispatchEvent(new Event('input', { bubbles: true }));
+    search.focus({ preventScroll: true });
     return;
   }
   if (target.matches('a[href="#paper-analysis"]')) {

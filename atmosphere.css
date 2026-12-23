@@ -888,6 +888,23 @@
 }
 
 [data-theme="light"] .search-box input::placeholder,
+[data-theme="light"] .search-keywords-label {
+  color: #6b829b;
+}
+
+[data-theme="light"] .search-keyword {
+  border-color: rgba(40, 120, 232, 0.16);
+  background: rgba(40, 120, 232, 0.055);
+  color: #315b80;
+}
+
+[data-theme="light"] .search-keyword:hover {
+  border-color: rgba(40, 120, 232, 0.34);
+  background: rgba(40, 120, 232, 0.11);
+  color: #174f8b;
+}
+
+[data-theme="light"] .note-editor textarea::placeholder,
 [data-theme="light"] .sort-options select,
 [data-theme="light"] .code-check,
 [data-theme="light"] .batch-bar {
