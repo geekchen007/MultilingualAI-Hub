@@ -239,7 +239,7 @@ npm run export:public
 
 管理员身份以仓库所有者的 GitHub 用户 ID 核验。客户端密钥只配置在管理服务中。管理服务重启后需要重新登录。
 
-使用 Render 时，可从本仓库的 `render.yaml` 创建免费 Web Service。Render 提供管理服务地址，可以省略 `ADMIN_ORIGIN`。创建后，先用分配的地址设置 GitHub App 回调，再把客户端 ID 和密钥加到 Render 的 Environment 设置中。内容编辑提交只会触发公开站发布，Render 不会为这类数据提交重启服务。
+当前管理服务部署在 Railway，地址为 <https://multilingualai-hub-admin-production.up.railway.app>。新建 Railway 服务时选择本仓库，并采用 `render.yaml` 中的构建、启动和健康检查设置；服务需要配置 `ADMIN_ORIGIN`、`ADMIN_GITHUB_CLIENT_ID` 和 `ADMIN_GITHUB_CLIENT_SECRET`。GitHub App 的用户授权回调地址填写为 `<管理服务地址>/oauth/callback`。内容编辑提交只会触发公开站发布，不会重启管理服务。
 
 ## 命令一览
 
