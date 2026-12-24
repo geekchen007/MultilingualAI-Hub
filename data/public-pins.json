@@ -1,4 +1,5 @@
 [
+  "project:QwenLM/Qwen-Image-2.1",
   "project:facebookresearch/omnilingual-asr",
   "project:QwenLM/Qwen3-TTS",
   "arxiv:2612.32416",
