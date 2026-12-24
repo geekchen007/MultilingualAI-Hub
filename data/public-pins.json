@@ -1,4 +1,5 @@
 [
+  "project:facebookresearch/omnilingual-asr",
   "project:QwenLM/Qwen3-TTS",
   "arxiv:2612.32416",
   "arxiv:2611.37088",
