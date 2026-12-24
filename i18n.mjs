@@ -1,7 +1,7 @@
 export const messages = {
-  authorRecommendations: ['作者推荐', 'Author picks'],
+  authorRecommendations: ['KUN推荐', 'KUN picks'],
   adminLogin: ['管理员登录', 'Admin sign-in'],
-  emptyRecommendations: ['暂无作者推荐', 'No author picks yet'],
+  emptyRecommendations: ['暂无KUN推荐', 'No KUN picks yet'],
   brand: ['多语言前沿洞察', 'Multilingual Frontier Insights'],
   title: ['全球多语言智能研究图谱', 'A global atlas of multilingual intelligence'],
   overview: ['总览', 'Overview'], news: ['热点新闻', 'Hot News'], insights: ['产品洞察', 'Product Insights'], ranking: ['完整热点榜', 'Full Hot List'], papers: ['论文', 'Papers'], projects: ['开源项目', 'Projects'], blog: ['技术博客', 'Technical Blog'], saved: ['我的收藏', 'Saved'], trash: ['回收站', 'Trash'],

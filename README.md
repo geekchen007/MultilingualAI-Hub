@@ -223,19 +223,19 @@ npm run export:public
 
 公开版本输出到 `.local/public-site`，只包含适合公开的 Hub 与在线来源条目；个人笔记、完整路径和本地来源映射不会进入导出结果。
 
-### 作者推荐与置顶
+### KUN推荐与置顶
 
-仓库所有者登录 GitHub 后，打开 [公开站发布工作流](https://github.com/geekchen007/MultilingualAI-Hub/actions/workflows/public-archive.yml)，选择 **Run workflow**，分支用 `main`。`action` 选择 `pin` 或 `unpin`，在 `target` 填写已公开条目的原文链接或归档 ID。执行成功后，「作者推荐」页和首页顶部会向所有访客展示同一份推荐列表。
+仓库所有者登录 GitHub 后，打开 [公开站发布工作流](https://github.com/geekchen007/MultilingualAI-Hub/actions/workflows/public-archive.yml)，选择 **Run workflow**，分支用 `main`。`action` 选择 `pin` 或 `unpin`，在 `target` 填写已公开条目的原文链接或归档 ID。执行成功后，「KUN推荐」页和首页顶部会向所有访客展示同一份推荐列表。
 
 置顶顺序记录在 `data/public-pins.json`，最近置顶的排在最前。再次置顶可把条目移到首位。定时采集会保留仍有有效链接的置顶条目。
 
 ### 站内内容管理
 
-管理页按「全部内容、论文、项目、新闻、作者推荐」分区展示，每个分区显示条目数并支持分批加载，顶部检索会跨分区筛选。管理服务支持检索论文、项目和新闻，修改标题、摘要、发布日期及原文链接，删除条目，以及推荐置顶。删除会从公开站移除条目，并阻止后续采集重新发布同一来源的条目。编辑和删除记录存放在 `data/public-editorial.json`。提交会进入现有的 GitHub Pages 发布流程。
+管理页按「全部内容、论文、项目、新闻、KUN推荐」分区展示，每个分区显示条目数并支持分批加载，顶部检索会跨分区筛选。管理服务支持检索论文、项目和新闻，修改标题、摘要、发布日期及原文链接，删除条目，以及推荐置顶。删除会从公开站移除条目，并阻止后续采集重新发布同一来源的条目。编辑和删除记录存放在 `data/public-editorial.json`。提交会进入现有的 GitHub Pages 发布流程。
 
 1. 在 GitHub 创建一个 GitHub App，只安装到 `geekchen007/MultilingualAI-Hub`。将仓库的 **Contents** 权限设为 **Read and write**，关闭 webhooks，并将用户授权回调设为管理服务的 `/oauth/callback` 地址。
 2. 在支持 Node.js 24 的服务上运行 `npm run start:admin`。在托管服务的环境变量中配置 `ADMIN_ORIGIN`、`ADMIN_GITHUB_CLIENT_ID` 和 `ADMIN_GITHUB_CLIENT_SECRET`。`ADMIN_ORIGIN` 填管理服务的 HTTPS 地址。服务使用托管环境的 `PORT`，默认端口为 `4174`。
-3. 在 GitHub 仓库的 Actions 变量中设置 `PUBLIC_ADMIN_URL` 为同一 HTTPS 地址，再运行一次公开站发布工作流。「作者推荐」页会出现「管理员登录」入口。
+3. 在 GitHub 仓库的 Actions 变量中设置 `PUBLIC_ADMIN_URL` 为同一 HTTPS 地址，再运行一次公开站发布工作流。「KUN推荐」页会出现「管理员登录」入口。
 
 管理员身份以仓库所有者的 GitHub 用户 ID 核验。客户端密钥只配置在管理服务中。管理服务重启后需要重新登录。
 

@@ -218,7 +218,7 @@ function updateOverview() {
 function updateNote() {
   $('result-note').textContent = view.query
     ? `关键词“${view.query}”匹配 ${view.matchingCount} 条 · 共 ${view.totals.all} 条`
-    : `共 ${view.totals.all} 条公开内容 · ${view.pinnedCount} 条作者推荐`;
+    : `共 ${view.totals.all} 条公开内容 · ${view.pinnedCount} 条KUN推荐`;
 }
 
 function render() {

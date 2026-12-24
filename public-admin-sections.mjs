@@ -3,7 +3,7 @@ export const ZONES = [
   { id: 'paper', label: '论文' },
   { id: 'project', label: '项目' },
   { id: 'news', label: '新闻' },
-  { id: 'pinned', label: '作者推荐' },
+  { id: 'pinned', label: 'KUN推荐' },
 ];
 
 export function matchesQuery(item, query) {
