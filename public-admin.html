@@ -8,20 +8,34 @@
   <script type="module" src="/admin.mjs"></script>
 </head>
 <body>
-  <header>
-    <a href="https://geekchen007.github.io/MultilingualAI-Hub/">多语言前沿洞察</a>
-    <button id="logout" hidden>退出登录</button>
+  <header class="topbar">
+    <a class="brand" href="https://geekchen007.github.io/MultilingualAI-Hub/" target="_blank" rel="noopener">多语言前沿洞察</a>
+    <div class="topbar-actions">
+      <a class="quiet-link" href="https://geekchen007.github.io/MultilingualAI-Hub/" target="_blank" rel="noopener">查看公开站</a>
+      <button id="logout" type="button" hidden>退出登录</button>
+    </div>
   </header>
   <main>
-    <h1>内容管理</h1>
-    <p id="status" role="status">正在加载…</p>
-    <a id="login" href="/login" hidden>使用 GitHub 登录</a>
-    <section id="workspace" hidden>
-      <div class="filters">
-        <label>检索<input id="search" type="search" placeholder="标题、条目 ID 或链接"></label>
-        <label>类型<select id="kind"><option value="">全部</option><option value="paper">论文</option><option value="project">项目</option><option value="news">新闻</option></select></label>
+    <div class="page-head">
+      <div>
+        <h1>内容管理</h1>
+        <p id="status" role="status">正在加载…</p>
       </div>
-      <ul id="items" aria-label="公开条目"></ul>
+      <a id="login" class="primary-link" href="/login" hidden>使用 GitHub 登录</a>
+    </div>
+    <section id="workspace" hidden aria-label="内容管理">
+      <nav id="overview" class="overview" aria-label="内容分区">
+        <button type="button" class="stat" data-zone="all" aria-pressed="true"><span class="stat-label">全部内容</span><strong class="stat-value">–</strong></button>
+        <button type="button" class="stat" data-zone="paper" aria-pressed="false"><span class="stat-label">论文</span><strong class="stat-value">–</strong></button>
+        <button type="button" class="stat" data-zone="project" aria-pressed="false"><span class="stat-label">项目</span><strong class="stat-value">–</strong></button>
+        <button type="button" class="stat" data-zone="news" aria-pressed="false"><span class="stat-label">新闻</span><strong class="stat-value">–</strong></button>
+        <button type="button" class="stat" data-zone="pinned" aria-pressed="false"><span class="stat-label">作者推荐</span><strong class="stat-value">–</strong></button>
+      </nav>
+      <div class="toolbar">
+        <label class="search-field"><span>检索</span><input id="search" type="search" placeholder="标题、条目 ID 或链接"></label>
+        <p id="result-note" class="result-note" aria-live="polite"></p>
+      </div>
+      <div id="zones" class="zones"></div>
     </section>
     <dialog id="editor" aria-labelledby="editor-title">
       <form id="edit-form">

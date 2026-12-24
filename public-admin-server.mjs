@@ -9,6 +9,7 @@ const archiveUrl = 'https://geekchen007.github.io/MultilingualAI-Hub/data/conten
 const files = new Map([
   ['/', ['public-admin.html', 'text/html']],
   ['/admin.mjs', ['public-admin-client.mjs', 'application/javascript']],
+  ['/public-admin-sections.mjs', ['public-admin-sections.mjs', 'application/javascript']],
   ['/admin.css', ['public-admin.css', 'text/css']],
 ]);
 const nonce = () => randomBytes(32).toString('base64url');

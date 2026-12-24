@@ -231,7 +231,7 @@ npm run export:public
 
 ### 站内内容管理
 
-管理服务支持检索论文、项目和新闻，修改标题、摘要、发布日期及原文链接，删除条目，以及推荐置顶。删除会从公开站移除条目，并阻止后续采集重新发布同一来源的条目。编辑和删除记录存放在 `data/public-editorial.json`。提交会进入现有的 GitHub Pages 发布流程。
+管理页按「全部内容、论文、项目、新闻、作者推荐」分区展示，每个分区显示条目数并支持分批加载，顶部检索会跨分区筛选。管理服务支持检索论文、项目和新闻，修改标题、摘要、发布日期及原文链接，删除条目，以及推荐置顶。删除会从公开站移除条目，并阻止后续采集重新发布同一来源的条目。编辑和删除记录存放在 `data/public-editorial.json`。提交会进入现有的 GitHub Pages 发布流程。
 
 1. 在 GitHub 创建一个 GitHub App，只安装到 `geekchen007/MultilingualAI-Hub`。将仓库的 **Contents** 权限设为 **Read and write**，关闭 webhooks，并将用户授权回调设为管理服务的 `/oauth/callback` 地址。
 2. 在支持 Node.js 24 的服务上运行 `npm run start:admin`。在托管服务的环境变量中配置 `ADMIN_ORIGIN`、`ADMIN_GITHUB_CLIENT_ID` 和 `ADMIN_GITHUB_CLIENT_SECRET`。`ADMIN_ORIGIN` 填管理服务的 HTTPS 地址。服务使用托管环境的 `PORT`，默认端口为 `4174`。
