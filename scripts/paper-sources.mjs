@@ -10,7 +10,22 @@ export function repositoryLink(text) {
   return { repository, codeUrl: `https://github.com/${repository}`, codeOrigin: 'author-abstract' };
 }
 
-export function parseArxivFeed(xml, now = new Date().toISOString(), curatedCategories = {}) {
+export function discoveryPaperCategories(title, abstract) {
+  const multilingualSpeech = /multilingual|cross.lingual|code.switch|low.resource|under.resourced|\bfleurs\b|\bcommon voice\b/iu.test(`${title} ${abstract}`);
+  const textInImages = /multilingual|\bocr\b|\btext\b|document|glyph/iu.test(title);
+  const liveInteraction = /full.duplex|streaming.{0,40}(?:interaction|conversation|dialogue)|real.time.{0,20}(?:spoken|voice)/iu.test(title);
+  return historyCategories(title).filter(category => {
+    if (category === 'asr' || category === 'tts') return multilingualSpeech;
+    if (category === 'image' || category === 'edit') return textInImages;
+    if (category === 'omni') return liveInteraction;
+    return true;
+  });
+}
+
+export function parseArxivFeed(
+  xml, now = new Date().toISOString(), curatedCategories = {},
+  categoryForPaper = (title, abstract) => historyCategories(`${title} ${abstract}`),
+) {
   const output = [];
   for (const match of xml.matchAll(/<entry>([\s\S]*?)<\/entry>/gu)) {
     const entry = match[1];
@@ -19,7 +34,7 @@ export function parseArxivFeed(xml, now = new Date().toISOString(), curatedCateg
     if (!rawId) continue;
     const title = field('title');
     const abstract = field('summary');
-    const categories = curatedCategories[rawId] || historyCategories(`${title} ${abstract}`);
+    const categories = curatedCategories[rawId] || categoryForPaper(title, abstract);
     if (!categories.length) continue;
     const words = abstract ? abstract.split(/\s+/u) : [];
     const excerpt = words.slice(0, 20).join(' ') + (words.length > 20 ? '…' : '');

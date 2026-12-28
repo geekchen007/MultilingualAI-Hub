@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
+import { setTimeout as delay } from 'node:timers/promises';
 import { classify, safeUrl, uniqueItems } from '../core.mjs';
-import { parseArxivFeed } from './paper-sources.mjs';
+import { discoveryPaperCategories, parseArxivFeed } from './paper-sources.mjs';
 import { writePublicSnapshot } from './public-snapshot.mjs';
 import { readPublicPins } from './public-pins.mjs';
 import { applyEditorial, readEditorial } from './public-editorial.mjs';
@@ -62,31 +63,40 @@ const external = Promise.all([
     })))),
 ]);
 
-let discovered = [];
-let arxivOk = false;
-try {
-  const query = '(all:multilingual AND (all:"speech recognition" OR all:"text-to-speech" OR all:"machine translation" OR all:"large language model" OR all:LLM)) OR all:"full-duplex" OR all:"simultaneous speech translation" OR all:"in-image machine translation" OR all:"scene text editing" OR all:"multilingual image editing" OR all:"text-centric image editing" OR all:"multi-turn image editing"';
-  const params = new URLSearchParams({
-    search_query: query, sortBy: 'submittedDate', sortOrder: 'descending', max_results: '60',
-  });
-  const response = await request(`https://export.arxiv.org/api/query?${params}`);
-  const xml = await response.text();
-  if (!xml.includes('<feed') || !xml.includes('<entry>') || xml.includes('http://arxiv.org/api/errors')) {
-    throw new Error('Unexpected arXiv feed');
-  }
-  discovered = parseArxivFeed(xml, now).filter(item => item.date <= now.slice(0, 10));
-  arxivOk = true;
-} catch (error) {
-  console.warn(`arXiv: ${error.message}`);
-}
-
 const carried = visibleCandidates([...current.items, ...base.items]).filter(item =>
   ['online', 'hub'].includes(item.collection) && safeUrl(item.url));
 const priorPapers = uniqueItems([
   ...visibleCandidates(curated.items).map(item => ({ ...item, curated: true })),
   ...carried.filter(item => item.kind === 'paper'),
 ]);
-const newPapers = selectNewItems(priorPapers, visibleCandidates(discovered), 4);
+let arxivOk = false;
+async function findPapers(label, query, maxResults, categoryForPaper) {
+  return collect(label, async () => {
+    const params = new URLSearchParams({
+      search_query: query, sortBy: 'submittedDate', sortOrder: 'descending', max_results: String(maxResults),
+    });
+    const xml = await (await request(`https://export.arxiv.org/api/query?${params}`)).text();
+    if (!/<feed\b/u.test(xml) || xml.includes('http://arxiv.org/api/errors')) {
+      throw new Error('Unexpected arXiv feed');
+    }
+    arxivOk = true;
+    const candidates = parseArxivFeed(xml, now, {}, categoryForPaper)
+      .filter(item => item.date && item.date <= now.slice(0, 10));
+    console.log(`${label}: ${candidates.length} classified candidates`);
+    return visibleCandidates(candidates);
+  });
+}
+
+const paperLimit = 4;
+const query = '(all:multilingual AND (all:"speech recognition" OR all:"text-to-speech" OR all:"machine translation" OR all:"large language model" OR all:LLM)) OR all:"full-duplex" OR all:"simultaneous speech translation" OR all:"in-image machine translation" OR all:"scene text editing" OR all:"multilingual image editing" OR all:"text-centric image editing" OR all:"multi-turn image editing"';
+const discovered = await findPapers('arXiv keyword search', query, 60);
+let newPapers = selectNewItems(priorPapers, discovered, paperLimit);
+if (newPapers.length < paperLimit) {
+  const discoveryQuery = '(cat:cs.CL OR cat:cs.SD OR cat:eess.AS OR cat:cs.CV) AND (all:multilingual OR all:"cross-lingual" OR all:"speech recognition" OR all:"text-to-speech" OR all:"speech synthesis" OR all:"voice cloning" OR all:"machine translation" OR all:"speech translation" OR all:"image translation" OR all:"text editing" OR all:"full-duplex" OR all:"omni-modal")';
+  await delay(3000);
+  const supplemental = await findPapers('arXiv subject search', discoveryQuery, 100, discoveryPaperCategories);
+  newPapers = selectNewItems(priorPapers, [...discovered, ...supplemental], paperLimit);
+}
 const papers = [...priorPapers, ...newPapers];
 const projects = new Map();
 for (const item of carried.filter(item => item.kind === 'project')) {
@@ -182,5 +192,5 @@ await writePublicSnapshot({
   update: { arxivSucceeded: arxivOk, projectsRefreshed: updated, added },
   items: recordSiteCollection(items, current.items, historicalPublications, now),
 });
-console.log(`Selected: ${curated.items.length}; arXiv candidates: ${discovered.length}; GitHub metrics refreshed: ${updated}; total: ${papers.length + knownProjects.length + news.length}`);
+console.log(`Selected: ${curated.items.length}; GitHub metrics refreshed: ${updated}; total: ${papers.length + knownProjects.length + news.length}`);
 console.log(`New items: ${added.papers} papers, ${added.projects} projects, ${added.news} news`);
