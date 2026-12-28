@@ -805,18 +805,17 @@ document.addEventListener('click', async event => {
     return;
   }
   if (target.dataset.category) {
-    state.category = target.dataset.category;
-    state.page = 1;
+    const category = target.dataset.category;
+    const route = category === 'all' ? '#overview' : `#overview?direction=${category}`;
+    if (location.hash !== route) history.pushState(null, '', route);
+    readRoute();
     selected.clear();
     render();
-    writeRoute();
-    if (state.view === 'overview') {
-      const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-      requestAnimationFrame(() => {
-        if (state.category === 'all') window.scrollTo({ top: 0, behavior });
-        else $('.technology-map')?.scrollIntoView({ block: 'start', behavior });
-      });
-    }
+    const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    requestAnimationFrame(() => {
+      if (category === 'all') window.scrollTo({ top: 0, behavior });
+      else $('.technology-map')?.scrollIntoView({ block: 'start', behavior });
+    });
     return;
   }
   if (target.dataset.type) { state.type = target.dataset.type; filterChanged(); return; }
