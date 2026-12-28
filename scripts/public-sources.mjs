@@ -7,6 +7,15 @@ export const newsFeeds = [
   ['Hugging Face', 'https://huggingface.co/blog/feed.xml'],
 ];
 
+export async function collectProjectSearch(loadPage) {
+  const { items = [], total_count } = await loadPage(1);
+  if (total_count > items.length) {
+    const { items: next = [] } = await loadPage(2);
+    return [...items, ...next];
+  }
+  return items;
+}
+
 export function parseNewsFeed(xml, source, now) {
   // shortcut: RSS item fields only, use an XML parser when adding Atom sources
   const items = [];

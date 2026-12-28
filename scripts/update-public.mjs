@@ -4,7 +4,7 @@ import { parseArxivFeed } from './paper-sources.mjs';
 import { writePublicSnapshot } from './public-snapshot.mjs';
 import { readPublicPins } from './public-pins.mjs';
 import { applyEditorial, readEditorial } from './public-editorial.mjs';
-import { newsFeeds, parseNewsFeed, recordSiteCollection, selectNewItems } from './public-sources.mjs';
+import { collectProjectSearch, newsFeeds, parseNewsFeed, recordSiteCollection, selectNewItems } from './public-sources.mjs';
 
 const archive = new URL('../.local/public-site/data/content.json', import.meta.url);
 const curatedFile = new URL('../data/public-selected.json', import.meta.url);
@@ -52,15 +52,14 @@ const external = Promise.all([
     return parseNewsFeed(xml, source, now);
   }))),
   Promise.all(['"speech recognition"', '"text-to-speech"', '"machine translation"'].map(topic =>
-    collect(`GitHub search ${topic}`, async () => {
+    collectProjectSearch(page => collect(`GitHub search ${topic}, page ${page}`, async () => {
       const recent = new Date(Date.parse(now) - 90 * 86400000).toISOString().slice(0, 10);
       const params = new URLSearchParams({
         q: `multilingual ${topic} in:name,description,topics is:public archived:false fork:false stars:>=5 pushed:>=${recent}`,
-        sort: 'updated', per_page: '20',
+        sort: 'updated', per_page: '20', page: String(page),
       });
-      const { items } = await (await request(`https://api.github.com/search/repositories?${params}`, githubHeaders)).json();
-      return items;
-    }))),
+      return (await request(`https://api.github.com/search/repositories?${params}`, githubHeaders)).json();
+    })))),
 ]);
 
 let discovered = [];
