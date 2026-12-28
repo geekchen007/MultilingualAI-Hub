@@ -15,6 +15,7 @@ on:
       - 'i18n.mjs'
       - 'scripts/export-public.mjs'
       - 'scripts/public-blog.mjs'
+      - 'public-blog.css'
       - 'scripts/public-snapshot.mjs'
       - 'scripts/public-pins.mjs'
       - 'scripts/public-editorial.mjs'

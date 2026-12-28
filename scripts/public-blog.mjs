@@ -71,12 +71,12 @@ function renderArticleBody(body) {
   return { html, sections };
 }
 
-function renderShelf({ id, title, posts }, entries) {
+function renderShelf({ id, title, posts }, entries, level = 2) {
   const postsInShelf = posts.map(postId => entries.get(postId));
   const rows = sortBlogPosts(postsInShelf, { sort: 'newest' }).map(post => {
     const published = post.publishedAt ? escape(post.publishedAt.slice(0, 10)) : '';
     return `<li data-post-id="${escape(post.id)}" data-title-zh="${escape(post.titleZh)}" data-published-at="${published}"><article class="blog-index-card">
-      <h3><a href="./${escape(post.id)}.html?v=shared1">${escape(post.titleZh)} <span aria-hidden="true">↗</span></a></h3>
+      <h${level + 1}><a href="./${escape(post.id)}.html?v=shared1">${escape(post.titleZh)} <span aria-hidden="true">↗</span></a></h${level + 1}>
       <p class="blog-index-description">${escape(post.summaryZh)}</p>
       <ul class="blog-row-meta" aria-label="文章信息">
         ${post.topics.map(topic => `<li>${escape(topic)}</li>`).join('')}
@@ -87,7 +87,7 @@ function renderShelf({ id, title, posts }, entries) {
   }).join('\n');
   return `<section class="blog-shelf blog-shelf-${id}" id="${id}" aria-labelledby="${id}-heading">
     <div class="blog-shelf-heading">
-      <h2 id="${id}-heading">${title}</h2><span>${posts.length} 篇</span>
+      <h${level} id="${id}-heading">${title}</h${level}><span>${posts.length} 篇</span>
     </div>
     <ul class="blog-index-list">${rows}</ul>
   </section>`;
@@ -118,9 +118,7 @@ export async function exportPublicBlog() {
   const posts = input.posts.filter(post => Object.hasOwn(editions, post.id));
   if (posts.length !== Object.keys(editions).length) throw new Error('Public blog editions are incomplete.');
   const digests = await readDigestPosts();
-  const publishedShelves = digests.length
-    ? [{ id: 'builder-daily', title: 'AI Builder 日报', posts: digests.map(post => post.id) }, ...shelves]
-    : shelves;
+  const dailyShelf = { id: 'builder-daily', title: 'AI Builder 日报', posts: digests.map(post => post.id) };
   await mkdir(output, { recursive: true });
   await copyFile(new URL('public-blog.css', root), new URL('article.css', output));
   const published = await Promise.all([...posts, ...digests].map(async post => {
@@ -186,7 +184,7 @@ export async function exportPublicBlog() {
   <link rel="stylesheet" href="../site-palette.css?v=ui4">
   <link rel="stylesheet" href="../atmosphere.css?v=omni-system1">
   <link rel="stylesheet" href="../subpage.css?v=shared1">
-  <link rel="stylesheet" href="./article.css?v=shared1">
+  <link rel="stylesheet" href="./article.css?v=blog-columns1">
   <link rel="stylesheet" href="../reading.css">
   <script type="module" src="../public-blog-client.mjs?v=shared1"></script>
 </head>
@@ -198,8 +196,9 @@ export async function exportPublicBlog() {
         <h1>技术博客</h1>
         <p>多语言智能的技术综述与专题研究</p>
       </div>
-      <nav class="blog-index-topics" aria-label="浏览专题">
-        ${publishedShelves.map(({ id, title }) => `<a href="#${id}">${title}</a>`).join('')}
+      <nav class="blog-index-topics" aria-label="浏览栏目">
+        <a href="#builder-daily">AI Builder 日报</a>
+        <a href="#other-articles">其他技术文章</a>
       </nav>
     </header>
     <div class="blog-index-toolbar">
@@ -210,7 +209,13 @@ export async function exportPublicBlog() {
       </select>
     </div>
     <div class="blog-index-layout">
-      ${publishedShelves.map(shelf => renderShelf(shelf, publishedById)).join('\n')}
+      ${renderShelf(dailyShelf, publishedById)}
+      <section class="blog-other-articles" id="other-articles" aria-labelledby="other-articles-heading">
+        <div class="blog-shelf-heading">
+          <h2 id="other-articles-heading">其他技术文章</h2><span>${posts.length} 篇</span>
+        </div>
+        ${shelves.map(shelf => renderShelf(shelf, publishedById, 3)).join('\n')}
+      </section>
     </div>
   </main>
 </body>
