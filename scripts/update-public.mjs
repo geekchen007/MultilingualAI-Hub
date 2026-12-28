@@ -4,10 +4,14 @@ import { parseArxivFeed } from './paper-sources.mjs';
 import { writePublicSnapshot } from './public-snapshot.mjs';
 import { readPublicPins } from './public-pins.mjs';
 import { applyEditorial, readEditorial } from './public-editorial.mjs';
-import { newsFeeds, parseNewsFeed, selectNewItems } from './public-sources.mjs';
+import { newsFeeds, parseNewsFeed, recordSiteCollection, selectNewItems } from './public-sources.mjs';
 
 const archive = new URL('../.local/public-site/data/content.json', import.meta.url);
 const curatedFile = new URL('../data/public-selected.json', import.meta.url);
+// Legacy batch timestamps matched to successful public deployments.
+const historicalPublications = JSON.parse(
+  await readFile(new URL('../data/public-collection-dates.json', import.meta.url), 'utf8'),
+);
 const archiveUrl = process.env.PUBLIC_ARCHIVE_URL
   || 'https://geekchen007.github.io/MultilingualAI-Hub/data/content.json';
 const now = new Date().toISOString();
@@ -177,7 +181,7 @@ if (!arxivOk && !updated && !newNews.length) throw new Error('Public sources fai
 await writePublicSnapshot({
   ...base, generatedAt: now,
   update: { arxivSucceeded: arxivOk, projectsRefreshed: updated, added },
-  items,
+  items: recordSiteCollection(items, current.items, historicalPublications, now),
 });
 console.log(`Selected: ${curated.items.length}; arXiv candidates: ${discovered.length}; GitHub metrics refreshed: ${updated}; total: ${papers.length + knownProjects.length + news.length}`);
 console.log(`New items: ${added.papers} papers, ${added.projects} projects, ${added.news} news`);

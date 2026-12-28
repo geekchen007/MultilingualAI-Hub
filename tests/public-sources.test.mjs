@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { parseNewsFeed, selectNewItems } from '../scripts/public-sources.mjs';
+import { parseNewsFeed, recordSiteCollection, selectNewItems } from '../scripts/public-sources.mjs';
 
 test('RSS keeps relevant, dated news and rejects unsafe links', () => {
   const item = (title, url, date) => `<item><title>${title}</title><link>${url}</link>
@@ -23,4 +23,19 @@ test('existing items and duplicates do not consume the collection limit', () => 
   const items = Array.from({ length: 6 }, (_, id) => ({ id, title: `Item ${id}` }));
   assert.deepEqual(selectNewItems(items.slice(0, 2), [items[0], items[2], items[2], ...items.slice(3)], 3),
     items.slice(2, 5));
+});
+
+test('first public inclusion survives later builds and historical dates need publication evidence', () => {
+  const first = '2026-12-24T09:00:00Z';
+  const next = '2026-12-25T09:00:00Z';
+  const imported = '2026-12-01T00:00:00Z';
+  const previous = [
+    { id: 'existing', siteAddedAt: first },
+    { id: 'verified', addedAt: imported },
+    { id: 'legacy', archivedOn: '2026-11-01' },
+  ];
+  const items = [...previous.map(({ id }) => ({ id, addedAt: next })), { id: 'new', addedAt: imported }];
+  const dates = recordSiteCollection(items, previous, { [imported]: first }, next)
+    .map(item => item.siteAddedAt);
+  assert.deepEqual(dates, [first, first, null, next]);
 });

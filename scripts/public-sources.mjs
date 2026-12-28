@@ -38,3 +38,13 @@ export function selectNewItems(existing, candidates, limit) {
   return uniqueItems([...prior, ...candidates.filter(item => !ids.has(item.id))])
     .slice(prior.length, prior.length + limit);
 }
+
+export function recordSiteCollection(items, previousItems, historicalPublications, now) {
+  const previousDates = new Map(previousItems.map(item => [
+    item.id, item.siteAddedAt ?? historicalPublications[item.addedAt] ?? null,
+  ]));
+  return items.map(item => ({
+    ...item,
+    siteAddedAt: previousDates.has(item.id) ? previousDates.get(item.id) : now,
+  }));
+}

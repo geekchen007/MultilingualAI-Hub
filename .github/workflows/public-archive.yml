@@ -18,6 +18,7 @@ on:
       - 'scripts/public-editorial.mjs'
       - 'data/public-pins.json'
       - 'data/public-editorial.json'
+      - 'data/public-collection-dates.json'
   schedule:
     - cron: '37 */6 * * *'
   workflow_dispatch:

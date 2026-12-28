@@ -14,6 +14,7 @@ export const messages = {
   source: ['内容来源', 'Source'], allSources: ['全部来源', 'All sources'], local: ['我的本地阅读', 'Local reading'], hub: ['Hub 归档', 'Hub archive'], online: ['在线发现', 'Online discovery'],
   codeOnly: ['含代码', 'With code'], unreadOnly: ['仅未读', 'Unread only'], sort: ['排序方式', 'Sort order'], newest: ['发表日期：最新', 'Published: newest'], oldest: ['发表日期：最早', 'Published: oldest'], alphabetical: ['按标题', 'Title'], stars: ['Stars', 'Stars'], updated: ['最近代码活动', 'Recent code activity'], added: ['收录日期：最新', 'Collected: newest'], addedOldest: ['收录日期：最早', 'Collected: oldest'],
   collectedRange: ['收录日期', 'Collection date'], collectedFrom: ['起始', 'From'], collectedThrough: ['截止', 'Through'],
+  siteCollected: ['网站收录日期', 'Date added to this site'],
   clearCollected: ['清除日期', 'Clear dates'], collectedRangeError: ['起始日期不能晚于截止日期。', 'The start date must be on or before the end date.'],
   library: ['研究资料', 'Research library'], export: ['导出结果', 'Export results'], total: ['全库', 'Entire library'], results: ['当前结果', 'Matching results'],
   selectAll: ['选中当前页', 'Select this page'], selectItem: ['选择资料', 'Select item'], selectionLimit: ['每次最多选择 100 项，请分批操作', 'Select up to 100 items per batch'], selected: ['已选 {n} 项', '{n} selected'], batchSave: ['批量收藏', 'Save selected'], batchRead: ['标记已读', 'Mark read'], batchTrash: ['移入回收站', 'Move to trash'], restore: ['恢复', 'Restore'], clear: ['清除', 'Clear'], clearFilters: ['清除筛选', 'Clear filters'],

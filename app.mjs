@@ -3,8 +3,8 @@ import { blogCategories, blogSortLabels, filterBlogPosts, normalizeBlogSort } fr
 import { renderOmniSystem } from './omni-system.mjs';
 import { paperSummary } from './paper-summary.mjs';
 import { paperTrend, paperTerms, isPaperDate, matchesPaperTrend } from './paper-trends.mjs';
-import { categories, collectionTime, hotScore, rankHotItems, selectItems, safeUrl, toBibtex } from './core.mjs?v=collection-date1';
-import { t, direction } from './i18n.mjs?v=collection-date1';
+import { categories, collectionTime, hotScore, rankHotItems, selectItems, safeUrl, toBibtex } from './core.mjs?v=site-collection1';
+import { t, direction } from './i18n.mjs?v=site-collection1';
 import { icon } from './icons.mjs';
 import { research, references, benchmarks, feeds, modelIndex, complementary } from './research.mjs';
 import { technicalMaps } from './technical-maps.mjs';
@@ -29,7 +29,7 @@ const date = value => {
   return new Intl.DateTimeFormat(locale === 'en' ? 'en-GB' : 'zh-CN', { year: 'numeric', month: 'short', day: 'numeric' }).format(new Date(localValue));
 };
 const collectedDate = item => {
-  const time = collectionTime(item);
+  const time = collectionTime(item, publicSite);
   return Number.isFinite(time) ? date(new Date(time).toISOString()) : '';
 };
 const title = item => locale === 'zh' ? item.titleZh || item.title : item.titleEn || item.title;
@@ -48,6 +48,7 @@ function renderPaperSummary(item, synopsis = paperSummary(item, locale)) {
   </div>`;
 }
 const publicSite = document.documentElement.dataset.publicSite === 'true';
+const collectionLabel = () => T(publicSite ? 'siteCollected' : 'collectedRange');
 const viewLabel = view => T(publicSite && view === 'saved' ? 'authorRecommendations' : view);
 const blogHref = publicSite ? './blog/?v=shared1' : '#blog';
 const extraViews = ['trends', 'keywords'];
@@ -598,8 +599,8 @@ function render() {
         <div class="search-box">${icon('search')}<input id="search" type="search" placeholder="${T('search')}" aria-label="${T('searchLabel')}" value="${esc(state.query)}"><kbd>/</kbd></div>
         <div class="search-keywords" role="group" aria-label="${locale === 'zh' ? '常用关键词' : 'Popular keywords'}"><span class="search-keywords-label">${locale === 'zh' ? '常用关键词' : 'Popular'}</span>${searchKeywords.map(keyword => `<button type="button" class="search-keyword" data-search-keyword="${esc(keyword[locale])}">${esc(keyword[locale])}</button>`).join('')}</div>
         <div class="filter-bar"><div class="type-tabs" ${kinds[state.view] ? 'hidden' : ''}>${['all', 'paper', 'project', 'news'].map(kind => `<button class="type-tab ${state.type === kind ? 'active' : ''}" data-type="${kind}" aria-pressed="${state.type === kind}">${T(kind)}</button>`).join('')}</div><div class="sort-options"><select id="collection" aria-label="${T('source')}" ${state.view === 'insights' ? 'disabled' : ''}>${(state.view === 'insights' ? ['product'] : state.view === 'news' ? ['all', ...(publicSite ? [] : ['local']), 'hub', 'online'] : publicSite ? ['all', 'selected', 'hub', 'online'] : ['all', 'local', 'hub', 'online']).map(source => `<option value="${source}" ${state.collection === source ? 'selected' : ''}>${T(source === 'all' ? 'allSources' : source === 'selected' ? 'selectedPapers' : source)}</option>`).join('')}</select><label class="code-check"><input id="code-only" type="checkbox" ${state.codeOnly ? 'checked' : ''}>${T('codeOnly')}</label><label class="code-check"><input id="unread-only" type="checkbox" ${state.unreadOnly ? 'checked' : ''}>${T('unreadOnly')}</label><select id="sort" aria-label="${T('sort')}" ${publicSite && state.view === 'saved' ? 'hidden' : ''} ${state.view === 'ranking' ? 'disabled' : ''}>${sortOrders.map(sort => `<option value="${sort}" ${state.sort === sort ? 'selected' : ''}>${T(sort === 'title' ? 'alphabetical' : sort)}</option>`).join('')}</select></div></div>
-        <div class="collection-range" role="group" aria-label="${T('collectedRange')}">
-          <span>${T('collectedRange')}</span>
+        <div class="collection-range" role="group" aria-label="${collectionLabel()}">
+          <span>${collectionLabel()}</span>
           <label>${T('collectedFrom')} <input id="collected-from" type="date" value="${state.collectedFrom}"></label>
           <label>${T('collectedThrough')} <input id="collected-through" type="date" value="${state.collectedThrough}"></label>
           <button type="button" class="text-button" id="clear-collected">${T('clearCollected')}</button>
@@ -628,7 +629,7 @@ function card(item, position = 0, featured = false) {
   return `<article class="item-card ${featured ? 'is-featured' : ''} ${rank ? `is-ranked rank-${Math.min(rank, 10)}` : ''} ${read ? 'is-read' : ''}" style="--signal-color:${signalColor};--card-order:${Math.min(position, 8)}"><span class="card-beam" aria-hidden="true"></span>${publicSite ? '' : `<div class="card-controls"><input class="select-item" type="checkbox" data-select="${esc(item.id)}" ${selected.has(item.id) ? 'checked' : ''} aria-label="${esc(T('selectItem') + ': ' + title(item))}"><button class="icon-button save-button ${saved ? 'saved' : ''}" data-save="${esc(item.id)}" ${disabled()} aria-label="${esc((saved ? T('unsave') : T('save')) + ': ' + title(item))}" aria-pressed="${saved}">${icon('save')}</button></div>`}
     <div class="item-meta">${rank ? `<span class="ranking-position">#${rank}</span>` : ''}${featured ? `<span class="lead-signal"><i aria-hidden="true"></i>${locale === 'zh' ? '重点信号' : 'LEAD SIGNAL'}</span>` : ''}<span class="kind-label">${T(product ? 'product' : item.kind)}</span>${item.collection === 'local' ? `<span class="metadata-tag">${T('local')}</span>` : ''}${read ? `<span class="read-state">${T('read')}</span>` : ''}${tags(item)}${rank ? `<span class="hot-score"><b>${item.score}</b>${locale === 'zh' ? '热度' : 'score'}</span>` : ''}<span class="item-date">${product ? T(item.dateType === 'research-update' ? 'researchDate' : 'sourceDate') + ' ' : ''}${item.date ? date(item.date) : item.publicationYear ? T('yearOnly', { year: item.publicationYear }) : T('dateUnknown')}</span></div>
     <h3 class="item-title">${external(item.url, esc(project ? item.repository : title(item)))}</h3>
-    ${collected ? `<p class="item-date">${T('collected')} ${collected}</p>` : ''}
+    ${collected || publicSite ? `<p class="item-date">${collectionLabel()} ${collected || T('unknown')}</p>` : ''}
     ${item.kind === 'paper' ? renderPaperSummary(item) : `<p class="item-summary">${esc(summary(item) || T('synopsisPending'))}</p>`}
     <p class="card-authors"><span>${item.kind === 'news' ? (locale === 'zh' ? '发布 / 调研来源' : 'Publisher / research source') : T('authors')}</span> ${item.kind === 'news' ? esc(item.venue || item.source || T('notProvided')) : names}</p>
     ${project ? `<div class="project-facts">${metric}<span>${T('owner')}: ${external(github?.ownerUrl || `https://github.com/${item.repository.split('/')[0]}`, esc(github?.ownerName || item.repository.split('/')[0]))}</span><span>${T('license')}: ${esc(github?.license || (item.license && item.license !== '未在归档中提供' ? item.license : T('unknown')))}</span>${github?.archived ? `<span>${T('archivedRepo')}</span>` : ''}</div><p class="card-team">${T('affiliations')}: ${affiliation || T('unknown')}</p>${github?.observedAt ? `<p class="metric-date">${T('observed')}: ${date(github.observedAt)} · ${T('repositoryActivity')}: ${date(github.pushedAt)}</p>` : ''}` : metric}
@@ -645,7 +646,7 @@ function renderResults() {
   const unread = state.unreadOnly ? base.filter(item => !library.read.includes(item.id)) : base;
   const trendFiltered = state.view === 'papers' && (state.term || state.from || state.through)
     ? unread.filter(item => matchesPaperTrend(item, state)) : unread;
-  const selected = selectItems(trendFiltered, { ...state, locale, kind: kinds[state.view] || (state.type !== 'all' ? state.type : undefined), savedOnly: state.view === 'saved', saved: savedIds() });
+  const selected = selectItems(trendFiltered, { ...state, locale, publicSite, kind: kinds[state.view] || (state.type !== 'all' ? state.type : undefined), savedOnly: state.view === 'saved', saved: savedIds() });
   if (publicSite && state.view === 'saved') {
     const order = new Map(savedIds().map((id, index) => [id, index]));
     matches = selected.sort((a, b) => order.get(a.id) - order.get(b.id));
@@ -698,6 +699,7 @@ function showDetail(id) {
       <p class="dialog-summary">${esc(summary(item))}</p>
       ${notes ? `<div class="insight-box"><h3>${T('productTakeaway')}</h3><p>${esc(notes)}</p></div>` : ''}
       <dl class="dialog-fields"><dt>${T('researchDate')}</dt><dd>${date(item.archivedOn)}</dd>
+      ${publicSite ? `<dt>${collectionLabel()}</dt><dd>${collectedDate(item) || T('unknown')}</dd>` : ''}
       ${item.dateType === 'source-update' ? `<dt>${T('sourceDate')}</dt><dd>${date(item.date)}</dd>` : ''}</dl>
       <div class="dialog-actions">${external(item.url, T('original'), 'primary-button')}</div>`);
     return;
@@ -711,7 +713,7 @@ function showDetail(id) {
     ${item.kind === 'paper' ? renderPaperSummary(item, synopsis) : `<p class="dialog-summary">${esc(summary(item) || T('synopsisPending'))}</p>`}
     ${insight ? `<div class="insight-box"><h3>${T('evidence')}</h3><p>${esc(locale === 'zh' ? insight.evidenceZh : insight.evidenceEn)}</p><h3>${T('constraints')}</h3><p>${esc(locale === 'zh' ? insight.constraintsZh : insight.constraintsEn)}</p>${external(insight.sourceUrl, T('evidenceSource'))}<small>${T('reported')}</small></div>` : ''}
     ${item.abstractExcerptEn && !synopsis?.excerpt ? `<blockquote class="abstract-excerpt"><span>${T('abstractExcerpt')}</span><p lang="en">${esc(item.abstractExcerptEn)}</p></blockquote>` : ''}
-    <dl class="dialog-fields">${field('authors', esc(item.authors?.join(', ') || T('unknown')))}${field('affiliations', affiliation || T('unknown'))}${item.repository ? field('owner', external(github.ownerUrl || `https://github.com/${item.repository.split('/')[0]}`, esc(github.ownerName || item.repository.split('/')[0])) + `<small class="field-note">${T('ownerHint')}</small>`) : ''}${field('published', item.date ? date(item.date) : item.publicationYear ? T('yearOnly', { year: item.publicationYear }) : T('dateUnknown'))}${field('collected', collectedDate(item))}
+    <dl class="dialog-fields">${field('authors', esc(item.authors?.join(', ') || T('unknown')))}${field('affiliations', affiliation || T('unknown'))}${item.repository ? field('owner', external(github.ownerUrl || `https://github.com/${item.repository.split('/')[0]}`, esc(github.ownerName || item.repository.split('/')[0])) + `<small class="field-note">${T('ownerHint')}</small>`) : ''}${field('published', item.date ? date(item.date) : item.publicationYear ? T('yearOnly', { year: item.publicationYear }) : T('dateUnknown'))}${field(publicSite ? 'siteCollected' : 'collected', collectedDate(item) || T('unknown'))}
     ${item.repository ? `${field('repositoryActivity', date(github.pushedAt))}${field('stars', github.stars != null ? Number(github.stars).toLocaleString(locale) : T('unknown'))}${field('sevenDays', github.stars7d != null ? String(github.stars7d) : T('noBaseline'))}${field('forks', github.forks != null ? String(github.forks) : T('unknown'))}${field('issues', github.openIssues != null ? String(github.openIssues) : T('unknown'))}${field('license', esc(github.license || T('unknown')))}${field('observed', date(github.observedAt))}${field('metadataSource', external(github.sourceUrl, 'GitHub API'))}` : ''}
     ${field('sourceRef', esc(item.collection === 'local' ? item.localSourceRefs?.map(source => source.id).join(', ') || T('local') : item.sourceFile))}${field('metadataSource', item.metadataStatus === 'verified' ? external(item.metadataUrl, T('verified')) : T('archiveStatus'))}</dl><p class="field-note">${T('metadataHint')}</p>
     <div class="dialog-actions">${external(item.paperUrl || (item.kind === 'paper' ? item.url : null), T('paperLink'), 'primary-button')}${external(item.codeUrl || (item.kind === 'project' ? item.url : null), T('repository'), 'secondary-button')}${item.kind === 'news' ? external(item.url, T('original'), 'primary-button') : ''}${item.kind === 'paper' ? `<button class="secondary-button" data-cite="${esc(id)}">BibTeX</button>` : ''}</div>

@@ -87,3 +87,15 @@ test('收录日期范围包含首尾当天，并可独立于发表日期筛选�
   assert.deepEqual(ids({ sort: 'addedOldest' }), ['legacy', 'early', 'late', 'unknown']);
   assert.deepEqual(ids({ collectedFrom: '2026-12-26', collectedThrough: '2026-12-25' }), []);
 });
+
+test('公开站按网站收录时间筛选排序，来源日期相同的旧条目不占位', () => {
+  const addedAt = new Date(2026, 11, 25, 12).toISOString();
+  const siteAddedAt = new Date(2026, 11, 26, 12).toISOString();
+  const items = [
+    { title: 'Legacy', addedAt, archivedOn: '2026-12-26', siteAddedAt: null },
+    { title: 'Published', addedAt, siteAddedAt },
+  ];
+  assert.deepEqual(selectItems(items, { publicSite: true, collectedThrough: '2026-12-25' }), []);
+  assert.deepEqual(selectItems(items, { publicSite: true, collectedFrom: '2026-12-26' }), [items[1]]);
+  assert.deepEqual(selectItems(items, { publicSite: true, sort: 'addedOldest' }), items.toReversed());
+});

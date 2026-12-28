@@ -42,7 +42,8 @@ function localDateTime(value) {
   return Date.parse(/^\d{4}-\d{2}-\d{2}$/u.test(value) ? `${value}T00:00:00` : value);
 }
 
-export function collectionTime(item) {
+export function collectionTime(item, publicSite = false) {
+  if (publicSite) return localDateTime(item.siteAddedAt);
   const added = localDateTime(item.addedAt);
   return Number.isFinite(added) ? added : localDateTime(item.archivedOn);
 }
@@ -53,7 +54,7 @@ export function selectItems(items, options = {}) {
   const through = options.collectedThrough ? Date.parse(`${options.collectedThrough}T23:59:59.999`) : Infinity;
   const result = items.filter(item => {
     if (options.collectedFrom || options.collectedThrough) {
-      const collected = collectionTime(item);
+      const collected = collectionTime(item, options.publicSite);
       if (!(collected >= from && collected <= through)) return false;
     }
     const summary = item.editorialSummary ?? `${item.summary || ''} ${item.summaryEn || ''} ${item.summaryZh || ''}`;
@@ -74,8 +75,8 @@ export function selectItems(items, options = {}) {
       return (bStars ?? -1) - (aStars ?? -1);
     }
     if (options.sort === 'added' || options.sort === 'addedOldest') {
-      const dateA = collectionTime(a);
-      const dateB = collectionTime(b);
+      const dateA = collectionTime(a, options.publicSite);
+      const dateB = collectionTime(b, options.publicSite);
       if (!Number.isFinite(dateA)) return Number.isFinite(dateB) ? 1 : 0;
       if (!Number.isFinite(dateB)) return -1;
       return options.sort === 'addedOldest' ? dateA - dateB : dateB - dateA;
