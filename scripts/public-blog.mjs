@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { Marked, Renderer } from '../vendor/marked.mjs';
 import { blogSortLabels, sortBlogPosts } from '../blog-index.mjs';
@@ -7,6 +7,7 @@ import { subpageHeader } from '../subpage-header.mjs';
 
 const root = new URL('../', import.meta.url);
 const output = new URL('.local/public-site/blog/', root);
+const digestDirectory = new URL('data/builder-digests/', root);
 const editions = {
   'field-notes-01': '模型选型要同时看语言覆盖、流式延迟和实际语音质量。本文把模型路线、数据集、评测指标与历史榜单放在同一框架中比较。',
   'field-notes-03': '把译文放回图片时，译得准、字形正确和版面协调是三个不同的目标。本文沿文字编码、位置控制、训练数据和后训练四条路线展开。',
@@ -92,14 +93,38 @@ function renderShelf({ id, title, posts }, entries) {
   </section>`;
 }
 
+async function readDigestPosts() {
+  const entries = await readdir(digestDirectory, { withFileTypes: true }).catch(error => {
+    if (error.code === 'ENOENT') return [];
+    throw error;
+  });
+  return Promise.all(entries.filter(entry => entry.isFile() && /^\d{4}-\d{2}-\d{2}\.md$/u.test(entry.name)).map(async ({ name }) => {
+    const publishedAt = name.slice(0, -3);
+    const markdown = (await readFile(new URL(name, digestDirectory), 'utf8')).trim();
+    const titleZh = markdown.match(/^# (AI Builder 日报[^\r\n]*)/u)?.[1];
+    const body = titleZh ? markdown.slice(titleZh.length + 2).trim() : '';
+    if (!body) throw new Error(`Invalid AI Builder digest: ${name}`);
+    const summaryZh = body.match(/^\*\*(.+?)\*\*[ \t]*$/mu)?.[1] || 'AI 从业者动态与播客摘要';
+    return {
+      id: `builder-daily-${publishedAt}`, publishedAt, body, titleZh,
+      titleEn: `AI Builder Daily · ${publishedAt}`, summaryZh, summaryEn: 'AI builder updates and podcast highlights',
+      categoryZh: 'AI Builder 日报', categoryEn: 'AI Builder Daily', topics: [],
+    };
+  }));
+}
+
 export async function exportPublicBlog() {
   const input = JSON.parse(await readFile(new URL('data/blog-posts.json', root), 'utf8'));
   const posts = input.posts.filter(post => Object.hasOwn(editions, post.id));
   if (posts.length !== Object.keys(editions).length) throw new Error('Public blog editions are incomplete.');
+  const digests = await readDigestPosts();
+  const publishedShelves = digests.length
+    ? [{ id: 'builder-daily', title: 'AI Builder 日报', posts: digests.map(post => post.id) }, ...shelves]
+    : shelves;
   await mkdir(output, { recursive: true });
   await copyFile(new URL('public-blog.css', root), new URL('article.css', output));
-  const published = await Promise.all(posts.map(async post => {
-    const body = prepareBody(post.body);
+  const published = await Promise.all([...posts, ...digests].map(async post => {
+    const body = Object.hasOwn(editions, post.id) ? prepareBody(post.body) : post.body;
     const wordCount = [...body.replace(/\s/gu, '')].length;
     const { html, sections } = renderArticleBody(body);
     const page = `<!doctype html>
@@ -127,8 +152,8 @@ export async function exportPublicBlog() {
       <p class="article-meta"><span>${escape(post.categoryZh)}</span><span>中文 · 约 ${Math.ceil(wordCount / 400)} 分钟</span></p>
       <h1>${escape(post.titleZh)}</h1>
       <p class="article-alternate" lang="en">${escape(post.titleEn)}</p>
-      <p class="article-lead">${escape(editions[post.id])}</p>
-      <ul class="article-topics">${post.topics.map(topic => `<li>${escape(topic)}</li>`).join('')}</ul>
+      ${editions[post.id] ? `<p class="article-lead">${escape(editions[post.id])}</p>` : ''}
+      ${post.topics.length ? `<ul class="article-topics">${post.topics.map(topic => `<li>${escape(topic)}</li>`).join('')}</ul>` : ''}
     </header>
     <nav class="article-toc" aria-label="文章目录">
       <p>文章目录</p>
@@ -174,18 +199,18 @@ export async function exportPublicBlog() {
         <p>多语言智能的技术综述与专题研究</p>
       </div>
       <nav class="blog-index-topics" aria-label="浏览专题">
-        ${shelves.map(({ id, title }) => `<a href="#${id}">${title}</a>`).join('')}
+        ${publishedShelves.map(({ id, title }) => `<a href="#${id}">${title}</a>`).join('')}
       </nav>
     </header>
     <div class="blog-index-toolbar">
-      <span>共 ${published.length} 篇专题</span>
+      <span>共 ${published.length} 篇文章</span>
       <label for="blog-sort">排序</label>
       <select id="blog-sort">
         ${Object.entries(blogSortLabels.zh).map(([value, label]) => `<option value="${value}">${label}</option>`).join('')}
       </select>
     </div>
     <div class="blog-index-layout">
-      ${shelves.map(shelf => renderShelf(shelf, publishedById)).join('\n')}
+      ${publishedShelves.map(shelf => renderShelf(shelf, publishedById)).join('\n')}
     </div>
   </main>
 </body>

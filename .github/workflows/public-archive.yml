@@ -14,12 +14,14 @@ on:
       - 'atmosphere.css'
       - 'i18n.mjs'
       - 'scripts/export-public.mjs'
+      - 'scripts/public-blog.mjs'
       - 'scripts/public-snapshot.mjs'
       - 'scripts/public-pins.mjs'
       - 'scripts/public-editorial.mjs'
       - 'data/public-pins.json'
       - 'data/public-editorial.json'
       - 'data/public-collection-dates.json'
+      - 'data/builder-digests/*.md'
   schedule:
     - cron: '37 */6 * * *'
   workflow_dispatch:
@@ -96,7 +98,7 @@ jobs:
           AFTER: ${{ github.sha }}
         run: |
           if files=$(git diff --name-only "$BEFORE" "$AFTER") && [ -n "$files" ] &&
-             ! printf '%s\n' "$files" | grep -qvxE 'data/public-(pins|editorial)\.json'; then
+             ! printf '%s\n' "$files" | grep -qvxE 'data/(public-(pins|editorial)\.json|builder-digests/[0-9-]+\.md)'; then
             echo 'editorial_only=true' >> "$GITHUB_OUTPUT"
           fi
       - run: python3 scripts/sync_benchmarks.py
