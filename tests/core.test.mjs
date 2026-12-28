@@ -67,3 +67,23 @@ test('Stars 排序区分 0 与未知，按团队名称搜索，支持只有年�
   assert.deepEqual(selectItems(items, { sort: 'newest' }).map(item => item.id), ['b', 'a', 'c']);
   assert.equal(selectItems(items, { query: 'Lab Zero' }).length, 1);
 });
+
+test('收录日期范围包含首尾当天，并可独立于发表日期筛选和排序', () => {
+  const start = new Date(2026, 11, 25).toISOString();
+  const end = new Date(2026, 11, 25, 23, 59, 59, 999).toISOString();
+  const items = [
+    { id: 'late', title: 'Project', kind: 'project', date: '2026-01-01', addedAt: end },
+    { id: 'early', title: 'Paper', kind: 'paper', date: '2026-12-24', addedAt: start },
+    { id: 'legacy', title: 'News', kind: 'news', archivedOn: '2026-12-24' },
+    { id: 'unknown', title: 'Undated', date: '2026-12-27', addedAt: 'invalid' },
+  ];
+  const ids = options => selectItems(items, options).map(item => item.id);
+  const range = { collectedFrom: '2026-12-25', collectedThrough: '2026-12-25' };
+  assert.deepEqual(ids({ ...range, sort: 'added' }), ['late', 'early']);
+  assert.deepEqual(ids({ ...range, sort: 'newest' }), ['early', 'late']);
+  assert.deepEqual(ids({ ...range, kind: 'project' }), ['late']);
+  assert.deepEqual(ids({ collectedThrough: '2026-12-24' }), ['legacy']);
+  assert.deepEqual(ids({ collectedFrom: '2026-12-25' }), ['early', 'late']);
+  assert.deepEqual(ids({ sort: 'addedOldest' }), ['legacy', 'early', 'late', 'unknown']);
+  assert.deepEqual(ids({ collectedFrom: '2026-12-26', collectedThrough: '2026-12-25' }), []);
+});

@@ -1143,6 +1143,31 @@ h1,
   font-size: 12px;
 }
 
+.collection-range {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 12px;
+  color: var(--atm-soft);
+  font-size: 12px;
+}
+
+.collection-range label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.collection-range input {
+  min-height: 32px;
+  padding: 3px 7px;
+  border: 1px solid var(--atm-line-strong);
+  border-radius: 5px;
+  color: var(--atm-ink);
+  background: var(--atm-surface);
+}
+
 .code-check input,
 .select-item,
 .batch-bar input {

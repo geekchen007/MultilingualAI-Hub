@@ -38,9 +38,24 @@ export function uniqueItems(items) {
   });
 }
 
+function localDateTime(value) {
+  return Date.parse(/^\d{4}-\d{2}-\d{2}$/u.test(value) ? `${value}T00:00:00` : value);
+}
+
+export function collectionTime(item) {
+  const added = localDateTime(item.addedAt);
+  return Number.isFinite(added) ? added : localDateTime(item.archivedOn);
+}
+
 export function selectItems(items, options = {}) {
   const words = (options.query || '').trim().toLocaleLowerCase().split(/\s+/u).filter(Boolean);
+  const from = options.collectedFrom ? localDateTime(options.collectedFrom) : -Infinity;
+  const through = options.collectedThrough ? Date.parse(`${options.collectedThrough}T23:59:59.999`) : Infinity;
   const result = items.filter(item => {
+    if (options.collectedFrom || options.collectedThrough) {
+      const collected = collectionTime(item);
+      if (!(collected >= from && collected <= through)) return false;
+    }
     const summary = item.editorialSummary ?? `${item.summary || ''} ${item.summaryEn || ''} ${item.summaryZh || ''}`;
     const text = `${item.title} ${item.titleEn || ''} ${item.titleZh || ''} ${summary} ${(item.authors || []).join(' ')} ${item.repository || ''} ${item.github?.ownerName || ''} ${(item.insight?.affiliations || []).map(value => `${value.zh} ${value.en}`).join(' ')}`.toLocaleLowerCase();
     return (!options.kind || item.kind === options.kind)
@@ -58,8 +73,15 @@ export function selectItems(items, options = {}) {
       const bStars = b.github?.stars;
       return (bStars ?? -1) - (aStars ?? -1);
     }
-    const dateA = options.sort === 'updated' ? a.github?.pushedAt || '' : options.sort === 'added' ? a.addedAt || a.archivedOn || '' : a.date || a.publicationYear || '';
-    const dateB = options.sort === 'updated' ? b.github?.pushedAt || '' : options.sort === 'added' ? b.addedAt || b.archivedOn || '' : b.date || b.publicationYear || '';
+    if (options.sort === 'added' || options.sort === 'addedOldest') {
+      const dateA = collectionTime(a);
+      const dateB = collectionTime(b);
+      if (!Number.isFinite(dateA)) return Number.isFinite(dateB) ? 1 : 0;
+      if (!Number.isFinite(dateB)) return -1;
+      return options.sort === 'addedOldest' ? dateA - dateB : dateB - dateA;
+    }
+    const dateA = options.sort === 'updated' ? a.github?.pushedAt || '' : a.date || a.publicationYear || '';
+    const dateB = options.sort === 'updated' ? b.github?.pushedAt || '' : b.date || b.publicationYear || '';
     if (!dateA || !dateB) return dateA ? -1 : dateB ? 1 : 0;
     return options.sort === 'oldest' ? dateA.localeCompare(dateB) : dateB.localeCompare(dateA);
   });
