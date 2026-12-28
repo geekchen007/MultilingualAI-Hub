@@ -4,7 +4,7 @@ import { renderOmniSystem } from './omni-system.mjs';
 import { paperSummary } from './paper-summary.mjs';
 import { paperTrend, paperTerms, isPaperDate, matchesPaperTrend } from './paper-trends.mjs';
 import { categories, collectionTime, hotScore, rankHotItems, selectItems, safeUrl, toBibtex } from './core.mjs?v=site-collection1';
-import { t, direction } from './i18n.mjs?v=site-collection1';
+import { t, direction } from './i18n.mjs?v=today-collection1';
 import { icon } from './icons.mjs';
 import { research, references, benchmarks, feeds, modelIndex, complementary } from './research.mjs';
 import { technicalMaps } from './technical-maps.mjs';
@@ -173,6 +173,19 @@ async function mutate(action, ids, value) {
 
 function activeItems() { return content.items.filter(item => !library.deleted[item.id]); }
 function countDirection(id) { return activeItems().filter(item => id === 'all' || item.categories.includes(id)).length; }
+function collectedToday(item, day = new Date().toDateString()) {
+  return new Date(collectionTime(item, true)).toDateString() === day;
+}
+
+function todayCollectionLink() {
+  if (!publicSite || state.view !== 'overview' || state.category !== 'all') return '';
+  const today = new Date();
+  const day = new Intl.DateTimeFormat('sv-SE').format(today);
+  const count = activeItems().filter(item => collectedToday(item, today.toDateString())).length;
+  const params = new URLSearchParams({ collectedFrom: day, collectedThrough: day });
+  return `<a class="today-collection-link" id="today-collection" href="#overview?${params}">${esc(T('todayCollectionCount', { n: count }))}</a>`;
+}
+
 function publicUpdateSummary() {
   if (!publicSite || state.view !== 'overview' || state.category !== 'all' || !content.update?.added) return '';
   const { added, projectsRefreshed } = content.update;
@@ -583,7 +596,7 @@ function render() {
       <div class="sidebar-bottom"><a class="text-button" href="/archive" target="_blank" rel="noopener">${locale === 'zh' ? '内容归档' : 'Content archive'}</a> · <button class="text-button" data-about>${T('about')}</button><br>v1.1 · ${T('persisted')}</div>
     </aside><main>
       ${!writable && !loading ? `<div class="service-banner">${T('apiUnavailable')}</div>` : ''}
-      ${analysisView || !publicSite && state.view === 'blog' && blogState.articleId ? '' : `<div class="page-heading"><div><div class="eyebrow">MULTILINGUAL FRONTIER INSIGHTS · GLOBAL SIGNALS</div><h1>${state.category === 'all' ? T(headingKey) : esc(D(state.category))}</h1><p>${T(state.view === 'blog' ? 'blogSubhead' : state.view === 'insights' ? 'insightsSubhead' : 'subhead')}</p></div><span class="snapshot">${T('snapshot')}<b>${date(content.generatedAt)}</b>${T('localPapers', { n: content.localImport?.importedPapers || 0 })}</span></div>`}
+      ${analysisView || !publicSite && state.view === 'blog' && blogState.articleId ? '' : `<div class="page-heading"><div><div class="eyebrow">MULTILINGUAL FRONTIER INSIGHTS · GLOBAL SIGNALS</div><h1>${state.category === 'all' ? T(headingKey) : esc(D(state.category))}</h1><p>${T(state.view === 'blog' ? 'blogSubhead' : state.view === 'insights' ? 'insightsSubhead' : 'subhead')}</p>${todayCollectionLink()}</div><span class="snapshot">${T('snapshot')}<b>${date(content.generatedAt)}</b>${T('localPapers', { n: content.localImport?.importedPapers || 0 })}</span></div>`}
       ${publicSite && state.view === 'saved' && content.adminUrl ? external(content.adminUrl, T('adminLogin'), 'text-button') : ''}
       ${state.view === 'overview' && state.category === 'all' ? pinnedRecommendations() : ''}
       ${state.view === 'overview' && state.category === 'all' ? globalAtlas(activeItems(), locale) : ''}
@@ -626,8 +639,9 @@ function card(item, position = 0, featured = false) {
   const names = item.authors?.length ? `${esc(item.authors.slice(0, 3).join(', '))}${item.authors.length > 3 ? ` +${item.authors.length - 3}` : ''}` : T('notProvided');
   const affiliation = item.insight?.affiliations?.map(value => esc(locale === 'zh' ? value.zh : value.en)).join(' · ');
   const collected = collectedDate(item);
+  const todayBadge = publicSite && collectedToday(item) ? `<span class="today-badge">${T('collectedToday')}</span>` : '';
   return `<article class="item-card ${featured ? 'is-featured' : ''} ${rank ? `is-ranked rank-${Math.min(rank, 10)}` : ''} ${read ? 'is-read' : ''}" style="--signal-color:${signalColor};--card-order:${Math.min(position, 8)}"><span class="card-beam" aria-hidden="true"></span>${publicSite ? '' : `<div class="card-controls"><input class="select-item" type="checkbox" data-select="${esc(item.id)}" ${selected.has(item.id) ? 'checked' : ''} aria-label="${esc(T('selectItem') + ': ' + title(item))}"><button class="icon-button save-button ${saved ? 'saved' : ''}" data-save="${esc(item.id)}" ${disabled()} aria-label="${esc((saved ? T('unsave') : T('save')) + ': ' + title(item))}" aria-pressed="${saved}">${icon('save')}</button></div>`}
-    <div class="item-meta">${rank ? `<span class="ranking-position">#${rank}</span>` : ''}${featured ? `<span class="lead-signal"><i aria-hidden="true"></i>${locale === 'zh' ? '重点信号' : 'LEAD SIGNAL'}</span>` : ''}<span class="kind-label">${T(product ? 'product' : item.kind)}</span>${item.collection === 'local' ? `<span class="metadata-tag">${T('local')}</span>` : ''}${read ? `<span class="read-state">${T('read')}</span>` : ''}${tags(item)}${rank ? `<span class="hot-score"><b>${item.score}</b>${locale === 'zh' ? '热度' : 'score'}</span>` : ''}<span class="item-date">${product ? T(item.dateType === 'research-update' ? 'researchDate' : 'sourceDate') + ' ' : ''}${item.date ? date(item.date) : item.publicationYear ? T('yearOnly', { year: item.publicationYear }) : T('dateUnknown')}</span></div>
+    <div class="item-meta">${rank ? `<span class="ranking-position">#${rank}</span>` : ''}${todayBadge || (featured ? `<span class="lead-signal"><i aria-hidden="true"></i>${locale === 'zh' ? '重点信号' : 'LEAD SIGNAL'}</span>` : '')}<span class="kind-label">${T(product ? 'product' : item.kind)}</span>${item.collection === 'local' ? `<span class="metadata-tag">${T('local')}</span>` : ''}${read ? `<span class="read-state">${T('read')}</span>` : ''}${tags(item)}${rank ? `<span class="hot-score"><b>${item.score}</b>${locale === 'zh' ? '热度' : 'score'}</span>` : ''}<span class="item-date">${product ? T(item.dateType === 'research-update' ? 'researchDate' : 'sourceDate') + ' ' : ''}${item.date ? date(item.date) : item.publicationYear ? T('yearOnly', { year: item.publicationYear }) : T('dateUnknown')}</span></div>
     <h3 class="item-title">${external(item.url, esc(project ? item.repository : title(item)))}</h3>
     ${collected || publicSite ? `<p class="item-date">${collectionLabel()} ${collected || T('unknown')}</p>` : ''}
     ${item.kind === 'paper' ? renderPaperSummary(item) : `<p class="item-summary">${esc(summary(item) || T('synopsisPending'))}</p>`}
@@ -924,6 +938,14 @@ window.addEventListener('pageshow', syncStoredTheme);
 window.addEventListener('storage', event => {
   if (event.key === 'lingua-theme' || event.key === null) syncStoredTheme();
 });
+
+function focusCollectionResults() {
+  const results = $('#results');
+  if (!results || results.closest('[hidden]')) return;
+  results.focus({ preventScroll: true });
+  results.scrollIntoView({ block: 'start' });
+}
+
 window.addEventListener('hashchange', () => {
   if (location.hash === '#results') return;
   const wasBlog = state.view === 'blog';
@@ -931,7 +953,8 @@ window.addEventListener('hashchange', () => {
   selected.clear();
   if (loading) return;
   render();
-  if (state.view === 'papers' && (state.term || state.from)) $('#results')?.scrollIntoView();
+  if (state.collectedFrom || state.collectedThrough) focusCollectionResults();
+  else if (state.view === 'papers' && (state.term || state.from)) $('#results')?.scrollIntoView();
   if (wasBlog || state.view === 'blog') {
     $('#blog-content')?.focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1155,6 +1178,8 @@ if (publicSite) {
   }, 2000);
 }
 
-if (state.view === 'overview' && state.category !== 'all') {
+if (state.collectedFrom || state.collectedThrough) {
+  requestAnimationFrame(focusCollectionResults);
+} else if (state.view === 'overview' && state.category !== 'all') {
   requestAnimationFrame(() => $('.technology-map')?.scrollIntoView({ block: 'start' }));
 }

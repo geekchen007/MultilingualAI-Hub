@@ -1271,6 +1271,31 @@ h1,
   letter-spacing: 0.2px;
 }
 
+.today-collection-link,
+.today-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--atm-line-strong);
+  border-radius: 5px;
+  background: color-mix(in srgb, var(--atm-blue) 20%, var(--atm-surface-strong));
+  color: var(--atm-ink);
+  font: 650 12px/1.4 var(--body);
+  white-space: nowrap;
+}
+
+.today-collection-link {
+  margin-top: 12px;
+  padding: 7px 10px;
+}
+
+.today-collection-link:hover {
+  text-decoration: underline;
+}
+
+.today-badge {
+  padding: 3px 7px;
+}
+
 .lead-signal {
   display: inline-flex;
   align-items: center;
