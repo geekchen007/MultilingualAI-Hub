@@ -8,6 +8,8 @@ on:
       - 'scripts/update-public.mjs'
       - 'scripts/paper-sources.mjs'
       - 'scripts/public-sources.mjs'
+      - 'mobile.css'
+      - 'mobile.mjs'
       - 'app.mjs'
       - 'index.html'
       - 'observatory.css'

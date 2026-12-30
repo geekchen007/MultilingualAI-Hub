@@ -141,6 +141,8 @@ export async function exportPublicBlog() {
   <link rel="stylesheet" href="../subpage.css?v=shared1">
   <link rel="stylesheet" href="./article.css?v=shared1">
   <link rel="stylesheet" href="../reading.css">
+<link rel="stylesheet" href="../mobile.css?v=1">
+<script type="module" src="../mobile.mjs?v=1"></script>
 </head>
 <body>
   <a class="skip" href="#article-body">跳至正文</a>
@@ -187,6 +189,8 @@ export async function exportPublicBlog() {
   <link rel="stylesheet" href="./article.css?v=blog-columns1">
   <link rel="stylesheet" href="../reading.css">
   <script type="module" src="../public-blog-client.mjs?v=shared1"></script>
+<link rel="stylesheet" href="../mobile.css?v=1">
+<script type="module" src="../mobile.mjs?v=1"></script>
 </head>
 <body>
   ${subpageHeader({ base: '../', active: 'blog' })}

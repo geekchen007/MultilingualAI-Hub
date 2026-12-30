@@ -679,8 +679,9 @@ function renderResults() {
   const trendFilter = state.view === 'papers'
     ? [state.term ? paperTerms[state.term][locale === 'en' ? 1 : 0] : '', state.from, state.through].filter(Boolean).join(' · ')
     : '';
-  const filterLabel = trendFilter || (state.collection === 'product' ? T('product') : state.category === 'all' ? T('results') : D(state.category));
-  $('#active-filter').innerHTML = trendFilter || state.category !== 'all' || state.query || state.collection !== 'all' || state.unreadOnly || state.codeOnly ? `<div class="filter-chip">${esc(filterLabel)}<button data-reset aria-label="${T('clearFilters')}">${icon('close')}</button></div>` : '';
+  const collectionDates = [state.collectedFrom, state.collectedThrough].filter(Boolean).join(' ? ');
+  const filterLabel = collectionDates ? `${collectionLabel()} ${collectionDates}` : trendFilter || (state.collection === 'product' ? T('product') : state.category === 'all' ? T('results') : D(state.category));
+  $('#active-filter').innerHTML = collectionDates || trendFilter || state.category !== 'all' || state.query || state.collection !== 'all' || state.unreadOnly || state.codeOnly ? `<div class="filter-chip">${esc(filterLabel)}<button data-reset aria-label="${T('clearFilters')}">${icon('close')}</button></div>` : '';
   if (!visible.length) $('#item-list').innerHTML = `<div class="empty-state">${icon(state.view === 'trash' ? 'trash' : 'search')}<h3>${T(state.view === 'trash' ? 'emptyTrash' : state.view === 'saved' ? (publicSite ? 'emptyRecommendations' : 'emptySaved') : 'empty')}</h3><p>${T(state.view === 'trash' ? 'trashHelp' : state.view === 'saved' && !publicSite ? 'savedHelp' : 'emptyHelp')}</p><button data-reset>${T('clearFilters')}</button></div>`;
   else {
     const leadIndex = state.view === 'overview' && state.category === 'all' && state.type === 'all' && !state.query ? 0 : -1;
