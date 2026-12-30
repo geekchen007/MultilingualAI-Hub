@@ -63,7 +63,23 @@ function enhance() {
     more.onclick = () => {
       const menu = document.querySelector('.menu-toggle');
       if (menu) menu.click();
-      else location.href = '../#news';
+      else {
+        const dialog = document.createElement('dialog');
+        for (const [route, label] of [['news','热点新闻'],['insights','产品洞察'],['ranking','完整热点榜'],['saved','KUN 推荐']]) {
+          const link = document.createElement('a');
+          link.href = `../#${route}`;
+          link.textContent = label;
+          link.style.cssText = 'display:block;padding:12px';
+          dialog.append(link);
+        }
+        const close = document.createElement('button');
+        close.textContent = '关闭';
+        close.onclick = () => dialog.close();
+        dialog.append(close);
+        dialog.addEventListener('close', () => dialog.remove());
+        document.body.append(dialog);
+        dialog.showModal();
+      }
     };
     nav.append(more);
     document.body.append(nav);

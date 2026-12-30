@@ -53,8 +53,8 @@
   .article-toc summary p { margin:0; }
   .reading-progress { position:fixed; top:0; left:0; height:3px; width:100%; transform-origin:left; background:var(--accent); z-index:100; }
   .back-top { position:fixed; bottom:20px; right:16px; padding:12px; background:var(--paper,#fff); border:1px solid var(--line); border-radius:8px; }
-  body.reading-down .subpage-header { transform:translateY(-100%); }
-  .subpage-header { transition:transform .15s; }
+  body.reading-down .subpage-bar { transform:translateY(-100%); }
+  .subpage-bar { transition:transform .15s; }
   #results { scroll-margin-top:75px!important; }
 }
 @media (min-width:761px) { .mobile-nav,.mobile-daily,.recommend-toggle,.back-top,.reading-progress { display:none; } .mobile-filter>summary { display:none; } }
